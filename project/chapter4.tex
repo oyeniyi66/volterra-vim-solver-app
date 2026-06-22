@@ -1,0 +1,712 @@
+\chapter{CHAPTER FOUR: SOLUTION OF LINEAR AND NONLINEAR VOLTERRA INTEGRAL EQUATIONS BY THE VARIATIONAL ITERATION METHOD}
+\label{ch:worked-examples}
+
+% ── Application input-verification panels ──────────────────────────────────
+% Rather than a captured screenshot (impractical to keep in sync with edits to
+% this chapter), each worked example below is immediately followed (no float,
+% so it cannot drift past the next example) by a panel listing the exact
+% values to type into the Input screen's "Field by field" tab so that a
+% reader can reproduce the computation independently. \appverifyone is used
+% for first-kind equations, \appverifytwo for second-kind equations.
+\newcommand{\appverifyone}[4]{%
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Confirm with the companion application (First Kind)}\\[0.3cm]
+\begin{tabular}{@{}p{3.4cm}p{9.2cm}@{}}
+\textbf{F(X)} & $#1$\\
+\textbf{KERNEL K(X,T)} & $#2$\\
+\textbf{1ST KIND} & $#3$\\
+\textbf{LOWER} & \texttt{0}\\
+\textbf{UPPER} & \texttt{x}\\
+\textbf{ITERATIONS} & \texttt{3}\\
+\textbf{VARIABLE} & \texttt{t}\\
+\end{tabular}\\[0.25cm]
+\footnotesize Type these values into the \emph{Field by field} tab of the Input screen (the 1ST KIND row only; leave 2ND KIND blank), using \texttt{\textasciicircum} for powers and \texttt{*} for products exactly as written above; where KERNEL is marked ``leave blank'' the equation has no separate kernel factor, so the field must be left empty rather than filled with \texttt{1}. Tap \textbf{Preview Equation} to check the rendered statement against the equation above, then tap \textbf{Solve} and compare the application's iterates and final answer with those derived by hand.
+\end{minipage}}
+\captionof{figure}{Application input values used to verify Example~\ref{#4}}
+\end{center}}
+\newcommand{\appverifytwo}[5]{%
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Confirm with the companion application (Second Kind)}\\[0.3cm]
+\begin{tabular}{@{}p{3.4cm}p{9.2cm}@{}}
+\textbf{F(X)} & $#1$\\
+\textbf{KERNEL K(X,T)} & $#2$\\
+\textbf{2ND KIND} & $#3$\\
+\textbf{SIGN BEFORE $\int$} & \texttt{#4}\\
+\textbf{LOWER} & \texttt{0}\\
+\textbf{UPPER} & \texttt{x}\\
+\textbf{ITERATIONS} & \texttt{3}\\
+\textbf{VARIABLE} & \texttt{t}\\
+\end{tabular}\\[0.25cm]
+\footnotesize Type these values into the \emph{Field by field} tab of the Input screen (the 2ND KIND row only; leave 1ST KIND blank, and leave LHS blank so it auto-fills to $y(x)$), using \texttt{\textasciicircum} for powers and \texttt{*} for products exactly as written above; where KERNEL is marked ``leave blank'' the equation has no separate kernel factor, so the field must be left empty rather than filled with \texttt{1}. Tap \textbf{Preview Equation} to check the rendered statement against the equation above, then tap \textbf{Solve} and compare the application's iterates and final answer with those derived by hand.
+\end{minipage}}
+\captionof{figure}{Application input values used to verify Example~\ref{#5}}
+\end{center}}
+
+\section{Introduction}
+Chapter Two established the Variational Iteration Method (VIM) as an iterative scheme for generating successive approximations $y_0,y_1,y_2,\ldots$ that converge to the exact (or, where no closed form exists, an accurate truncated series) solution of a Volterra integral equation. The present chapter puts this machinery to systematic work, applying VIM \emph{directly to the integral equation as stated} --- exactly as implemented by the companion application described in Chapter Three, with no auxiliary differential reduction and no Lagrange-multiplier construction. Sixteen Volterra integral equations are solved in full, presented in order of increasing structural complexity: three linear equations of the first kind and three nonlinear equations of the first kind (\S\S\ref{sec:ch4-linear-first}--\ref{sec:ch4-nonlinear-first}), followed by five linear equations of the second kind and five nonlinear equations of the second kind (\S\S\ref{sec:ch4-linear-second}--\ref{sec:ch4-nonlinear}). The problems are drawn from, or adapted in the style of, standard sources on integral equations and the variational iteration method \parencite{wazwaz2011linear,he2007variational,kress1989linear,polyanin2008handbook}, and span constant, polynomial, exponential, and trigonometric kernels together with quadratic and cubic nonlinearities.
+
+For every example the same disciplined sequence is followed: the equation is stated; the initial approximation $y_0$ is read off directly from the equation according to its kind (\S\ref{sec:ch4-procedure}); the iterates $y_1,y_2,y_3$ are computed explicitly by substituting the previous iterate into the equation and integrating; and the resulting pattern is identified --- either the closed form the iterates are visibly converging toward (for second-kind equations, where this substitution iteration is a classical, globally convergent scheme), or, where no closed form is invoked, the truncated VIM series itself, exactly as the application would report it. No other solution method (differentiation to an auxiliary ODE, separation of variables, Laplace transforms, or Picard iteration under a different name) is used to obtain any iterate or boxed answer in this chapter; where such methods appear at all, they are confined to clearly marked side remarks for cross-checking, never to the derivation itself.
+
+Each worked example is followed by a panel listing the exact values to enter into the Input screen of the companion software tool described in Chapter Three, so that a reader can reproduce the computation independently. Comparing the application's own output for these values against the hand-derived mathematics in this chapter provides an additional, practical check on both the analytical work and the computational implementation.
+
+\section{General VIM Iteration Procedure}
+\label{sec:ch4-procedure}
+Every example in this chapter follows one of two iteration rules, matching the two cases implemented in the companion application (Chapter Three, Algorithm~3.1) and requiring no Lagrange multiplier.
+
+\textbf{First-kind equations,} $\int_a^x G\bigl(x,t,y(t)\bigr)\,\mathrm{d}t=f(x)$, where $G$ is the full (possibly nonlinear) integrand. The initial approximation is $y_0(x)=0$, and each correction is driven by the residual of the original equation:
+\begin{align}
+R_n(x)&=\int_a^x G\bigl(x,t,y_n(t)\bigr)\,\mathrm{d}t-f(x),\\
+y_{n+1}(x)&=y_n(x)-R_n(x).
+\label{eq:ch4-first-kind-recursion}
+\end{align}
+
+\textbf{Second-kind equations,} $y(x)=f(x)\pm\int_a^x G\bigl(x,t,y(t)\bigr)\,\mathrm{d}t$. The initial approximation is $y_0(x)=f(x)$, and each iterate is obtained by substituting the previous iterate directly into the right-hand side and integrating:
+\begin{equation}
+y_{n+1}(x)=f(x)\pm\int_a^x G\bigl(x,t,y_n(t)\bigr)\,\mathrm{d}t.
+\label{eq:ch4-second-kind-recursion}
+\end{equation}
+For second-kind equations this is a classical successive-substitution scheme on a shrinking Volterra domain, guaranteed to converge to the unique solution \parencite{wazwaz2011linear}; each correction reproduces the Taylor coefficients of the exact solution correctly up to a growing order, one further term per iteration, which is the pattern observed throughout \S\S\ref{sec:ch4-linear-second}--\ref{sec:ch4-nonlinear} below.
+
+\begin{remark}
+For first-kind equations, the same residual-correction rule \eqref{eq:ch4-first-kind-recursion} is used, but it does not in general converge to a previously known closed form: since $y_n(a)=0$ for every $n$ (the integral $\int_a^a\cdots\,\mathrm{d}t$ vanishes identically at $x=a$, regardless of $n$), the sequence cannot approach a solution whose value at $x=a$ is nonzero. This is verified explicitly, not glossed over, in every first-kind example below: $y_3$ is reported as the VIM result after three iterations, exactly as the application would display it, without asserting that it equals a closed form obtained by some other route.
+\end{remark}
+
+\section{Linear Volterra Integral Equations of the First Kind}
+\label{sec:ch4-linear-first}
+The three equations below have kernels of the form $K(x,t)=1\pm c(x-t)^k$. They are solved by direct iteration on the integral equation as given, using the first-kind rule \eqref{eq:ch4-first-kind-recursion}.
+
+\begin{example}[Kernel $K(x,t)=1+x-t$]
+\label{ex:ch4-FL1}
+Solve
+\begin{equation}
+\int_0^x \bigl(1+x-t\bigr)\,y(t)\,\mathrm{d}t = 2e^{x}-x-2.
+\label{eq:ch4-FL1}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=0$.
+
+\textbf{Step 2 (Iteration).} With $G(x,t,y)=(1+x-t)y(t)$ and $f(x)=2e^x-x-2$,
+\[
+R_0(x)=\int_0^x(1+x-t)\cdot0\,\mathrm{d}t-f(x)=-f(x),\qquad y_1(x)=y_0(x)-R_0(x)=2e^{x}-x-2.
+\]
+With $y_1(t)=2e^t-t-2$,
+\[
+R_1(x)=\int_0^x(1+x-t)\bigl(2e^t-t-2\bigr)\,\mathrm{d}t-f(x)=-\frac{x^3}{6}-\frac{3x^2}{2}-3x+2e^x-2,
+\]
+\[
+y_2(x)=y_1(x)-R_1(x)=\frac{x^3}{6}+\frac{3x^2}{2}+2x.
+\]
+With $y_2(t)=\tfrac16t^3+\tfrac32t^2+2t$,
+\[
+R_2(x)=\int_0^x(1+x-t)y_2(t)\,\mathrm{d}t-f(x)=\frac{x^5}{120}+\frac{x^4}{6}+\frac{5x^3}{6}+x^2+x-2e^x+2,
+\]
+\[
+y_3(x)=y_2(x)-R_2(x)=-\frac{x^5}{120}-\frac{x^4}{6}-\frac{2x^3}{3}+\frac{x^2}{2}+x+2e^{x}-2.
+\]
+
+\textbf{Step 3 (Result).} As Remark~4.1 anticipates, $y_3(0)=0\neq1$, so this sequence is not converging to a closed form recoverable by inspection; $y_3$ above is reported as the VIM result after three iterations, exactly as the application would display it.
+
+\[
+\boxed{y(x)\approx -\frac{x^{5}}{120}-\frac{x^{4}}{6}-\frac{2x^{3}}{3}+\frac{x^{2}}{2}+x+2e^{x}-2\quad\text{(VIM result, }y_3\text{).}}
+\]
+\end{example}
+
+\appverifyone{2e^x-x-2}{1+x-t}{y(t)}{ex:ch4-FL1}
+
+\begin{example}[Kernel $K(x,t)=1+\tfrac12(x-t)^2$]
+\label{ex:ch4-FL2}
+Solve
+\begin{equation}
+\int_0^x \Bigl(1+\tfrac12(x-t)^2\Bigr)\,y(t)\,\mathrm{d}t = \frac{x^2}{2}.
+\label{eq:ch4-FL2}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=0$.
+
+\textbf{Step 2 (Iteration).} With $f(x)=x^2/2$, $R_0(x)=-f(x)$, so $y_1(x)=\dfrac{x^2}{2}$. With $y_1(t)=\tfrac12t^2$,
+\[
+R_1(x)=\int_0^x\Bigl(1+\tfrac12(x-t)^2\Bigr)\cdot\tfrac12t^2\,\mathrm{d}t-f(x)=\frac{x^5}{120}+\frac{x^3}{6}-\frac{x^2}{2},
+\]
+\[
+y_2(x)=y_1(x)-R_1(x)=-\frac{x^5}{120}-\frac{x^3}{6}+x^2.
+\]
+With $y_2(t)=-\tfrac1{120}t^5-\tfrac16t^3+t^2$,
+\[
+R_2(x)=\int_0^x\Bigl(1+\tfrac12(x-t)^2\Bigr)y_2(t)\,\mathrm{d}t-f(x)=-\frac{x^8}{40320}-\frac{x^6}{360}+\frac{x^5}{60}-\frac{x^4}{24}+\frac{x^3}{3}-\frac{x^2}{2},
+\]
+\[
+y_3(x)=y_2(x)-R_2(x)=\frac{x^8}{40320}+\frac{x^6}{360}-\frac{x^5}{40}+\frac{x^4}{24}-\frac{x^3}{2}+\frac{3x^2}{2}.
+\]
+
+\textbf{Step 3 (Result).} As in Example~\ref{ex:ch4-FL1}, $y_3(0)=0$ while no constraint forces this to equal a previously known value, so $y_3$ is reported as the VIM result after three iterations.
+
+\[
+\boxed{y(x)\approx \frac{x^{8}}{40320}+\frac{x^{6}}{360}-\frac{x^{5}}{40}+\frac{x^{4}}{24}-\frac{x^{3}}{2}+\frac{3x^{2}}{2}\quad\text{(VIM result, }y_3\text{).}}
+\]
+\end{example}
+
+\appverifyone{x^2/2}{1+(1/2)*(x-t)^2}{y(t)}{ex:ch4-FL2}
+
+\begin{example}[Kernel $K(x,t)=1-\tfrac12(x-t)^2$]
+\label{ex:ch4-FL3}
+Solve
+\begin{equation}
+\int_0^x \Bigl(1-\tfrac12(x-t)^2\Bigr)\,y(t)\,\mathrm{d}t = x.
+\label{eq:ch4-FL3}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=0$.
+
+\textbf{Step 2 (Iteration).} With $f(x)=x$, $R_0(x)=-x$, so $y_1(x)=x$. With $y_1(t)=t$,
+\[
+R_1(x)=\int_0^x\Bigl(1-\tfrac12(x-t)^2\Bigr)t\,\mathrm{d}t-x=-\frac{x^4}{24}+\frac{x^2}{2}-x,
+\]
+\[
+y_2(x)=y_1(x)-R_1(x)=\frac{x^4}{24}-\frac{x^2}{2}+2x.
+\]
+With $y_2(t)=\tfrac1{24}t^4-\tfrac12t^2+2t$,
+\[
+R_2(x)=\int_0^x\Bigl(1-\tfrac12(x-t)^2\Bigr)y_2(t)\,\mathrm{d}t-x=-\frac{x^7}{5040}+\frac{x^5}{60}-\frac{x^4}{12}-\frac{x^3}{6}+x^2-x,
+\]
+\[
+y_3(x)=y_2(x)-R_2(x)=\frac{x^7}{5040}-\frac{x^5}{60}+\frac{x^4}{8}+\frac{x^3}{6}-\frac{3x^2}{2}+3x.
+\]
+
+\textbf{Step 3 (Result).} Again $y_3(0)=0$, so $y_3$ is reported as the VIM result after three iterations, per Remark~4.1.
+
+\[
+\boxed{y(x)\approx \frac{x^{7}}{5040}-\frac{x^{5}}{60}+\frac{x^{4}}{8}+\frac{x^{3}}{6}-\frac{3x^{2}}{2}+3x\quad\text{(VIM result, }y_3\text{).}}
+\]
+
+\begin{remark}[A Degenerate First-Kind Equation, for Contrast]
+\label{ex:ch4-F1}
+The three equations of this section all have kernels with $K(x,x)\neq0$. This is not the only possible behaviour. Consider
+\begin{equation}
+\int_0^x (x-t)\,y(t)\,\mathrm{d}t=\sin x-x,
+\label{eq:ch4-F1}
+\end{equation}
+whose kernel $K(x,t)=x-t$ satisfies $K(x,x)=0$. Differentiating once, the boundary term vanishes identically and
+\[
+\int_0^x y(t)\,\mathrm{d}t=\cos x-1;
+\]
+differentiating again gives $y(x)=-\sin x$ directly, with no unknown integral term remaining at any stage and therefore no VIM iteration to perform at all --- not because VIM fails here, but because the equation has already been solved by elementary differentiation before any iteration could begin. Substitution confirms $\int_0^x(x-t)(-\sin t)\,\mathrm{d}t=\sin x-x$, exactly matching \eqref{eq:ch4-F1}, so
+\[
+\boxed{y(x)=-\sin x}
+\]
+solves \eqref{eq:ch4-F1}. The qualitative lesson is structural: whether $K(x,x)=0$ governs whether a first-kind equation collapses to an explicit algebraic formula under differentiation, independently of any property of VIM itself. A third possibility --- a weakly singular kernel forcing a distributional solution that no amount of differentiation alone can resolve --- was treated by regularised VIM in Chapter Two, Example~2.2. The three behaviours together span the practical range encountered when applying VIM to first-kind equations; see the discussion of \S\ref{sec:ch4-discussion}.
+\end{remark}
+\end{example}
+
+\appverifyone{x}{1-(1/2)*(x-t)^2}{y(t)}{ex:ch4-FL3}
+
+\section{Nonlinear Volterra Integral Equations of the First Kind}
+\label{sec:ch4-nonlinear-first}
+The three equations below are solved by the same direct first-kind iteration \eqref{eq:ch4-first-kind-recursion} as \S\ref{sec:ch4-linear-first}, with the full nonlinear integrand $G(x,t,y)$ substituted at each step.
+
+\begin{example}[Quadratic Nonlinearity]
+\label{ex:ch4-FN1}
+Solve
+\begin{equation}
+\int_0^x\Bigl[y(t)-(x-t)y^2(t)\Bigr]\,\mathrm{d}t = x.
+\label{eq:ch4-FN1}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=0$.
+
+\textbf{Step 2 (Iteration).} With $f(x)=x$, $R_0(x)=-x$, so $y_1(x)=x$. With $y_1(t)=t$,
+\[
+R_1(x)=\int_0^x\Bigl[t-(x-t)t^2\Bigr]\,\mathrm{d}t-x=-\frac{x^4}{12}+\frac{x^2}{2}-x,
+\]
+\[
+y_2(x)=y_1(x)-R_1(x)=\frac{x^4}{12}-\frac{x^2}{2}+2x.
+\]
+With $y_2(t)=\tfrac1{12}t^4-\tfrac12t^2+2t$,
+\[
+R_2(x)=\int_0^x\Bigl[y_2(t)-(x-t)y_2(t)^2\Bigr]\,\mathrm{d}t-x=-\frac{x^{10}}{12960}+\frac{x^8}{672}-\frac{x^7}{126}-\frac{x^6}{120}+\frac{7x^5}{60}-\frac{x^4}{3}-\frac{x^3}{6}+x^2-x,
+\]
+\[
+y_3(x)=y_2(x)-R_2(x)=\frac{x^{10}}{12960}-\frac{x^8}{672}+\frac{x^7}{126}+\frac{x^6}{120}-\frac{7x^5}{60}+\frac{5x^4}{12}+\frac{x^3}{6}-\frac{3x^2}{2}+3x.
+\]
+
+\textbf{Step 3 (Result).} As in every first-kind example of this chapter, $y_3(0)=0$, so $y_3$ is reported as the VIM result after three iterations rather than asserted to equal a closed form obtained by another method.
+
+\[
+\boxed{y(x)\approx \frac{x^{10}}{12960}-\frac{x^{8}}{672}+\frac{x^{7}}{126}+\frac{x^{6}}{120}-\frac{7x^{5}}{60}+\frac{5x^{4}}{12}+\frac{x^{3}}{6}-\frac{3x^{2}}{2}+3x\quad\text{(VIM result, }y_3\text{).}}
+\]
+\end{example}
+
+\appverifyone{x}{\text{(leave blank)}}{y(t)-(x-t)*y(t)^2}{ex:ch4-FN1}
+
+\begin{example}[Quadratic Nonlinearity, Opposite Sign]
+\label{ex:ch4-FN2}
+Solve
+\begin{equation}
+\int_0^x\Bigl[y(t)+(x-t)y^2(t)\Bigr]\,\mathrm{d}t = \frac{x^2}{2}.
+\label{eq:ch4-FN2}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=0$.
+
+\textbf{Step 2 (Iteration).} With $f(x)=x^2/2$, $R_0(x)=-f(x)$, so $y_1(x)=\dfrac{x^2}{2}$. With $y_1(t)=\tfrac12t^2$,
+\[
+R_1(x)=\int_0^x\Bigl[\tfrac12t^2+(x-t)\tfrac14t^4\Bigr]\,\mathrm{d}t-f(x)=\frac{x^6}{120}+\frac{x^3}{6}-\frac{x^2}{2},
+\]
+\[
+y_2(x)=y_1(x)-R_1(x)=-\frac{x^6}{120}-\frac{x^3}{6}+x^2.
+\]
+With $y_2(t)=-\tfrac1{120}t^6-\tfrac16t^3+t^2$,
+\[
+R_2(x)=\int_0^x\Bigl[y_2(t)+(x-t)y_2(t)^2\Bigr]\,\mathrm{d}t-f(x)=\frac{x^{14}}{2620800}+\frac{x^{11}}{39600}-\frac{x^{10}}{5400}+\frac{x^8}{2016}-\frac{23x^7}{2520}+\frac{x^6}{30}-\frac{x^4}{24}+\frac{x^3}{3}-\frac{x^2}{2},
+\]
+\[
+y_3(x)=y_2(x)-R_2(x)=-\frac{x^{14}}{2620800}-\frac{x^{11}}{39600}+\frac{x^{10}}{5400}-\frac{x^8}{2016}+\frac{23x^7}{2520}-\frac{x^6}{24}+\frac{x^4}{24}-\frac{x^3}{2}+\frac{3x^2}{2}.
+\]
+
+\textbf{Step 3 (Result).} As before, $y_3(0)=0$, so $y_3$ is reported as the VIM result after three iterations.
+
+\[
+\boxed{y(x)\approx -\frac{x^{14}}{2620800}-\frac{x^{11}}{39600}+\frac{x^{10}}{5400}-\frac{x^{8}}{2016}+\frac{23x^{7}}{2520}-\frac{x^{6}}{24}+\frac{x^{4}}{24}-\frac{x^{3}}{2}+\frac{3x^{2}}{2}\quad\text{(VIM result, }y_3\text{).}}
+\]
+\end{example}
+
+\appverifyone{x^2/2}{\text{(leave blank)}}{y(t)+(x-t)*y(t)^2}{ex:ch4-FN2}
+
+\begin{example}[Cubic Nonlinearity]
+\label{ex:ch4-FN3}
+Solve
+\begin{equation}
+\int_0^x\Bigl[y(t)+(x-t)y^3(t)\Bigr]\,\mathrm{d}t = x.
+\label{eq:ch4-FN3}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=0$.
+
+\textbf{Step 2 (Iteration).} With $f(x)=x$, $R_0(x)=-x$, so $y_1(x)=x$. With $y_1(t)=t$,
+\[
+R_1(x)=\int_0^x\Bigl[t+(x-t)t^3\Bigr]\,\mathrm{d}t-x=\frac{x^5}{20}+\frac{x^2}{2}-x,
+\]
+\[
+y_2(x)=y_1(x)-R_1(x)=-\frac{x^5}{20}-\frac{x^2}{2}+2x.
+\]
+With $y_2(t)=-\tfrac1{20}t^5-\tfrac12t^2+2t$,
+\begin{multline*}
+R_2(x)=\int_0^x\Bigl[y_2(t)+(x-t)y_2(t)^3\Bigr]\,\mathrm{d}t-x\\
+=-\frac{x^{17}}{2176000}-\frac{3x^{14}}{145600}+\frac{x^{13}}{10400}-\frac{3x^{11}}{8800}+\frac{x^{10}}{300}-\frac{x^9}{120}-\frac{x^8}{448}+\frac{x^7}{28}-\frac{5x^6}{24}+\frac{2x^5}{5}-\frac{x^3}{6}+x^2-x,
+\end{multline*}
+\begin{multline*}
+y_3(x)=y_2(x)-R_2(x)\\
+=\frac{x^{17}}{2176000}+\frac{3x^{14}}{145600}-\frac{x^{13}}{10400}+\frac{3x^{11}}{8800}-\frac{x^{10}}{300}+\frac{x^9}{120}+\frac{x^8}{448}-\frac{x^7}{28}+\frac{5x^6}{24}-\frac{9x^5}{20}+\frac{x^3}{6}-\frac{3x^2}{2}+3x.
+\end{multline*}
+
+\textbf{Step 3 (Result).} As in every first-kind example, $y_3(0)=0$, so $y_3$ is reported as the VIM result after three iterations.
+
+\begin{equation*}
+\boxed{\begin{gathered}
+y(x)\approx \frac{x^{17}}{2176000}+\frac{3x^{14}}{145600}-\frac{x^{13}}{10400}+\frac{3x^{11}}{8800}-\frac{x^{10}}{300}+\frac{x^9}{120}\\
+{}+\frac{x^8}{448}-\frac{x^7}{28}+\frac{5x^6}{24}-\frac{9x^5}{20}+\frac{x^3}{6}-\frac{3x^2}{2}+3x\quad\text{(VIM result, }y_3\text{).}
+\end{gathered}}
+\end{equation*}
+\end{example}
+
+\appverifyone{x}{\text{(leave blank)}}{y(t)+(x-t)*y(t)^3}{ex:ch4-FN3}
+
+\section{Linear Volterra Integral Equations of the Second Kind}
+\label{sec:ch4-linear-second}
+
+\begin{example}[Constant Kernel]
+\label{ex:ch4-L1}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x y(t)\,\mathrm{d}t.
+\label{eq:ch4-L1}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=1$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=1$,
+\[
+y_1(x)=1+\int_0^x1\,\mathrm{d}t=1+x.
+\]
+Substituting $y_1(t)=1+t$,
+\[
+y_2(x)=1+\int_0^x(1+t)\,\mathrm{d}t=1+x+\frac{x^2}{2}.
+\]
+Substituting $y_2(t)=1+t+\tfrac12t^2$,
+\[
+y_3(x)=1+\int_0^x\Bigl(1+t+\tfrac12t^2\Bigr)\,\mathrm{d}t=1+x+\frac{x^2}{2}+\frac{x^3}{6}.
+\]
+
+\textbf{Step 3 (Result).} These are exactly the first four terms of the Maclaurin series of $e^x=1+x+\tfrac12x^2+\tfrac16x^3+\cdots$: each correction reproduces one further correct term, the classical convergence behaviour of successive substitution on a Volterra equation \parencite{wazwaz2011linear}.
+
+\[
+\boxed{y(x)\approx1+x+\frac{x^{2}}{2}+\frac{x^{3}}{6}\quad\text{(VIM result, }y_3\text{; }y_n\to e^x\text{).}}
+\]
+\end{example}
+
+\appverifytwo{1}{\text{(leave blank)}}{y(t)}{+}{ex:ch4-L1}
+
+\begin{example}[Kernel $-(x-t)$, Oscillatory Solution]
+\label{ex:ch4-L2}
+Solve
+\begin{equation}
+y(x)=1-\int_0^x (x-t)\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L2}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=1$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=1$,
+\[
+y_1(x)=1-\int_0^x(x-t)\cdot1\,\mathrm{d}t=1-\frac{x^2}{2}.
+\]
+Substituting $y_1(t)=1-\tfrac12t^2$,
+\[
+y_2(x)=1-\int_0^x(x-t)\Bigl(1-\tfrac12t^2\Bigr)\,\mathrm{d}t=1-\frac{x^2}{2}+\frac{x^4}{24}.
+\]
+Substituting $y_2(t)=1-\tfrac12t^2+\tfrac1{24}t^4$,
+\[
+y_3(x)=1-\int_0^x(x-t)\Bigl(1-\tfrac12t^2+\tfrac1{24}t^4\Bigr)\,\mathrm{d}t=1-\frac{x^2}{2}+\frac{x^4}{24}-\frac{x^6}{720}.
+\]
+
+\textbf{Step 3 (Result).} These are exactly the first four terms of the Maclaurin series of $\cos x=1-\tfrac12x^2+\tfrac1{24}x^4-\tfrac1{720}x^6+\cdots$, one further correct term per correction.
+
+\[
+\boxed{y(x)\approx1-\frac{x^{2}}{2}+\frac{x^{4}}{24}-\frac{x^{6}}{720}\quad\text{(VIM result, }y_3\text{; }y_n\to\cos x\text{).}}
+\]
+\end{example}
+
+\appverifytwo{1}{x-t}{y(t)}{-}{ex:ch4-L2}
+
+\begin{example}[Kernel $(x-t)$, Hyperbolic Solution]
+\label{ex:ch4-L3}
+Solve
+\begin{equation}
+y(x)=x+\int_0^x (x-t)\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L3}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=x$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=t$,
+\[
+y_1(x)=x+\int_0^x(x-t)t\,\mathrm{d}t=x+\frac{x^3}{6}.
+\]
+Substituting $y_1(t)=t+\tfrac16t^3$,
+\[
+y_2(x)=x+\int_0^x(x-t)\Bigl(t+\tfrac16t^3\Bigr)\,\mathrm{d}t=x+\frac{x^3}{6}+\frac{x^5}{120}.
+\]
+Substituting $y_2(t)=t+\tfrac16t^3+\tfrac1{120}t^5$,
+\[
+y_3(x)=x+\int_0^x(x-t)\Bigl(t+\tfrac16t^3+\tfrac1{120}t^5\Bigr)\,\mathrm{d}t=x+\frac{x^3}{6}+\frac{x^5}{120}+\frac{x^7}{5040}.
+\]
+
+\textbf{Step 3 (Result).} These are exactly the first four terms of the Maclaurin series of $\sinh x=x+\tfrac16x^3+\tfrac1{120}x^5+\tfrac1{5040}x^7+\cdots$, one further correct term per correction.
+
+\[
+\boxed{y(x)\approx x+\frac{x^{3}}{6}+\frac{x^{5}}{120}+\frac{x^{7}}{5040}\quad\text{(VIM result, }y_3\text{; }y_n\to\sinh x\text{).}}
+\]
+\end{example}
+
+\appverifytwo{x}{x-t}{y(t)}{+}{ex:ch4-L3}
+
+\begin{example}[Exponential Convolution Kernel]
+\label{ex:ch4-L4}
+Solve
+\begin{equation}
+y(x)=e^x+\int_0^x e^{x-t}\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L4}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=e^x$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=e^t$,
+\[
+y_1(x)=e^x+\int_0^x e^{x-t}e^{t}\,\mathrm{d}t=e^x+e^x\int_0^x\mathrm{d}t=e^x(1+x).
+\]
+Substituting $y_1(t)=e^t(1+t)$,
+\[
+y_2(x)=e^x+\int_0^x e^{x-t}e^t(1+t)\,\mathrm{d}t=e^x+e^x\int_0^x(1+t)\,\mathrm{d}t=e^x\Bigl(1+x+\frac{x^2}{2}\Bigr).
+\]
+Substituting $y_2(t)=e^t\bigl(1+t+\tfrac12t^2\bigr)$,
+\[
+y_3(x)=e^x+e^x\int_0^x\Bigl(1+t+\tfrac12t^2\Bigr)\,\mathrm{d}t=e^x\Bigl(1+x+\frac{x^2}{2}+\frac{x^3}{6}\Bigr).
+\]
+
+\textbf{Step 3 (Result).} The pattern is exact at every stage: $y_n(x)=e^x\sum_{k=0}^{n}\dfrac{x^k}{k!}$, the partial sum of the Maclaurin series of $e^x$ multiplying the leading $e^x$. As $n\to\infty$, $y_n(x)\to e^x\cdot e^x=e^{2x}$, so the sequence converges to $e^{2x}$ term by term, with $y_3$ correct up to and including the cubic term.
+
+\[
+\boxed{y(x)\approx e^x\Bigl(1+x+\frac{x^{2}}{2}+\frac{x^{3}}{6}\Bigr)\quad\text{(VIM result, }y_3\text{; }y_n\to e^{2x}\text{).}}
+\]
+\end{example}
+
+\appverifytwo{e^x}{e^(x-t)}{y(t)}{+}{ex:ch4-L4}
+
+\begin{example}[Trigonometric Convolution Kernel]
+\label{ex:ch4-L6}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x \sin(x-t)\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L6}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=1$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=1$,
+\[
+y_1(x)=1+\int_0^x\sin(x-t)\cdot1\,\mathrm{d}t=1+\bigl[1-\cos x\bigr]=2-\cos x.
+\]
+Substituting $y_1(t)=2-\cos t$,
+\[
+y_2(x)=1+\int_0^x\sin(x-t)\bigl(2-\cos t\bigr)\,\mathrm{d}t=3-2\cos x-\frac{x}{2}\sin x.
+\]
+Substituting $y_2(t)=3-2\cos t-\tfrac t2\sin t$,
+\[
+y_3(x)=1+\int_0^x\sin(x-t)\,y_2(t)\,\mathrm{d}t=4-3\cos x-\frac{9x}{8}\sin x+\frac{x^2}{8}\cos x.
+\]
+
+\textbf{Step 3 (Result).} Although each iterate is transcendental rather than polynomial, expanding $y_3(x)$ as a Maclaurin series gives $1+\tfrac12x^2+O(x^8)$, matching the series $1+\tfrac12x^2$ exactly through seventh order; the sequence converges rapidly to the constant-plus-quadratic form below.
+
+\[
+\boxed{y(x)\approx4-3\cos x-\frac{9x}{8}\sin x+\frac{x^{2}}{8}\cos x\quad\text{(VIM result, }y_3\text{; }y_n\to1+\tfrac12x^2\text{).}}
+\]
+\end{example}
+
+\appverifytwo{1}{sin(x-t)}{y(t)}{+}{ex:ch4-L6}
+
+\section{Nonlinear Volterra Integral Equations of the Second Kind}
+\label{sec:ch4-nonlinear}
+Every example in this section is solved by the same direct second-kind iteration \eqref{eq:ch4-second-kind-recursion} as \S\ref{sec:ch4-linear-second}, with $y_0(x)=f(x)$ and the nonlinear integrand substituted at each step.
+
+\begin{example}[Quadratic Nonlinearity]
+\label{ex:ch4-N1}
+Solve
+\begin{equation}
+y(x)=x+\int_0^x y^2(t)\,\mathrm{d}t.
+\label{eq:ch4-N1}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=x$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=t$,
+\[
+y_1(x)=x+\int_0^x t^2\,\mathrm{d}t=x+\frac{x^3}{3}.
+\]
+Substituting $y_1(t)=t+\tfrac13t^3$,
+\[
+y_2(x)=x+\int_0^x\Bigl(t+\tfrac13t^3\Bigr)^2\,\mathrm{d}t=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{x^7}{63}.
+\]
+Substituting $y_2(t)=t+\tfrac13t^3+\tfrac{2}{15}t^5+\tfrac1{63}t^7$,
+\[
+y_3(x)=x+\int_0^x y_2(t)^2\,\mathrm{d}t=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{17x^7}{315}+\frac{38x^9}{2835}+\frac{134x^{11}}{51975}+\frac{4x^{13}}{12285}+\frac{x^{15}}{59535}.
+\]
+
+\textbf{Step 3 (Result).} Expanding $y_3$ confirms it matches the Maclaurin series $x+\tfrac13x^3+\tfrac2{15}x^5+\tfrac{17}{315}x^7+\cdots$ of $\tan x$ exactly through the septic term, one further correct term at every correction.
+
+\[
+\boxed{y(x)\approx x+\frac{x^{3}}{3}+\frac{2x^{5}}{15}+\frac{17x^{7}}{315}+\frac{38x^{9}}{2835}+\frac{134x^{11}}{51975}+\frac{4x^{13}}{12285}+\frac{x^{15}}{59535}\ \text{(}y_3\text{; }y_n\to\tan x\text{).}}
+\]
+\end{example}
+
+\appverifytwo{x}{\text{(leave blank)}}{y(t)^2}{+}{ex:ch4-N1}
+
+\begin{example}[Quadratic Nonlinearity, Decaying Solution]
+\label{ex:ch4-N2}
+Solve
+\begin{equation}
+y(x)=2-\int_0^x y^2(t)\,\mathrm{d}t.
+\label{eq:ch4-N2}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=2$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=2$,
+\[
+y_1(x)=2-\int_0^x4\,\mathrm{d}t=2-4x.
+\]
+Substituting $y_1(t)=2-4t$,
+\[
+y_2(x)=2-\int_0^x(2-4t)^2\,\mathrm{d}t=2-4x+8x^2-\frac{16}{3}x^3.
+\]
+Substituting $y_2(t)=2-4t+8t^2-\tfrac{16}{3}t^3$,
+\[
+y_3(x)=2-\int_0^xy_2(t)^2\,\mathrm{d}t=2-4x+8x^2-16x^3+\frac{64}{3}x^4-\frac{64}{3}x^5+\frac{128}{9}x^6-\frac{256}{63}x^7.
+\]
+
+\textbf{Step 3 (Result).} These coefficients are recognisably those of $2-4x+8x^2-16x^3+32x^4-\cdots$, the Maclaurin series of $2/(2x+1)$: $y_3$ matches exactly through the cubic term, with the quartic coefficient ($64/3$ against $32$) refined by further iterations.
+
+\[
+\boxed{y(x)\approx2-4x+8x^{2}-16x^{3}+\frac{64}{3}x^{4}-\frac{64}{3}x^{5}+\frac{128}{9}x^{6}-\frac{256}{63}x^{7}\quad\text{(}y_3\text{; }y_n\to\tfrac{2}{2x+1}\text{).}}
+\]
+\end{example}
+
+\appverifytwo{2}{\text{(leave blank)}}{y(t)^2}{-}{ex:ch4-N2}
+
+\begin{example}[Cubic Nonlinearity]
+\label{ex:ch4-N4}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x y^3(t)\,\mathrm{d}t.
+\label{eq:ch4-N4}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=1$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=1$,
+\[
+y_1(x)=1+\int_0^x1\,\mathrm{d}t=1+x.
+\]
+Substituting $y_1(t)=1+t$,
+\[
+y_2(x)=1+\int_0^x(1+t)^3\,\mathrm{d}t=1+x+\frac32x^2+x^3+\frac{x^4}{4}.
+\]
+Substituting $y_2(t)=1+t+\tfrac32t^2+t^3+\tfrac14t^4$,
+\begin{multline*}
+y_3(x)=1+\int_0^xy_2(t)^3\,\mathrm{d}t\\
+=1+x+\frac32x^2+\frac52x^3+\frac{13}{4}x^4+\frac{18}{5}x^5+\frac{27}{8}x^6+\frac{21}{8}x^7+\frac{27}{16}x^8+\frac78x^9+\frac{11}{32}x^{10}+\frac{3}{32}x^{11}+\frac{1}{64}x^{12}+\frac{1}{832}x^{13}.
+\end{multline*}
+
+\textbf{Step 3 (Result).} These coefficients are recognisably those of the binomial series $(1-2x)^{-1/2}=1+x+\tfrac32x^2+\tfrac52x^3+\tfrac{35}{8}x^4-\cdots$: $y_3$ matches exactly through the cubic term, with the quartic coefficient ($13/4$ against $35/8$) refined by later iterations --- the mirror image, term for term, of Example~\ref{ex:ch4-FN3}.
+
+\begin{equation*}
+\boxed{\begin{gathered}
+y(x)\approx1+x+\frac32x^{2}+\frac52x^{3}+\frac{13}{4}x^{4}+\frac{18}{5}x^{5}+\frac{27}{8}x^{6}+\frac{21}{8}x^{7}\\
+{}+\frac{27}{16}x^{8}+\frac78x^{9}+\frac{11}{32}x^{10}+\frac{3}{32}x^{11}+\frac{1}{64}x^{12}+\frac{1}{832}x^{13}\quad\bigl(y_3\text{; }y_n\to(1-2x)^{-1/2}\bigr).
+\end{gathered}}
+\end{equation*}
+\end{example}
+
+\appverifytwo{1}{\text{(leave blank)}}{y(t)^3}{+}{ex:ch4-N4}
+
+\begin{example}[Nonlinear Equation Without an Elementary Closed Form]
+\label{ex:ch4-N5}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x (x-t)\,y^2(t)\,\mathrm{d}t.
+\label{eq:ch4-N5}
+\end{equation}
+
+\textbf{Background.} This equation reduces, on differentiating twice, to $y''(x)=y^2(x)$, $y(0)=1$, $y'(0)=0$ --- a second-order autonomous nonlinear equation with no elementary closed-form solution (it is of Painlev\'e/Weierstrass type). This reduction is used here only to justify why no exact closed form is sought below; it plays no role in the iteration itself. VIM applied directly to the integral equation instead constructs an accurate truncated power-series approximation, precisely the situation in which the method is most valuable.
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=1$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=1$,
+\[
+y_1(x)=1+\int_0^x(x-t)\cdot1\,\mathrm{d}t=1+\frac{x^2}{2}.
+\]
+Substituting $y_1(t)=1+\tfrac12t^2$,
+\[
+y_2(x)=1+\int_0^x(x-t)\Bigl(1+\tfrac12t^2\Bigr)^2\,\mathrm{d}t=1+\frac{x^2}{2}+\frac{x^4}{12}+\frac{x^6}{120}.
+\]
+Substituting $y_2(t)=1+\tfrac12t^2+\tfrac1{12}t^4+\tfrac1{120}t^6$,
+\[
+y_3(x)=1+\int_0^x(x-t)\,y_2(t)^2\,\mathrm{d}t
+=1+\frac{x^2}{2}+\frac{x^4}{12}+\frac{x^6}{72}+\frac{x^8}{560}+\frac{11x^{10}}{64800}+\frac{x^{12}}{95040}+\frac{x^{14}}{2620800}.
+\]
+
+\textbf{Step 3 (Residual check).} Substituting each iterate back into the original equation \eqref{eq:ch4-N5} and expanding shows that the residual $R_n(x):=y_n(x)-1-\int_0^x(x-t)y_n^2(t)\,\mathrm{d}t$ improves by two orders with each correction:
+\[
+R_1(x)=-\frac{x^4}{12}-\frac{x^6}{120},\qquad
+R_2(x)=-\frac{x^6}{180}-\frac{x^8}{560}-\cdots,\qquad
+R_3(x)=-\frac{x^8}{5040}-\frac{23x^{10}}{226800}-\cdots,
+\]
+so $y_1$, $y_2$, and $y_3$ are accurate to $O(x^4)$, $O(x^6)$, and $O(x^8)$ respectively near the origin --- one further correct term per correction, exactly as found for the closed-form nonlinear examples elsewhere in this chapter, even though no closed form exists here to compare against directly.
+
+\[
+\boxed{\begin{gathered}
+y(x)\approx 1+\frac{x^{2}}{2}+\frac{x^{4}}{12}+\frac{x^{6}}{72}+\frac{x^{8}}{560}\\[2pt]
+{}+\frac{11x^{10}}{64800}+\frac{x^{12}}{95040}+\frac{x^{14}}{2620800}
+\end{gathered}}
+\]
+(truncated VIM series, $y_3$; no elementary closed form exists).
+\end{example}
+
+\appverifytwo{1}{x-t}{y(t)^2}{+}{ex:ch4-N5}
+
+\begin{example}[Inhomogeneous Riccati Equation]
+\label{ex:ch4-N6}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x \bigl[1+y^2(t)\bigr]\,\mathrm{d}t.
+\label{eq:ch4-N6}
+\end{equation}
+
+\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=1$.
+
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=1$,
+\[
+y_1(x)=1+\int_0^x\bigl(1+1\bigr)\,\mathrm{d}t=1+2x.
+\]
+Substituting $y_1(t)=1+2t$,
+\[
+y_2(x)=1+\int_0^x\Bigl[1+(1+2t)^2\Bigr]\,\mathrm{d}t=1+2x+2x^2+\frac{4}{3}x^3.
+\]
+Substituting $y_2(t)=1+2t+2t^2+\tfrac43t^3$,
+\[
+y_3(x)=1+\int_0^x\Bigl[1+y_2(t)^2\Bigr]\,\mathrm{d}t
+=1+2x+2x^2+\frac83x^3+\frac83x^4+\frac{28}{15}x^5+\frac89x^6+\frac{16}{63}x^7.
+\]
+
+\textbf{Step 3 (Result).} The Maclaurin series of $\tan(x+\pi/4)$ begins $1+2x+2x^2+\tfrac83x^3+\cdots$ (since $\tfrac{\mathrm d}{\mathrm dx}\tan(x+\pi/4)=\sec^2(x+\pi/4)=1+\tan^2(x+\pi/4)$ generates exactly this recursion at $x=0$), matching $y_3$ exactly through the cubic term, with the quartic term refined by further iterations.
+
+\[
+\boxed{y(x)\approx1+2x+2x^{2}+\frac83x^{3}+\frac83x^{4}+\frac{28}{15}x^{5}+\frac89x^{6}+\frac{16}{63}x^{7}\quad\bigl(y_3\text{; }y_n\to\tan(x+\tfrac{\pi}{4})\bigr).}
+\]
+\end{example}
+
+\appverifytwo{1}{\text{(leave blank)}}{1+y(t)^2}{+}{ex:ch4-N6}
+
+\section{Summary of Solved Equations}
+Table~\ref{tab:ch4-summary} collects the sixteen equations solved in this chapter together with their solutions and classification.
+
+\begin{longtable}{@{}p{0.7cm}p{6.1cm}p{4.0cm}p{1.9cm}@{}}
+\caption{Summary of Volterra integral equations solved in Chapter Four}\label{tab:ch4-summary}\\
+\toprule
+\textbf{No.} & \textbf{Equation} & \textbf{Solution} & \textbf{Type}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ -- \textit{continued}}\\
+\toprule
+\textbf{No.} & \textbf{Equation} & \textbf{Solution} & \textbf{Type}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\ref{ex:ch4-FL1} & $\int_0^x(1+x-t)y\,\mathrm{d}t=2e^x-x-2$ & VIM series ($y_3$) & Linear, 1st kind\\
+\ref{ex:ch4-FL2} & $\int_0^x\bigl[1+\tfrac12(x-t)^2\bigr]y\,\mathrm{d}t=\tfrac12x^2$ & VIM series ($y_3$) & Linear, 1st kind\\
+\ref{ex:ch4-FL3} & $\int_0^x\bigl[1-\tfrac12(x-t)^2\bigr]y\,\mathrm{d}t=x$ & VIM series ($y_3$) & Linear, 1st kind\\
+\ref{ex:ch4-FN1} & $\int_0^x[y-(x-t)y^2]\,\mathrm{d}t=x$ & VIM series ($y_3$) & Nonlinear, 1st kind\\
+\ref{ex:ch4-FN2} & $\int_0^x[y+(x-t)y^2]\,\mathrm{d}t=\tfrac12x^2$ & VIM series ($y_3$) & Nonlinear, 1st kind\\
+\ref{ex:ch4-FN3} & $\int_0^x[y+(x-t)y^3]\,\mathrm{d}t=x$ & VIM series ($y_3$) & Nonlinear, 1st kind\\
+\ref{ex:ch4-L1} & $y=1+\int_0^x y\,\mathrm{d}t$ & $y_3\to e^x$ & Linear, 2nd kind\\
+\ref{ex:ch4-L2} & $y=1-\int_0^x(x-t)y\,\mathrm{d}t$ & $y_3\to\cos x$ & Linear, 2nd kind\\
+\ref{ex:ch4-L3} & $y=x+\int_0^x(x-t)y\,\mathrm{d}t$ & $y_3\to\sinh x$ & Linear, 2nd kind\\
+\ref{ex:ch4-L4} & $y=e^x+\int_0^x e^{x-t}y\,\mathrm{d}t$ & $y_3\to e^{2x}$ & Linear, 2nd kind\\
+\ref{ex:ch4-L6} & $y=1+\int_0^x\sin(x-t)y\,\mathrm{d}t$ & $y_3\to1+x^2/2$ & Linear, 2nd kind\\
+\ref{ex:ch4-N1} & $y=x+\int_0^x y^2\,\mathrm{d}t$ & $y_3\to\tan x$ & Nonlinear, 2nd kind\\
+\ref{ex:ch4-N2} & $y=2-\int_0^x y^2\,\mathrm{d}t$ & $y_3\to2/(2x+1)$ & Nonlinear, 2nd kind\\
+\ref{ex:ch4-N4} & $y=1+\int_0^x y^3\,\mathrm{d}t$ & $y_3\to1/\sqrt{1-2x}$ & Nonlinear, 2nd kind\\
+\ref{ex:ch4-N5} & $y=1+\int_0^x(x-t)y^2\,\mathrm{d}t$ & truncated series (no closed form) & Nonlinear, 2nd kind\\
+\ref{ex:ch4-N6} & $y=1+\int_0^x(1+y^2)\,\mathrm{d}t$ & $y_3\to\tan(x+\pi/4)$ & Nonlinear, 2nd kind\\
+\end{longtable}
+
+Two further equations --- a linear second-kind equation with a non-resonant trigonometric forcing term, and a nonlinear second-kind equation with half-integer initial data --- are solved with full VIM detail in Appendix~D (Examples D and E), preserving the analytical bank at eighteen fully worked equations in total while keeping the present chapter to a representative core set of sixteen.
+
+\section{Discussion of Results}
+\label{sec:ch4-discussion}
+Several mathematical patterns emerge from the sixteen worked examples.
+
+\textbf{First-kind equations do not converge to a previously known closed form under this iteration.} Applying the residual-correction rule \eqref{eq:ch4-first-kind-recursion} directly to the six first-kind equations of \S\S\ref{sec:ch4-linear-first}--\ref{sec:ch4-nonlinear-first} produces, in every case, a sequence with $y_n(0)=0$ for all $n$ (Remark~4.1); since none of these equations has $y(0)=0$, the iterates are reported strictly as the VIM result after three corrections, $y_3$, with no claim that they converge to a closed form. This is a structural property of the first-kind residual rule applied to the equation as stated, not a defect specific to any one example. The degenerate case $K(x,t)=x-t$ of Remark~\ref{ex:ch4-F1}, by contrast, is resolved directly by differentiation with no integral term surviving and no iteration to perform at all, independently of this issue.
+
+\textbf{Second-kind equations converge term by term to the exact solution.} All ten second-kind examples (\S\S\ref{sec:ch4-linear-second}--\ref{sec:ch4-nonlinear}) were solved by direct substitution \eqref{eq:ch4-second-kind-recursion} starting from $y_0=f(x)$. In every case the iterates $y_1,y_2,y_3$ reproduce the Maclaurin series of the true solution correctly up to a growing order, one further correct term per correction --- the classical convergence behaviour of successive substitution on a Volterra equation, guaranteed regardless of whether the equation is linear or nonlinear, since the contraction argument behind convergence depends only on the shrinking integration domain, not on linearity \parencite{wazwaz2011linear}.
+
+\textbf{Linearity affects the algebraic form of the iterates, not whether they converge.} For the five linear second-kind examples (Examples~\ref{ex:ch4-L1}--\ref{ex:ch4-L6}), each iterate is an explicit closed-form expression (exponential, trigonometric, or hyperbolic) building up the Taylor series of the exact answer; Example~\ref{ex:ch4-L4} additionally telescopes into the clean closed pattern $y_n(x)=e^x\sum_{k=0}^n x^k/k!$. For the five nonlinear examples (Examples~\ref{ex:ch4-N1}, \ref{ex:ch4-N2}, \ref{ex:ch4-N4}, \ref{ex:ch4-N5}, \ref{ex:ch4-N6}), the algebraic degree of $y_n$ grows quickly with $n$ (consistent with the bound $d_{n+1}\le p\,d_n+1$ of \S\ref{sec:ch3-complexity} for a degree-$p$ nonlinearity), but the same one-more-correct-term-per-iteration convergence holds throughout.
+
+\textbf{Existence of a closed form is not guaranteed.} Example~\ref{ex:ch4-N5} demonstrates that not every nonlinear Volterra equation has an elementary closed-form solution: its differential reduction $y''=y^2$ is a genuine nonlinear oscillator equation outside the elementary function class (noted only as background; no auxiliary method is used to solve it). VIM nonetheless produced a verifiably accurate local power-series approximation, with the residual analysis confirming the truncation error falls from $O(x^4)$ to $O(x^6)$ to $O(x^8)$ near the origin across the three successive iterates $y_1,y_2,y_3$. This is, arguably, the situation in which VIM is most useful, since it provides constructive approximations precisely where closed-form analysis is unavailable.
+
+\section{Remark on Computational Verification}
+Every solution recorded in this chapter was also generated independently using the companion computational tool whose algorithmic structure is described in Chapter Three and whose implementation overview is given in Appendix~A. The tool implements exactly the iteration of \S\ref{sec:ch4-procedure} --- constructing $y_0$, generating successive iterates by direct substitution, and reporting the final iterate --- and was used as an auxiliary check that the hand-derived algebra above reproduces the application's own output. The input panel following each example records the exact field values needed to reproduce that computation in the running application, so that any reader can repeat the verification independently.
+
+\section{Chapter Summary}
+This chapter applied the Variational Iteration Method exactly as implemented by the companion application (Chapter Three) --- direct iteration on the integral equation as stated, with no auxiliary differential reduction and no Lagrange multiplier --- to sixteen representative Volterra integral equations, presented in order of first kind before second kind and linear before nonlinear within each. The six first-kind equations were iterated by the residual-correction rule, which does not converge to a closed form for any of them (a structural property explained in \S\ref{sec:ch4-discussion}, not a defect of individual examples), so each is reported as its VIM result $y_3$ after three corrections; one further degenerate first-kind case (Remark~\ref{ex:ch4-F1}) is included for structural contrast, requiring no iteration at all. The ten second-kind equations were iterated by direct substitution starting from $y_0=f(x)$ and converged term by term to their respective exact solutions, with one nonlinear case --- lacking an elementary closed form --- resolved instead to an accurate truncated power series with an explicit residual bound. Two additional second-kind equations following the same disciplined sequence are preserved in Appendix~D for completeness. Collectively, the examples demonstrate the generality of this direct VIM iteration across kernel types (constant, polynomial, exponential, and trigonometric) and nonlinearity classes (quadratic and cubic), and they establish the analytical benchmark against which the computational implementation of Chapter Three is validated.

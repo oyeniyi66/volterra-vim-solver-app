@@ -1,0 +1,805 @@
+\chapter{Source Code}
+\label{app:source-code}
+
+This appendix presents the \textbf{complete source code} of the companion computational tool used to generate and cross-check the worked examples of Chapter Four, exactly as implemented in the project repository. Each Dart module is shown in full, preceded by a brief explanation of its purpose and its role in the VIM solving workflow described algorithmically in Chapter Three. The listings use line numbers to support cross-referencing during project defence. For security, the OpenAI API key in \texttt{app\_config.dart} is replaced by a placeholder in this document; the running application uses a locally configured key.
+
+The code is organised in the same order a developer encounters when tracing execution: entry point and configuration, navigation, user-interface screens, API and solver pipeline, equation parsing and prompts, solution processing, theming, and reusable widgets.
+
+\section{File 1: main.dart}
+\label{sec:code-main-dart}
+
+Application entry point. Initialises Provider dependencies (ThemeProvider, OpenAIService, VolterraSolver) and launches WelcomeScreen.
+
+\lstinputlisting[
+  caption={Complete source: main.dart},
+  label={lst:main-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/main.dart}
+
+\clearpage
+
+\section{File 2: app\_config.dart}
+\label{sec:code-app-config-dart}
+
+Central configuration for OpenAI model identifiers. API key placeholder shown for security in this document.
+
+\lstinputlisting[
+  caption={Complete source: app\_config.dart},
+  label={lst:app-config-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{listings/app_config.dart}
+
+\clearpage
+
+\section{File 3: app\_router.dart}
+\label{sec:code-app-router-dart}
+
+Custom page-route transitions (fade, slide, scale) used across navigation.
+
+\lstinputlisting[
+  caption={Complete source: app\_router.dart},
+  label={lst:app-router-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/app_router.dart}
+
+\clearpage
+
+\section{File 4: welcome\_screen.dart}
+\label{sec:code-welcome-screen-dart}
+
+Home/welcome screen with animated mathematical background and navigation to Input and History.
+
+\lstinputlisting[
+  caption={Complete source: welcome\_screen.dart},
+  label={lst:welcome-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/welcome_screen.dart}
+
+\clearpage
+
+\section{File 5: input\_screen.dart}
+\label{sec:code-input-screen-dart}
+
+Primary equation entry: manual fields, free-form equation, image OCR capture, iteration count, and kind selection.
+
+\lstinputlisting[
+  caption={Complete source: input\_screen.dart},
+  label={lst:input-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/input_screen.dart}
+
+\clearpage
+
+\section{File 6: preview\_screen.dart}
+\label{sec:code-preview-screen-dart}
+
+Displays parsed equation in readable typeset form before solving; confirms kind and iteration settings.
+
+\lstinputlisting[
+  caption={Complete source: preview\_screen.dart},
+  label={lst:preview-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/preview_screen.dart}
+
+\clearpage
+
+\section{File 7: countdown\_screen.dart}
+\label{sec:code-countdown-screen-dart}
+
+Progress UI during phased VIM solving; shows current phase (y0, y1, ..., ans).
+
+\lstinputlisting[
+  caption={Complete source: countdown\_screen.dart},
+  label={lst:countdown-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/countdown_screen.dart}
+
+\clearpage
+
+\section{File 8: result\_screen.dart}
+\label{sec:code-result-screen-dart}
+
+Renders parsed VIM solution sections with ReadableMathText and step explanations.
+
+\lstinputlisting[
+  caption={Complete source: result\_screen.dart},
+  label={lst:result-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/result_screen.dart}
+
+\clearpage
+
+\section{File 9: history\_screen.dart}
+\label{sec:code-history-screen-dart}
+
+Lists previously solved equations stored in SharedPreferences.
+
+\lstinputlisting[
+  caption={Complete source: history\_screen.dart},
+  label={lst:history-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/history_screen.dart}
+
+\clearpage
+
+\section{File 10: openai\_service.dart}
+\label{sec:code-openai-service-dart}
+
+HTTP client for OpenAI Chat Completions (VIM phases) and Vision OCR endpoints.
+
+\lstinputlisting[
+  caption={Complete source: openai\_service.dart},
+  label={lst:openai-service-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/openai_service.dart}
+
+\clearpage
+
+\section{File 11: volterra\_solver.dart}
+\label{sec:code-volterra-solver-dart}
+
+Top-level solver orchestration: quality refinement loop and final answer verification.
+
+\lstinputlisting[
+  caption={Complete source: volterra\_solver.dart},
+  label={lst:volterra-solver-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/volterra_solver.dart}
+
+\clearpage
+
+\section{File 12: iteration\_solver.dart}
+\label{sec:code-iteration-solver-dart}
+
+Phased API calls for y0, y1...yN, ans with per-section quality retries.
+
+\lstinputlisting[
+  caption={Complete source: iteration\_solver.dart},
+  label={lst:iteration-solver-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/iteration_solver.dart}
+
+\clearpage
+
+\section{File 13: vim\_prompts.dart}
+\label{sec:code-vim-prompts-dart}
+
+Shape-specific VIM prompt templates and correction blocks for each \texttt{\#\#SECTION} phase.
+
+\lstinputlisting[
+  caption={Complete source: vim\_prompts.dart},
+  label={lst:vim-prompts-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/vim_prompts.dart}
+
+\clearpage
+
+\section{File 14: equation\_utils.dart}
+\label{sec:code-equation-utils-dart}
+
+Equation parsing, EquationInput model, first/second kind classification, OCR repair, LaTeX/readable builders.
+
+\lstinputlisting[
+  caption={Complete source: equation\_utils.dart},
+  label={lst:equation-utils-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/equation_utils.dart}
+
+\clearpage
+
+\section{File 15: solution\_parser.dart}
+\label{sec:code-solution-parser-dart}
+
+Parses \texttt{\#\#SECTION} blocks into SolutionSection objects; iterate handoff between phases.
+
+\lstinputlisting[
+  caption={Complete source: solution\_parser.dart},
+  label={lst:solution-parser-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_parser.dart}
+
+\clearpage
+
+\section{File 16: solution\_quality.dart}
+\label{sec:code-solution-quality-dart}
+
+Detects VIM defects (wrong formula, decimals, unevaluated integrals) and triggers retries.
+
+\lstinputlisting[
+  caption={Complete source: solution\_quality.dart},
+  label={lst:solution-quality-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_quality.dart}
+
+\clearpage
+
+\section{File 17: solution\_worker.dart}
+\label{sec:code-solution-worker-dart}
+
+Normalises raw API output into display-ready solution steps.
+
+\lstinputlisting[
+  caption={Complete source: solution\_worker.dart},
+  label={lst:solution-worker-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_worker.dart}
+
+\clearpage
+
+\section{File 18: solution\_math.dart}
+\label{sec:code-solution-math-dart}
+
+LaTeX repair, notation alignment, and math fragment sanitisation for rendering.
+
+\lstinputlisting[
+  caption={Complete source: solution\_math.dart},
+  label={lst:solution-math-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_math.dart}
+
+\clearpage
+
+\section{File 19: volterra\_notation.dart}
+\label{sec:code-volterra-notation-dart}
+
+User iterate symbol mapping (e.g.\ $u_n$ vs $y_n$) for consistent display.
+
+\lstinputlisting[
+  caption={Complete source: volterra\_notation.dart},
+  label={lst:volterra-notation-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/volterra_notation.dart}
+
+\clearpage
+
+\section{File 20: step\_explanation.dart}
+\label{sec:code-step-explanation-dart}
+
+Generates contextual pedagogical notes for each solution step line.
+
+\lstinputlisting[
+  caption={Complete source: step\_explanation.dart},
+  label={lst:step-explanation-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/step_explanation.dart}
+
+\clearpage
+
+\section{File 21: settings\_helper.dart}
+\label{sec:code-settings-helper-dart}
+
+Persists user preferences and history entries via SharedPreferences.
+
+\lstinputlisting[
+  caption={Complete source: settings\_helper.dart},
+  label={lst:settings-helper-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/settings_helper.dart}
+
+\clearpage
+
+\section{File 22: theme\_provider.dart}
+\label{sec:code-theme-provider-dart}
+
+Light/dark theme state and persistence.
+
+\lstinputlisting[
+  caption={Complete source: theme\_provider.dart},
+  label={lst:theme-provider-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme_provider.dart}
+
+\clearpage
+
+\section{File 23: theme/app\_theme.dart}
+\label{sec:code-theme-app-theme-dart}
+
+Material colour schemes and typography for the application.
+
+\lstinputlisting[
+  caption={Complete source: theme/app\_theme.dart},
+  label={lst:theme-app-theme-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme/app_theme.dart}
+
+\clearpage
+
+\section{File 24: theme/volterra\_ui.dart}
+\label{sec:code-theme-volterra-ui-dart}
+
+Shared UI dimensions, gradients, and component styling constants.
+
+\lstinputlisting[
+  caption={Complete source: theme/volterra\_ui.dart},
+  label={lst:theme-volterra-ui-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme/volterra_ui.dart}
+
+\clearpage
+
+\section{File 25: theme/solution\_typography.dart}
+\label{sec:code-theme-solution-typography-dart}
+
+Typography scale for solution step rendering.
+
+\lstinputlisting[
+  caption={Complete source: theme/solution\_typography.dart},
+  label={lst:theme-solution-typography-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme/solution_typography.dart}
+
+\clearpage
+
+\section{File 26: widgets/app\_widgets.dart}
+\label{sec:code-widgets-app-widgets-dart}
+
+Reusable UI components: buttons, cards, equation chips, app bars.
+
+\lstinputlisting[
+  caption={Complete source: widgets/app\_widgets.dart},
+  label={lst:widgets-app-widgets-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/app_widgets.dart}
+
+\clearpage
+
+\section{File 27: widgets/readable\_math\_text.dart}
+\label{sec:code-widgets-readable-math-text-dart}
+
+Typeset mathematics via flutter\_math\_fork; converts Unicode/LaTeX internally.
+
+\lstinputlisting[
+  caption={Complete source: widgets/readable\_math\_text.dart},
+  label={lst:widgets-readable-math-text-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/readable_math_text.dart}
+
+\clearpage
+
+\section{File 28: widgets/input\_responsive.dart}
+\label{sec:code-widgets-input-responsive-dart}
+
+Responsive layout helpers for the input form on different screen sizes.
+
+\lstinputlisting[
+  caption={Complete source: widgets/input\_responsive.dart},
+  label={lst:widgets-input-responsive-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/input_responsive.dart}
+
+\clearpage
+
+\section{File 29: widgets/solution\_notes\_scope.dart}
+\label{sec:code-widgets-solution-notes-scope-dart}
+
+InheritedWidget scope for toggling step explanation notes.
+
+\lstinputlisting[
+  caption={Complete source: widgets/solution\_notes\_scope.dart},
+  label={lst:widgets-solution-notes-scope-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/solution_notes_scope.dart}
+
+\clearpage
+
+\section{File 30: widgets/solution\_scroll\_scope.dart}
+\label{sec:code-widgets-solution-scroll-scope-dart}
+
+Scroll coordination for long solution sections on the result screen.
+
+\lstinputlisting[
+  caption={Complete source: widgets/solution\_scroll\_scope.dart},
+  label={lst:widgets-solution-scroll-scope-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/solution_scroll_scope.dart}
+
+\clearpage
+
+\section{Complete File Inventory}
+Table~\ref{tab:file-inventory} lists the Dart modules comprising the implementation and their responsibilities, for quick reference alongside the listings above.
+
+\begin{longtable}{@{}p{4.5cm}p{9cm}@{}}
+\caption{Flutter application module inventory}\label{tab:file-inventory}\\
+\toprule
+\textbf{Module} & \textbf{Responsibility} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- \textit{continued}}\\
+\toprule
+\textbf{Module} & \textbf{Responsibility} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{main.dart} & Application entry; Provider wiring for theme, OpenAI, solver \\
+\texttt{welcome\_screen.dart} & Landing screen and navigation hub \\
+\texttt{input\_screen.dart} & Manual equation entry and image capture for OCR \\
+\texttt{preview\_screen.dart} & Parsed equation preview and solve configuration \\
+\texttt{countdown\_screen.dart} & Progress UI during phased API solving \\
+\texttt{result\_screen.dart} & Parsed VIM sections and typeset mathematics \\
+\texttt{history\_screen.dart} & Persisted solution history via SharedPreferences \\
+\texttt{volterra\_solver.dart} & Orchestrates solve, refinement, verification \\
+\texttt{iteration\_solver.dart} & Phased y0--yN--ans API calls \\
+\texttt{vim\_prompts.dart} & Shape-specific VIM prompt templates \\
+\texttt{equation\_utils.dart} & Parsing, classification, EquationInput model \\
+\texttt{openai\_service.dart} & HTTP client for vision and solve endpoints \\
+\texttt{solution\_parser.dart} & \#\#SECTION parsing and iterate handoff \\
+\texttt{solution\_quality.dart} & Defect detection and retry triggers \\
+\texttt{solution\_worker.dart} & Normalisation pipeline for display \\
+\texttt{solution\_math.dart} & LaTeX repair and notation alignment \\
+\texttt{readable\_math\_text.dart} & flutter\_math\_fork rendering widget \\
+\texttt{app\_router.dart} & Custom page transitions \\
+\texttt{theme\_provider.dart} & Light/dark theme persistence \\
+\end{longtable}
+
+The solver executes the following ordered phases for $n$ user-selected iterations, matching Algorithm~3.1 of Chapter Three: (1)~\texttt{y0} initial guess; (2)~\texttt{y1} through \texttt{yn} integral iterations; (3)~\texttt{ans} final answer; (4)~optional verification pass; (5)~quality-driven section retries up to three refinement cycles.
+
+\chapter{Extended VIM Derivations and Benchmark Problems}
+\label{app:extended-vim}
+
+\section{Second-Kind Linear Equation with Exponential Kernel}
+Consider
+\begin{equation}
+u(x)=e^x+\int_0^x e^{x-t}u(t)\,\mathrm{d}t,\qquad x\in[0,1].
+\end{equation}
+Picard iteration gives $u_0(x)=e^x$ and
+\begin{equation}
+u_1(x)=e^x+\int_0^x e^{x-t}e^t\,\mathrm{d}t=e^x+xe^x,
+\end{equation}
+which is only the \emph{first} Picard iterate, not the exact solution. Differentiating the equation using Leibniz's rule and eliminating the remaining integral with the original equation gives $u'(x)=2u(x)$, $u(0)=1$, so the exact solution is $u(x)=e^{2x}$; direct substitution confirms $e^x+\int_0^xe^{x-t}e^{2t}\,\mathrm{d}t=e^x+e^x(e^x-1)=e^{2x}$. The full VIM derivation, including the Lagrange multiplier $\lambda(t)=-e^{2(x-t)}$, is given in Chapter Four, Example~4.4.
+
+\section{First-Kind Equation with Abel-Type Kernel}
+For
+\begin{equation}
+\int_0^x (x-t)^{-1/2}u(t)\,\mathrm{d}t = x,\qquad x>0,
+\end{equation}
+the weakly singular kernel requires graded quadrature in numerical treatment \cite{brunner2004collocation}. VIM applied formally produces iterates whose behaviour illustrates the sensitivity of first-kind equations to differentiation-based regularisation, in the same spirit as the Abel-type example of Chapter Two (Example~2.2). This benchmark is included to emphasise that well-posed second-kind and regularised first-kind equations remain the primary focus of the analytical and computational treatment in this thesis.
+
+\section{Nonlinear Equation with Non-Constant Forcing}
+Consider
+\begin{equation}
+y(x)=\int_0^x\bigl[2t+y^2(t)\bigr]\,\mathrm{d}t,
+\end{equation}
+so that $y'(x)=2x+y^2(x)$, $y(0)=0$ --- a Riccati equation whose forcing term is not constant. The standard Riccati substitution $y=-w'/w$ transforms this into the linear second-order equation $w''+2xw=0$, a scaled form of Airy's equation, whose solutions are expressed in terms of the Airy functions $\mathrm{Ai}$ and $\mathrm{Bi}$ rather than elementary functions. VIM with $\lambda(t)=-1$ and $y_0(x)=0$ gives
+\begin{equation}
+y_1(x)=\int_0^x 2t\,\mathrm{d}t=x^2,\qquad
+y_2(x)=x^2+\int_0^x t^4\,\mathrm{d}t=x^2+\frac{x^5}{5},
+\end{equation}
+a convergent truncated series consistent with the behaviour of the underlying Airy-type solution near the origin. This example, together with Example~4.12 of Chapter Four, illustrates that nonlinear Volterra equations frequently lead to special-function or non-elementary solutions, for which VIM still produces constructive local approximations \cite{wazwaz2011linear,noei2012successive}.
+
+\section{Compound Integrand with Derivative Term}
+Second-kind equations of the form
+\begin{equation}
+y(x)=x^3+2x+\int_0^x (x-t)^2\bigl[y(t)+t y'(t)+t^2\bigr]\,\mathrm{d}t
+\end{equation}
+arise in viscoelastic models. VIM requires substitution of $y_j(t)$ and $y_j'(t)$ inside the bracket only, preserving the kernel $(x-t)^2$. This example illustrates that the VIM correction functional extends naturally to compound integrands combining the unknown function and its derivative.
+
+\chapter{Literature Review Supplement}
+\label{app:literature}
+
+\section{Classical Numerical Methods for Volterra Equations}
+Collocation methods approximate the solution in piecewise polynomial spaces and enforce the integral equation at collocation nodes \cite{brunner2004collocation}. Product-integration rules account for kernel singularities by factoring known singular behaviour into the quadrature weights \cite{linz1985analytical}. While highly accurate, these methods require substantial implementation effort and do not always expose the symbolic iteration structure valued in teaching.
+
+\section{Semi-Analytical Methods Compared}
+The Adomian decomposition method expresses solutions as infinite series generated by recursive integrals of polynomial nonlinearities. Homotopy perturbation embeds a homotopy parameter and expands in a perturbation series \cite{shang2019volterra}. VIM differs by constructing a correction functional with a Lagrange multiplier chosen to minimise residual growth \cite{he2007variational}. Table~\ref{tab:method-comparison} summarises qualitative features relevant to this project.
+
+\begin{table}[htbp]
+\centering
+\caption{Qualitative comparison of semi-analytical methods}
+\label{tab:method-comparison}
+\begin{tabular}{@{}p{3.2cm}p{3.5cm}p{3.5cm}p{3.5cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{ADM} & \textbf{HPM} & \textbf{VIM} \\
+\midrule
+Initial iterate freedom & High & Moderate & Moderate \\
+Nonlinearity handling & Series of Adomian polynomials & Perturbation expansion & Correction functional \\
+Implementation complexity & Medium & Medium & Low to medium \\
+Iteration transparency & Moderate & Moderate & High \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Additional Worked Examples (Full Steps)}
+\label{app:worked-examples}
+
+\section{Example A: Variable (Non-Difference) Kernel $K(x,t)=t$}
+Solve $y(x)=1+\int_0^x ty(t)\,\mathrm{d}t$.\\
+\noindent\textbf{Step 0.} $y_0(x)=1$.\\
+\textbf{Step 1.} $y_1(x)=1+\int_0^x t\,\mathrm{d}t=1+x^2/2$.\\
+\textbf{Step 2.} $y_2(x)=1+\int_0^x t(1+t^2/2)\,\mathrm{d}t=1+x^2/2+x^4/8$.\\
+\textbf{Step 3.} Continuing yields the series $1+x^2/2+x^4/8+x^6/48+\cdots$, recognisable as the Maclaurin series of $e^{x^2/2}$. Unlike the difference kernels $K(x,t)=x-t$ or $K(x,t)=e^{x-t}$ used in Chapter Four, this kernel depends on the inner variable only, illustrating that VIM applies without modification to non-convolution kernels.
+
+\section{Example B: First-Kind Equation Solved by Single Differentiation}
+Solve $\int_0^x y(t)\,\mathrm{d}t = x^2$. Differentiating once gives $y(x)=2x$ directly; substitution confirms $\int_0^x 2t\,\mathrm{d}t=x^2$.
+
+\section{Example C: Convolution-Type Equation with Trigonometric Forcing}
+Solve $u(x)=\cos x+\int_0^x u(t)\sin(x-t)\,\mathrm{d}t$. Differentiating once (boundary term $\sin(0)u(x)=0$) gives $u'(x)=-\sin x+\int_0^x u(t)\cos(x-t)\,\mathrm{d}t$, with $u'(0)=0$. Differentiating again (boundary term $\cos(0)u(x)=u(x)$) gives
+\[
+u''(x)=-\cos x+u(x)-\int_0^x u(t)\sin(x-t)\,\mathrm{d}t=-\cos x+u(x)-\bigl(u(x)-\cos x\bigr)=0,
+\]
+so $u''(x)=0$ with $u(0)=1$, $u'(0)=0$, giving the constant solution $u(x)=1$. Direct substitution confirms $\cos x+\int_0^x\sin(x-t)\,\mathrm{d}t=\cos x+(1-\cos x)=1$. This example illustrates that a non-trivial-looking convolution kernel can still produce a trivial constant solution once the forcing term is matched correctly to the kernel.
+
+\chapter{Glossary of Symbols}
+\label{app:glossary}
+\begin{longtable}{@{}p{2.5cm}p{11cm}@{}}
+$u(x), y(x)$ & Unknown function \\
+$K(x,t)$ & Kernel \\
+$f(x)$ & Inhomogeneous term \\
+$a, b$ & Integration limits \\
+$y_n(x)$ & $n$th VIM iterate \\
+$R_n(x)$ & Residual at iteration $n$ \\
+$\lambda$ & Lagrange multiplier in VIM \\
+$L[y]$ & Linear part of the governing operator \\
+$N[y]$ & Nonlinear part of the governing operator \\
+$E_n(x)$ & Absolute error of the $n$th iterate against the exact solution \\
+\end{longtable}

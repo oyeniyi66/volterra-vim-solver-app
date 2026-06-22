@@ -1,0 +1,200 @@
+% =============================================================================
+% Final-Year Project Thesis
+% Solution of Linear and Nonlinear Volterra Integral Equations Using VIM
+% =============================================================================
+\documentclass[12pt,a4paper,openany]{report}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{references.bib}
+\DeclareLanguageMapping{english}{american-apa}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{appendix}
+\setlength{\headheight}{26pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!40!black,
+  urlcolor=blue!70!black,
+  pdftitle={Volterra VIM Flutter Thesis},
+}
+
+% ── Theorem environments ──────────────────────────────────────────────────────
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% ── Header / footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ── Listings (code) ───────────────────────────────────────────────────────────
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black},
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  literate=
+    {±}{{$\pm$}}1 {²}{{$^2$}}1 {³}{{$^3$}}1 {·}{{$\cdot$}}1 {¹}{{$^1$}}1
+    {¼}{{1/4}}1 {½}{{1/2}}1 {¾}{{3/4}}1 {×}{{$\times$}}1 {ˣ}{{$^x$}}1
+    {Σ}{{$\Sigma$}}1 {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {γ}{{$\gamma$}}1
+    {δ}{{$\delta$}}1 {λ}{{$\lambda$}}1 {μ}{{$\mu$}}1 {ξ}{{$\xi$}}1
+    {π}{{$\pi$}}1 {τ}{{$\tau$}}1 {ᵃ}{{$^a$}}1 {ᵇ}{{$^b$}}1 {ᵗ}{{$^t$}}1
+    {ᶻ}{{$^z$}}1 {–}{{-{}-}}1 {—}{{-{}-{}-}}1 {“}{{"}}1 {”}{{"}}1
+    {•}{{$\bullet$}}1 {…}{{\ldots}}1 {′}{{$'$}}1
+    {⁰}{{$^0$}}1 {⁴}{{$^4$}}1 {⁵}{{$^5$}}1 {⁶}{{$^6$}}1 {⁷}{{$^7$}}1
+    {⁸}{{$^8$}}1 {⁹}{{$^9$}}1 {ⁿ}{{$^n$}}1
+    {₀}{{$_0$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {₃}{{$_3$}}1 {₄}{{$_4$}}1
+    {₅}{{$_5$}}1 {₆}{{$_6$}}1 {₇}{{$_7$}}1 {₈}{{$_8$}}1 {₉}{{$_9$}}1
+    {ₙ}{{$_n$}}1
+    {⅓}{{1/3}}1 {⅔}{{2/3}}1 {⅕}{{1/5}}1 {⅖}{{2/5}}1 {⅗}{{3/5}}1
+    {⅘}{{4/5}}1 {⅙}{{1/6}}1 {⅚}{{5/6}}1 {⅛}{{1/8}}1 {⅜}{{3/8}}1
+    {⅝}{{5/8}}1 {⅞}{{7/8}}1
+    {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {⇒}{{$\Rightarrow$}}1
+    {∂}{{$\partial$}}1 {∇}{{$\nabla$}}1 {−}{{-}}1 {√}{{$\surd$}}1
+    {∞}{{$\infty$}}1 {∫}{{$\int$}}1 {≈}{{$\approx$}}1 {≥}{{$\geq$}}1
+    {⋅}{{$\cdot$}}1 {─}{{-}}1 {═}{{=}}1 {⚠}{{!}}1,
+}
+
+% ── Metadata (EDIT BEFORE SUBMISSION) ─────────────────────────────────────────
+\newcommand{\thesistitle}{Solution of Linear and Nonlinear Volterra Integral Equations Using the Variational Iteration Method}
+\newcommand{\authorname}{Oyeniyi John Ayomide}
+\newcommand{\matricno}{21/56EB083}
+\newcommand{\department}{Department of Mathematics}
+\newcommand{\institution}{University of Ilorin}
+\newcommand{\supervisor}{Dr. B.M. Yisa}
+\newcommand{\submissiondate}{June 2026}
+
+\begin{document}
+
+% ── Title page ────────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\Large\bfseries \institution\par}
+  \vspace{0.5cm}
+  {\large \department\par}
+  \vfill
+  {\huge\bfseries \thesistitle\par}
+  \vspace{1.5cm}
+  {\Large BY\par}
+  \vspace{0.8cm}
+  {\LARGE\bfseries \authorname\par}
+  \vspace{0.4cm}
+  {\large \matricno\par}
+  \vfill
+  {\large A Project Submitted to the \department\par}
+  {\large \institution\par}
+  {\large In Partial Fulfilment of the Requirements for the Award of\par}
+  {\large Bachelor of Science (B.Sc.) Degree\par}
+  \vspace{1cm}
+  {\large Supervisor: \supervisor\par}
+  \vspace{0.8cm}
+  {\large \submissiondate\par}
+\end{titlepage}
+
+% ── Front matter ──────────────────────────────────────────────────────────────
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\chapter*{Certification}
+\addcontentsline{toc}{chapter}{Certification}
+This is to certify that this project entitled \emph{\thesistitle} was carried out by \authorname\ (\matricno) of the \department, \institution, under the supervision of \supervisor. We certify that this work meets the requirements governing the award of the degree of Bachelor of Science (B.Sc.) in Mathematics, and that it has been approved for its contribution to scientific knowledge and for its literary presentation.
+
+\vspace{2cm}
+\noindent\rule{6cm}{0.4pt}\\
+Supervisor's Signature \hfill Date
+
+\vspace{1.5cm}
+\noindent\rule{6cm}{0.4pt}\\
+Head of Department \hfill Date
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+I, \authorname\ (\matricno), a student of the \department, \institution, hereby declare that this project is the product of my own original research, carried out under the supervision of \supervisor, except where due acknowledgement and reference have been made to the work of others. I further declare that this project has not been submitted, in whole or in part, for the award of any other degree or diploma at this or any other institution, and that I bear full responsibility for its content.
+
+\vspace{2cm}
+\noindent\rule{6cm}{0.4pt}\\
+Student's Signature \hfill Date
+
+\chapter*{Dedication}
+\addcontentsline{toc}{chapter}{Dedication}
+This work is dedicated to the Almighty God, the source of my strength and wisdom, who has been my help in ages past and remains my hope for the years to come; without His mercy and enablement, this project would not have been possible.
+
+It is also dedicated to my parents, Mr. and Mrs. Oyeniyi, whose unending love, prayers, and sacrifices have been the foundation of everything I have achieved in my academic journey, and to my siblings, Adebara, Micheal, Joseph, Esther, and Israel, for their constant encouragement, patience, and belief in me through every stage of this work.
+
+Finally, I dedicate this project to every teacher and mentor who has invested in my growth over the years, and to all students who, like me, are determined to turn knowledge into purpose.
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+First and foremost, I give thanks to God for His mercy, favour, and strength, without which this project could not have been brought to a successful completion.
+
+My deepest appreciation goes to my supervisor, \supervisor, whose steady encouragement and support were a cornerstone of this work's success. Thank you, sir, for standing by me at every stage of this project. Your mentorship is a gift I do not take for granted, and it has been a rare honour to have benefited from your guidance through both my undergraduate and master's studies. You have instilled in me confidence, resilience, and boldness, all imparted with rigour yet tempered with great kindness. I remain deeply thankful for everything you have done, and I pray God's abundant blessings upon you and your family.
+
+I also appreciate the fatherly support extended by the Head of Department, Prof. A. S. Idowu, toward the successful completion of this dissertation.
+
+My sincere gratitude goes as well to the lecturers who have taught and shaped me: Prof. T. O. Opoola, Prof. O. M. Bamigbola, Prof. M. O. Ibrahim, Prof. O. A. Taiwo, Prof. K. Rauf, Prof. M. S. Dada, Prof. K. O. Babalola, Prof. Olubunmi A. Fadipe-Joseph, Prof. E. O. Titiloye, Prof. Yidiat O. Aderinto, Dr. Catherine N. Ejieji, Dr. J. U. Abubakar, Dr. K. A. Bello, Dr. Gatta N. Bakare, Dr. B. M. Ahmed, Dr. A. O. Uwaheren, Dr. Idayat F. Usamot, Dr. O. T. Olotu, Dr. O. Odetunde, Dr. T. L. Oyekunle, Dr. A. Y. Akinyele, Dr. A. Abdulrahim, and Dr. Halimat O. Abdulkadri, for all they have contributed to the success of this dissertation.
+
+To my family --- my parents, Mr. and Mrs. Oyeniyi, and my siblings, Adebara, Micheal, Joseph, Esther, and Israel --- I owe more thanks than words can express for standing by me; you have truly been my support system.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This project applies the Variational Iteration Method (VIM) to the solution of linear and nonlinear Volterra integral equations of the first and second kind, building the correction functionals and Lagrange multipliers from first principles and iterating each equation directly, with no auxiliary differential reduction. Sixteen representative equations, including quadratic and cubic nonlinearities, are solved with full iterative detail and verified by direct substitution into the original equation; a numerical algorithm formalising the procedure, together with residual- and inter-iterate-norm convergence diagnostics, is presented and cross-checked using a companion cross-platform application, built with Flutter for Android, iOS, desktop, and the web, that lets a user enter an equation, choose the number of iterations, and obtain the resulting iterate and convergence diagnostics independently of the analytical working; its source code is published in a public repository linked from the appendices. The results show that VIM converges term by term to the exact solution for second-kind equations regardless of linearity, converges to accurate truncated series for nonlinear equations lacking elementary closed forms, and cannot converge to a closed form for the first-kind equations treated, while also highlighting limitations such as sensitivity to kernel singularities and the growth of algebraic complexity with higher-degree nonlinearities.
+
+\textbf{Keywords:} Volterra integral equations, variational iteration method, Lagrange multiplier, Picard iteration, nonlinear integral equations, numerical analysis.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ── Main body ─────────────────────────────────────────────────────────────────
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
+\input{chapter5}
+
+% ── References ────────────────────────────────────────────────────────────────
+\printbibliography[title={References}]
+
+% ── Appendices ────────────────────────────────────────────────────────────────
+\begin{appendices}
+\input{appendices}
+\end{appendices}
+
+\end{document}

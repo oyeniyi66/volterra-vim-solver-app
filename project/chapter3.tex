@@ -1,0 +1,157 @@
+\chapter{CHAPTER THREE: ALGORITHMIC FORMULATION AND NUMERICAL VALIDATION OF THE VARIATIONAL ITERATION METHOD}
+\label{ch:algorithm}
+
+\section{Introduction}
+Chapter Two derived the Variational Iteration Method (VIM) and its calculus-of-variations foundations for Volterra integral equations. This chapter converts the practical iteration into a precise, finite, and reproducible computational algorithm --- exactly the algorithm implemented by the companion application, with no auxiliary differential reduction and no Lagrange-multiplier construction --- examines the growth of algebraic complexity that the algorithm must manage as iterations proceed, and formalises the numerical diagnostics (residual norms, inter-iterate norms, error norms) used to certify convergence. These diagnostics are then applied, as a worked case study, to one of the nonlinear equations of Chapter Four, producing an explicit numerical convergence table. The chapter then introduces the companion application itself --- its purpose, screens, and practical user workflow --- before closing with a short account of how the tool implements the algorithm internally and was used to cross-check every analytical result in Chapter Four; the tool's complete source code is published in the repository linked, with a module-by-module overview, in Appendix~A.
+
+\section{Algorithm for the Variational Iteration Method}
+\label{sec:ch3-algorithm}
+The VIM procedure of Chapter Two is summarised below as a finite algorithm for a Volterra integral equation, applied directly to the equation as stated.
+
+\medskip
+\noindent\textbf{Algorithm 3.1 (VIM for a Volterra integral equation).}
+\begin{enumerate}
+\item \textbf{Input:} the equation's kind (first or second), the source term $f$, the integrand $G(x,t,y)$ (possibly nonlinear), the interval $[a,b]$, and the requested number of iterations $N$.
+\item \textbf{Initial iterate.}
+\[
+y_0(x)=\begin{cases}0, & \text{first kind: }\int_a^xG(x,t,y(t))\,\mathrm{d}t=f(x),\\[2pt] f(x), & \text{second kind: }y(x)=f(x)\pm\int_a^xG(x,t,y(t))\,\mathrm{d}t.\end{cases}
+\]
+\item \textbf{Iteration.} For $n=0,1,\ldots,N-1$, compute, according to kind,
+\[
+\text{first kind: }\ y_{n+1}(x)=y_n(x)-\Bigl(\int_a^xG\bigl(x,t,y_n(t)\bigr)\,\mathrm{d}t-f(x)\Bigr),
+\]
+\[
+\text{second kind: }\ y_{n+1}(x)=f(x)\pm\int_a^xG\bigl(x,t,y_n(t)\bigr)\,\mathrm{d}t,
+\]
+symbolically, simplifying polynomial, exponential, or trigonometric terms as they arise.
+\item \textbf{Residual evaluation.} After each iterate, compute the residual $R_n(x)$ (the bracketed first-kind quantity above, or $y_n(x)-f(x)\mp\int_a^xG\,\mathrm{d}t$ for second kind) and the inter-iterate increment $\Delta_n(x)=y_{n+1}(x)-y_n(x)$.
+\item \textbf{Stopping test.} Terminate if $\|R_n\|_\infty<\varepsilon$ or $\|\Delta_n\|_\infty<\varepsilon$, or if $n=N$; otherwise return to Step~3.
+\item \textbf{Output:} the final iterate $y_N$, recognised against a closed form where the coefficient pattern permits (second-kind equations only, \S\ref{sec:ch4-discussion}), or reported as the VIM result otherwise.
+\end{enumerate}
+
+Every worked example in Chapter Four follows exactly this algorithm; the only difference between examples is the equation's kind and the algebraic form of $G$ at Step~3.
+
+\section{Computational Complexity and Symbolic Growth}
+\label{sec:ch3-complexity}
+Step~3 of Algorithm~3.1 is symbolic, not numerical: each iterate is an explicit closed-form expression, and the cost of the algorithm is governed by the growth of these expressions rather than by floating-point operation counts.
+
+\textbf{Linear second-kind equations.} When $G$ is linear in $y$ (a kernel $K(x,t)$ multiplying $y(t)$), direct substitution reproduces one further correct Taylor coefficient of the exact solution per iteration (the five linear examples of \S\ref{sec:ch4-linear-second}); the symbolic cost grows only as fast as the degree of the partial sum being tracked.
+
+\textbf{Nonlinear equations.} When $G$ contains a polynomial nonlinearity of degree $p$ (quadratic, $p=2$, in Examples~\ref{ex:ch4-FN1}, \ref{ex:ch4-FN2}, \ref{ex:ch4-N1}, \ref{ex:ch4-N2}, \ref{ex:ch4-N5}, and \ref{ex:ch4-N6}; cubic, $p=3$, in Examples~\ref{ex:ch4-FN3} and \ref{ex:ch4-N4}), and $y_n$ is itself a polynomial of degree $d_n$ in $x$, then $G(y_n)$ contains a term of degree $p\,d_n$, and integrating raises the degree by (at most) one further power, so
+\[
+d_{n+1}\le p\,d_n+1.
+\]
+This recursion shows that the symbolic degree of the iterates grows geometrically with $p$: for $p=2$ the degree roughly doubles each iteration, while for $p=3$ it roughly triples. This is the precise mathematical reason that practical VIM computation, whether by hand or by the companion software tool of \S\ref{sec:ch3-tool}, bounds the iteration count: the number of monomial terms that must be tracked and simplified at Step~3 grows rapidly with the degree of nonlinearity, even though each individual iteration is conceptually identical.
+
+\section{Numerical Validation: Residual and Error Norms}
+\label{sec:ch3-validation}
+The stopping criteria of Algorithm~3.1, Step~4, were already introduced in Chapter One, Equation~\eqref{eq:stopping}, alongside the absolute and relative error measures of Equation~\eqref{eq:residual_definition} for cases in which an exact solution $y_{\text{exact}}$ is known. This section applies those diagnostics quantitatively to Example~\ref{ex:ch4-N1} of Chapter Four ($y(x)=x+\int_0^xy^2(t)\,\mathrm{d}t$, exact solution $y(x)=\tan x$) as a representative case study, evaluating the iterates
+\[
+y_1(x)=x+\frac{x^3}{3},\quad y_2(x)=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{x^7}{63},\quad y_3(x)=y_2(x)+\frac{17x^7}{315}-\frac{x^7}{63}+\frac{38x^9}{2835}+\cdots
+\]
+at $x=0.5$, where $\tan(0.5)=0.546302$ to six decimal places.
+
+\begin{table}[htbp]
+\centering
+\caption{Convergence of the VIM iterates of Example~\ref{ex:ch4-N1} at $x=0.5$}
+\label{tab:ch3-convergence}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$n$ & $y_n(0.5)$ & $E_n(0.5)=|y_{\text{exact}}(0.5)-y_n(0.5)|$ & $E_n/E_{n-1}$\\
+\midrule
+1 & 0.541667 & 0.004636 & --\\
+2 & 0.545957 & 0.000345 & 0.0745\\
+3 & 0.546282 & 0.0000201 & 0.0581\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ch3-convergence} shows the error $E_n$ falling by roughly an order of magnitude with each additional iteration, consistent with the term-by-term Taylor-coefficient matching observed analytically in Example~\ref{ex:ch4-N1}: each correction reproduces the exact solution's series exactly up to a growing order, so the leading-order error at a fixed evaluation point $x=0.5$ shrinks geometrically as the first uncorrected term moves to higher degree. This geometric convergence for a quadratic nonlinearity is precisely what the complexity analysis of \S\ref{sec:ch3-complexity} predicts, and it justifies the use of three iterations as a practical default whenever an exact closed form is not immediately recognised from the iterate pattern.
+
+\section{The Volterra VIM Solver Application: Overview and User Guide}
+\label{sec:ch3-app-guide}
+Before describing how the companion tool implements Algorithm~3.1 internally (\S\ref{sec:ch3-tool}), it is useful to introduce the application from the perspective of the person using it. The Volterra VIM Solver is a cross-platform Flutter application, installable on Android, iOS, desktop, and the web from a single codebase, that lets a student, lecturer, or independent reader enter a Volterra integral equation and obtain a fully worked Variational Iteration Method solution --- the same iterate-by-iterate construction presented analytically in Chapter Four --- without performing the symbolic integration by hand. The application is deliberately organised as a short, linear pipeline of five screens, each corresponding to one conceptual stage of solving a problem: \emph{Welcome} (orientation) $\rightarrow$ \emph{Input} (problem definition) $\rightarrow$ \emph{Preview} (confirmation) $\rightarrow$ \emph{Countdown} (computation) $\rightarrow$ \emph{Result} (interpretation), with a sixth, History, screen available at any time as a non-linear branch for revisiting earlier solves. This mirrors, deliberately, the discipline already followed by every worked example in Chapter Four: state the equation, fix the parameters, compute the iterates, and verify the outcome.
+
+\subsection{Welcome Screen}
+\label{sec:ch3-app-welcome}
+The Welcome screen (Figure~\ref{fig:ch3-app-welcome}) is the application's entry point. It establishes branding and orientation through an animated abstract background and presents a single, prominent \textit{Get Started} action that begins a new solve. Deliberately, no mathematical input is requested here: a first-time user, who may be encountering the application (or even Volterra equations) for the first time, is given a moment of orientation before being asked to supply an equation. The version label at the foot of the screen (\texttt{VERSION 1.0 \textperiodcentered\ VOLTERRA}) and a secondary icon for History access complete the screen.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/fig_4_1_welcome.jpg}
+\caption{Welcome screen: application entry point and orientation}
+\label{fig:ch3-app-welcome}
+\end{figure}
+
+\subsection{Input Screen}
+\label{sec:ch3-app-input}
+The Input screen (Figure~\ref{fig:ch3-app-input}) is where the equation and its solving parameters are supplied, and is the most interaction-intensive screen in the application. Two \textit{reference structure} cards at the top remind the user of the canonical algebraic shape of a first-kind equation ($\int_a^xK(x,t)y(t)\,\mathrm{d}t=f(x)$) and a second-kind equation ($y(x)=f(x)+\int_a^xK(x,t)y(t)\,\mathrm{d}t$), with the currently selected kind highlighted, so that the kind chosen further down the screen can be checked visually against the equation being typed. A \textit{Scan Photo} action accepts a photograph of a handwritten or printed equation and extracts its structure via OCR, for users working from lecture notes or a textbook rather than typing the expression directly. Below this, a \textit{field-by-field} form decomposes the equation into its mathematical constituents rather than asking for a single free-form string: the source term $f(x)$, the kernel $K(x,t)$, separate \textit{1st Kind}/\textit{2nd Kind} $y$-term fields (only the field matching the kind selected above is active, so the form cannot represent an inconsistent equation), the lower and upper limits of integration, the number of VIM iterations $N$ to perform, and the name of the integration variable (typically $t$). Each field shows grey example text (for instance $x^3$, $\tfrac16x^3$, or $1/\sqrt{x-t}$) illustrating acceptable input syntax, and a \textit{Field guide} link beside the field-by-field heading opens further explanation for a first-time user. This decomposition reduces ambiguity relative to a single text field and lets the application validate each mathematical role independently, consistent with the disciplined equation-statement step that opens every worked example of Chapter Four. A \textit{Preview Equation} button advances to the next screen once the fields are complete.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/fig_4_2_input.jpg}
+\caption{Input screen: field-by-field equation entry, kind selection, and OCR capture}
+\label{fig:ch3-app-input}
+\end{figure}
+
+\subsection{Preview Screen}
+\label{sec:ch3-app-preview}
+The Preview screen (Figure~\ref{fig:ch3-app-preview}) typesets the equation exactly as it will be solved, labelled with chips showing the classified kind, the requested iteration count, and the integral notation inferred from the supplied limits. When the equation was entered via the Scan Photo action, a \textit{Scanned Image} card is shown above the typeset equation, reproducing the captured photograph alongside the OCR engine's own typeset reading of it, so that the user can compare the original handwriting or print directly against what was extracted before it is committed to a field-by-field form. An explanatory banner states explicitly how many VIM iterations will be run. This screen exists as a deliberate checkpoint: it lets the user catch an OCR misread, a mistyped kernel, or an inappropriate kind selection \emph{before} any computation is performed, rather than after. \textit{Edit} returns to the Input screen for correction, while \textit{Solve} commits to the displayed equation and proceeds.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/fig_4_3_preview.jpg}
+\caption{Preview screen: confirmation checkpoint before solving, showing the scanned-image comparison card produced by OCR capture}
+\label{fig:ch3-app-preview}
+\end{figure}
+
+\subsection{Countdown Screen}
+\label{sec:ch3-app-countdown}
+The Countdown screen (Figure~\ref{fig:ch3-app-countdown}) is shown while the phased solving pipeline of \S\ref{sec:ch3-tool} executes. Rather than an uninformative spinner, it reports the live phase of the underlying algorithm through a row of labelled chips (\textit{Parse}, \textit{Expand}, \textit{Integrate}, \textit{Iterate}, \textit{Format}) together with a percentage indicator and a short description of the current sub-step (for example, ``Reading the equation structure...''). This gives the user visible evidence that the staged construction of $y_0,y_1,\ldots,y_N$ described in Algorithm~3.1 is genuinely taking place section by section, rather than being computed as an opaque single step, and reduces the temptation to abandon the request during the brief delay introduced by the underlying API calls.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/fig_4_4_countdown.jpg}
+\caption{Countdown screen: phase-by-phase solving progress}
+\label{fig:ch3-app-countdown}
+\end{figure}
+
+Once every phase completes, the same screen replaces the progress indicator with a \textit{Solution Ready} confirmation (Figure~\ref{fig:ch3-app-countdown-ready}): a check-mark animation, three summary cards reporting the iteration count \textit{requested}, the iteration count actually \textit{delivered} (which can differ from the request if the pipeline's retry policy of \S\ref{sec:ch3-tool} falls back to the latest valid output before reaching $N$), and the equation's classified \textit{kind}, followed by a \textit{View Solution} button that advances to the Result screen. Surfacing requested-versus-delivered counts explicitly, rather than silently presenting whatever was computed, keeps the user aware of any shortfall before they read the iterate-by-iterate construction.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/fig_4_4b_countdown_ready.jpg}
+\caption{Countdown screen: Solution Ready confirmation, reporting requested versus delivered iterations}
+\label{fig:ch3-app-countdown-ready}
+\end{figure}
+
+\subsection{Result Screen}
+\label{sec:ch3-app-result}
+The Result screen (Figure~\ref{fig:ch3-app-result}) presents the completed solution as a sequence of labelled cards rather than a single final value, again mirroring the step-by-step presentation used throughout Chapter Four: a \textit{Problem} card restating the classified equation (tagged with its kind), an \textit{Initial approximation} card giving $y_0$, one \textit{Iteration} card per correction $y_n(x)$ showing the substitution performed at that step, and a \textit{Final answer} card with the boxed closed-form or truncated-series result. The header carries the requested iteration count as a subtitle and four actions: a \textit{Notes} toggle that optionally surfaces a short pedagogical explanation alongside each step, generated by the step-explanation module described in Appendix~A; a history icon returning to previously solved equations; a copy icon that places the solution on the clipboard for pasting elsewhere; and the settings action common to every screen. A \textit{New Problem} button at the foot of the screen returns to Input to begin again. It is precisely this screen's output that a reader reproduces by entering, into the Input screen, the field values recorded in the application-input panel following each worked example in Chapter Four.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/fig_4_5_result.jpg}
+\caption{Result screen: iterate-by-iterate solution presentation}
+\label{fig:ch3-app-result}
+\end{figure}
+
+\subsection{History Screen and Practical Usage Workflow}
+\label{sec:ch3-app-history}
+A History screen (Figure~\ref{fig:ch3-app-history}), reachable from the Welcome screen, persists previously solved equations as a list of cards, each showing a typeset preview of the equation, the date and time it was solved, and an individual delete action; a sweep icon in the header clears the entire list at once. Re-opening an entry returns directly to its Result screen without recomputation, so a user can revisit earlier work or compare outcomes across different equations without re-entering anything. In practice, recommended use of the application follows the same five-stage path described above: state the equation field by field on Input; verify its classification and typeset form on Preview; allow the phased pipeline to run on Countdown; read the iterate-by-iterate construction on Result; and, where comparison across parameter choices is useful, consult History. This workflow is intentionally not a single-button calculator: by surfacing the equation's classification, the iteration count, and every intermediate iterate explicitly, it keeps the user's attention on the same mathematical structure --- initial approximation, iteration, result --- that Algorithm~3.1 formalises and that every example in Chapter Four follows by hand.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.34\textwidth]{figures/fig_4_6_history.jpg}
+\caption{History screen: previously solved equations with per-entry and bulk delete}
+\label{fig:ch3-app-history}
+\end{figure}
+
+\section{Role of the Companion Computational Tool}
+\label{sec:ch3-tool}
+The symbolic procedure of Algorithm~3.1 was additionally implemented as a cross-platform software tool, built with Flutter and Dart, so that every analytical solution in Chapter Four could be independently regenerated and checked. The tool follows the algorithm directly: it constructs $y_0$ from the supplied initial data, generates $y_1,\ldots,y_N$ in sequence, evaluates the section-level outputs against a set of mathematical-consistency checks (for example, that a final answer does not contain an unevaluated integral, and that the formula used matches the equation's classified kind), and retries a defective section up to three times before falling back to the latest valid output --- a bounded-retry policy ($\texttt{maxPhasedRetries}=3$, $\texttt{maxSolutionRefinements}=3$) chosen to keep the symbolic-growth cost of \S\ref{sec:ch3-complexity} from compounding indefinitely. An automated test suite of over 110 unit and widget tests exercises the parsing, classification, and notation-consistency logic that supports this pipeline.
+
+This tool is presented here strictly as a verification instrument, analogous to using a computer algebra system to check a hand derivation; it does not constitute part of the mathematical method, and no claim in this thesis depends on it beyond the cross-checks recorded after each example in Chapter Four. Readers wishing to inspect the implementation in full may consult Appendix~A, which gives a module-by-module overview together with the public repository link where the complete, current source code is published.
+
+\section{Chapter Summary}
+This chapter formalised the Variational Iteration Method of Chapter Two as Algorithm~3.1, a finite symbolic procedure --- applied directly to the integral equation as stated, with no auxiliary differential reduction and no Lagrange multiplier --- comprising an initial approximation, direct-substitution or residual-correction iteration according to kind, and residual-based termination. An analysis of symbolic growth showed that second-kind equations reproduce one further correct Taylor coefficient of the exact solution per iteration regardless of linearity, while polynomial nonlinearities of degree $p$ cause the iterate degree to grow according to $d_{n+1}\le p\,d_n+1$, explaining the practical need for bounded iteration counts. A numerical convergence table for Example~\ref{ex:ch4-N1} confirmed geometric error decay consistent with this analysis. The chapter then introduced the companion Volterra VIM Solver application from a user's perspective, describing its five-screen pipeline (Welcome, Input, Preview, Countdown, Result) and History branch screen by screen, before closing with an account, at a level appropriate for a mathematics thesis, of how the tool implements Algorithm~3.1 internally and was used solely to verify the worked examples of Chapter Four, with full implementation detail deferred to Appendix~A.

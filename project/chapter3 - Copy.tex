@@ -1,0 +1,81 @@
+\chapter{CHAPTER THREE: ALGORITHMIC FORMULATION AND NUMERICAL VALIDATION OF THE VARIATIONAL ITERATION METHOD}
+\label{ch:algorithm}
+
+\section{Introduction}
+Chapter Two derived the Variational Iteration Method (VIM) from first principles using the calculus of variations and established the correction functional and Lagrange multiplier determination procedure for Volterra integral equations. This chapter converts that analytical procedure into a precise, finite, and reproducible computational algorithm, examines the growth of algebraic complexity that the algorithm must manage as iterations proceed, and formalises the numerical diagnostics (residual norms, inter-iterate norms, error norms) used to certify convergence. These diagnostics are then applied, as a worked case study, to one of the nonlinear equations of Chapter Four, producing an explicit numerical convergence table. The chapter closes with a short account of the companion computational tool that implements the algorithm and that was used to cross-check every analytical result in Chapter Four; the tool's complete source code is reproduced in Appendix~A.
+
+\section{Algorithm for the Variational Iteration Method}
+\label{sec:ch3-algorithm}
+The VIM procedure of Chapter Two (Equations~\eqref{eq:vim-general}--\eqref{eq:vim-target-model}) is summarised below as a finite algorithm for the general nonlinear Volterra equation
+\[
+y(x)=f(x)+\int_a^x K\bigl(x,t,y(t)\bigr)\,\mathrm{d}t,\qquad x\in[a,b].
+\]
+
+\medskip
+\noindent\textbf{Algorithm 3.1 (VIM for a Volterra integral equation of the second kind).}
+\begin{enumerate}
+\item \textbf{Input:} the source term $f$, the kernel $K$, the interval $[a,b]$, the requested number of iterations $N$, and a tolerance $\varepsilon>0$.
+\item \textbf{Reduction.} If convenient, differentiate the equation (using Leibniz's rule) to obtain an equivalent ordinary differential equation $L[y]+N[y]=g$ with initial data inherited from $f$, as in every linear example of Chapter Four and several nonlinear ones.
+\item \textbf{Multiplier determination.} Apply the stationarity conditions of Chapter Two's calculus-of-variations foundation to the linear operator $L$ (varied without restriction if $L$ has constant coefficients, or with the nonlinear part $N$ restricted otherwise) to obtain $\lambda(t)$ in closed form.
+\item \textbf{Initial iterate.} Set $y_0(x)$ equal to the prescribed initial/boundary data (a constant or a low-degree polynomial matching the known derivatives at $x=a$).
+\item \textbf{Iteration.} For $n=0,1,\ldots,N-1$, compute
+\[
+y_{n+1}(x)=y_n(x)+\int_a^x\lambda(t)\Bigl(L[y_n](t)+N[y_n](t)-g(t)\Bigr)\,\mathrm{d}t
+\]
+symbolically, simplifying polynomial, exponential, or trigonometric terms as they arise.
+\item \textbf{Residual evaluation.} After each iterate, compute the residual
+\[
+R_n(x)=y_n(x)-f(x)-\int_a^x K\bigl(x,t,y_n(t)\bigr)\,\mathrm{d}t
+\]
+and the inter-iterate increment $\Delta_n(x)=y_{n+1}(x)-y_n(x)$.
+\item \textbf{Stopping test.} Terminate if $\|R_n\|_\infty<\varepsilon$ or $\|\Delta_n\|_\infty<\varepsilon$, or if $n=N$; otherwise return to Step~5.
+\item \textbf{Output:} the final iterate $y_N$ (or the iterate at which the stopping test was satisfied), recognised in closed form where the coefficient pattern permits, or reported as a truncated series approximation otherwise.
+\end{enumerate}
+
+Every worked example in Chapter Four follows exactly this algorithm; the difference between examples lies only in the multiplier obtained at Step~3 and the algebraic form of the integrand at Step~5.
+
+\section{Computational Complexity and Symbolic Growth}
+\label{sec:ch3-complexity}
+Step~5 of Algorithm~3.1 is symbolic, not numerical: each iterate is an explicit closed-form expression, and the cost of the algorithm is governed by the growth of these expressions rather than by floating-point operation counts. Two distinct growth regimes were observed among the examples of Chapter Four.
+
+\textbf{Linear equations (Convention~1).} Because the multiplier $\lambda$ is the Green's function of the reduced linear operator, the correction integral in Step~5 reproduces the exact solution after a single iteration (Examples~4.1--4.6). The symbolic cost is therefore $O(1)$ in the number of iterations: one integral, evaluated once, suffices regardless of the complexity of the forcing term $f$.
+
+\textbf{Nonlinear equations (Convention~2).} When $N[y_n]$ is a polynomial nonlinearity of degree $p$ (quadratic, $p=2$, in Examples~4.8--4.10, 4.12, 4.13; cubic, $p=3$, in Example~4.11), and $y_n$ is itself a polynomial of degree $d_n$ in $x$, then $N[y_n]=y_n^p$ is a polynomial of degree $p\,d_n$, and integrating against $\lambda$ raises the degree by (at most) one further power, so
+\[
+d_{n+1}\le p\,d_n+1.
+\]
+This recursion shows that the symbolic degree of the iterates grows geometrically with $p$: for $p=2$ the degree roughly doubles each iteration (consistent with $d_0=0,d_1=1,d_2=3,d_3=7$ observed in Example~4.8), while for $p=3$ it roughly triples (consistent with $d_0=0,d_1=1,d_2=4$ in Example~4.11). This is the precise mathematical reason that practical VIM computation, whether by hand or by the companion software tool of \S\ref{sec:ch3-tool}, bounds the iteration count: the number of monomial terms that must be tracked and simplified at Step~5 grows rapidly with the degree of nonlinearity, even though each individual iteration is conceptually identical.
+
+\section{Numerical Validation: Residual and Error Norms}
+\label{sec:ch3-validation}
+The stopping criteria of Algorithm~3.1, Step~7, were already introduced in Chapter One, Equation~\eqref{eq:stopping}, alongside the absolute and relative error measures of Equation~\eqref{eq:residual_definition} for cases in which an exact solution $y_{\text{exact}}$ is known. This section applies those diagnostics quantitatively to Example~4.8 of Chapter Four ($y(x)=x+\int_0^xy^2(t)\,\mathrm{d}t$, exact solution $y(x)=\tan x$) as a representative case study, evaluating the iterates
+\[
+y_1(x)=x,\quad y_2(x)=x+\frac{x^3}{3},\quad y_3(x)=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{x^7}{63}
+\]
+at $x=0.5$, where $\tan(0.5)=0.546302$ to six decimal places.
+
+\begin{table}[htbp]
+\centering
+\caption{Convergence of the VIM iterates of Example 4.8 at $x=0.5$}
+\label{tab:ch3-convergence}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$n$ & $y_n(0.5)$ & $E_n(0.5)=|y_{\text{exact}}(0.5)-y_n(0.5)|$ & $E_n/E_{n-1}$\\
+\midrule
+1 & 0.500000 & 0.046302 & --\\
+2 & 0.541667 & 0.004635 & 0.1001\\
+3 & 0.545957 & 0.000345 & 0.0744\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ch3-convergence} shows the error $E_n$ falling by roughly an order of magnitude with each additional iteration, consistent with the term-by-term Taylor-coefficient matching observed analytically in Example~4.8: each correction reproduces the exact solution's series exactly up to a growing order, so the leading-order error at a fixed evaluation point $x=0.5$ shrinks geometrically as the first uncorrected term moves to higher degree. This behaviour --- exact one-step convergence for linear constant-coefficient reductions, geometric convergence for low-degree polynomial nonlinearities --- is precisely what the complexity analysis of \S\ref{sec:ch3-complexity} predicts, and it justifies the use of three iterations as a practical default whenever an exact closed form is not immediately recognised from the iterate pattern.
+
+\section{Role of the Companion Computational Tool}
+\label{sec:ch3-tool}
+The symbolic procedure of Algorithm~3.1 was additionally implemented as a cross-platform software tool, built with Flutter and Dart, so that every analytical solution in Chapter Four could be independently regenerated and checked. The tool follows the algorithm directly: it constructs $y_0$ from the supplied initial data, generates $y_1,\ldots,y_N$ in sequence, evaluates the section-level outputs against a set of mathematical-consistency checks (for example, that a final answer does not contain an unevaluated integral, and that the formula used matches the equation's classified kind), and retries a defective section up to three times before falling back to the latest valid output --- a bounded-retry policy ($\texttt{maxPhasedRetries}=3$, $\texttt{maxSolutionRefinements}=3$) chosen to keep the symbolic-growth cost of \S\ref{sec:ch3-complexity} from compounding indefinitely. An automated test suite of over 110 unit and widget tests exercises the parsing, classification, and notation-consistency logic that supports this pipeline.
+
+This tool is presented here strictly as a verification instrument, analogous to using a computer algebra system to check a hand derivation; it does not constitute part of the mathematical method, and no claim in this thesis depends on it beyond the cross-checks recorded after each example in Chapter Four. Readers wishing to inspect the implementation in full may consult Appendix~A, which reproduces the complete source code together with a module inventory table.
+
+\section{Chapter Summary}
+This chapter formalised the Variational Iteration Method of Chapter Two as Algorithm~3.1, a finite symbolic procedure comprising reduction, multiplier determination, iteration, and residual-based termination. An analysis of symbolic growth showed that linear constant-coefficient reductions converge in one step under the full-operator multiplier, while polynomial nonlinearities of degree $p$ cause the iterate degree to grow according to $d_{n+1}\le p\,d_n+1$, explaining the practical need for bounded iteration counts. A numerical convergence table for Example~4.8 confirmed geometric error decay consistent with this analysis. Finally, the chapter described, at a level appropriate for a mathematics thesis, the role of the companion computational tool used solely to verify the worked examples of Chapter Four, with full implementation detail deferred to Appendix~A.

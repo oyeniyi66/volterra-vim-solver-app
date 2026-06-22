@@ -1,0 +1,128 @@
+\contentsline {chapter}{Certification}{ii}{chapter*.1}%
+\contentsline {chapter}{Declaration}{iii}{chapter*.2}%
+\contentsline {chapter}{Dedication}{iv}{chapter*.3}%
+\contentsline {chapter}{Acknowledgements}{v}{chapter*.4}%
+\contentsline {chapter}{Abstract}{vi}{chapter*.5}%
+\contentsline {chapter}{\numberline {1}CHAPTER ONE: GENERAL INTRODUCTION}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Background of the Study}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Historical Development of Integral Equations and VIM}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Basic Definitions and Terminology}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Nature and Classification of Integral Equations}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Importance of Variational Methods in Mathematics}{4}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Statement of the Problem}{4}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Aim of the Study}{5}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Objectives of the Study}{6}{section.1.8}%
+\contentsline {section}{\numberline {1.9}Significance of the Study}{6}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Scope of the Study}{7}{section.1.10}%
+\contentsline {section}{\numberline {1.11}Methodology Overview}{8}{section.1.11}%
+\contentsline {section}{\numberline {1.12}Overview of Volterra Integral Equations}{9}{section.1.12}%
+\contentsline {section}{\numberline {1.13}Variational Iteration Method: Conceptual and Mathematical Framework}{10}{section.1.13}%
+\contentsline {section}{\numberline {1.14}Application of VIM to Linear Volterra Integral Equations}{11}{section.1.14}%
+\contentsline {subsection}{\numberline {1.14.1}First-Kind Linear Equations}{11}{subsection.1.14.1}%
+\contentsline {subsection}{\numberline {1.14.2}Second-Kind Linear Equations}{12}{subsection.1.14.2}%
+\contentsline {section}{\numberline {1.15}Application of VIM to Nonlinear Volterra Integral Equations}{13}{section.1.15}%
+\contentsline {subsection}{\numberline {1.15.1}First-Kind Nonlinear Equations}{13}{subsection.1.15.1}%
+\contentsline {subsection}{\numberline {1.15.2}Second-Kind Nonlinear Equations}{14}{subsection.1.15.2}%
+\contentsline {section}{\numberline {1.16}Algorithmic Considerations, Convergence, and Error Analysis}{15}{section.1.16}%
+\contentsline {section}{\numberline {1.17}Definition of Terms}{16}{section.1.17}%
+\contentsline {section}{\numberline {1.18}Organisation of the Project}{17}{section.1.18}%
+\contentsline {chapter}{\numberline {2}CHAPTER TWO: THEORETICAL FRAMEWORK AND VIM}{19}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{19}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Volterra Integral Equations: Basic Concepts}{20}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Kernel Functions and Their Classification}{20}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Symmetric Kernels}{20}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Degenerate (Separable) Kernels}{21}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Singular Kernels}{21}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Existence and Uniqueness Theory}{22}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Banach Fixed-Point Framework}{22}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Uniqueness by Gr\"onwall Inequality}{22}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}Iterated Kernels and Resolvent Theory}{23}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Neumann Expansion}{23}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Resolvent Kernel}{23}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Picard Successive Approximation}{24}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Laplace Transform Methods for Volterra Equations}{24}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Convergence Considerations for Volterra Iterations}{25}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Calculus of Variations Foundations for VIM}{25}{section.2.9}%
+\contentsline {subsection}{\numberline {2.9.1}Functionals and Admissible Variations}{25}{subsection.2.9.1}%
+\contentsline {subsection}{\numberline {2.9.2}Euler--Lagrange Equation}{26}{subsection.2.9.2}%
+\contentsline {subsection}{\numberline {2.9.3}Lagrange Multipliers for Constrained Functionals}{26}{subsection.2.9.3}%
+\contentsline {section}{\numberline {2.10}Variational Iteration Method for Volterra Problems}{26}{section.2.10}%
+\contentsline {subsection}{\numberline {2.10.1}General VIM Structure}{26}{subsection.2.10.1}%
+\contentsline {subsection}{\numberline {2.10.2}Determination of the Lagrange Multiplier}{27}{subsection.2.10.2}%
+\contentsline {subsection}{\numberline {2.10.3}Full VIM Algorithm for Volterra Integral Equations}{27}{subsection.2.10.3}%
+\contentsline {section}{\numberline {2.11}Worked Examples}{28}{section.2.11}%
+\contentsline {section}{\numberline {2.12}Comparative Remarks on Picard, Laplace, Resolvent, and VIM}{31}{section.2.12}%
+\contentsline {section}{\numberline {2.13}Rigorous Form of a VIM Convergence Argument}{32}{section.2.13}%
+\contentsline {section}{\numberline {2.14}Implications for Volterra VIM Modelling}{32}{section.2.14}%
+\contentsline {section}{\numberline {2.15}Chapter Summary}{33}{section.2.15}%
+\contentsline {chapter}{\numberline {3}CHAPTER THREE: ALGORITHMIC FORMULATION AND NUMERICAL VALIDATION OF THE VARIATIONAL ITERATION METHOD}{34}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{34}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Algorithm for the Variational Iteration Method}{35}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Computational Complexity and Symbolic Growth}{35}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Numerical Validation: Residual and Error Norms}{36}{section.3.4}%
+\contentsline {section}{\numberline {3.5}The Volterra VIM Solver Application: Overview and User Guide}{37}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Welcome Screen}{37}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Input Screen}{37}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Preview Screen}{40}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Countdown Screen}{40}{subsection.3.5.4}%
+\contentsline {subsection}{\numberline {3.5.5}Result Screen}{43}{subsection.3.5.5}%
+\contentsline {subsection}{\numberline {3.5.6}History Screen and Practical Usage Workflow}{44}{subsection.3.5.6}%
+\contentsline {section}{\numberline {3.6}Role of the Companion Computational Tool}{45}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Chapter Summary}{45}{section.3.7}%
+\contentsline {chapter}{\numberline {4}CHAPTER FOUR: SOLUTION OF LINEAR AND NONLINEAR VOLTERRA INTEGRAL EQUATIONS BY THE VARIATIONAL ITERATION METHOD}{46}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{46}{section.4.1}%
+\contentsline {section}{\numberline {4.2}General VIM Iteration Procedure}{47}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Linear Volterra Integral Equations of the First Kind}{48}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Nonlinear Volterra Integral Equations of the First Kind}{52}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Linear Volterra Integral Equations of the Second Kind}{56}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Nonlinear Volterra Integral Equations of the Second Kind}{61}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Summary of Solved Equations}{68}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Discussion of Results}{69}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Remark on Computational Verification}{70}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Chapter Summary}{71}{section.4.10}%
+\contentsline {chapter}{\numberline {5}SUMMARY, CONCLUSION AND RECOMMENDATIONS}{72}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{72}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Summary of the Entire Project}{72}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Key Mathematical Findings}{73}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Finding 1: The First-Kind Residual Rule Cannot Converge to a Nonzero Initial Value}{73}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Finding 2: Second-Kind Equations Converge Term by Term Regardless of Linearity}{74}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Finding 3: Existence of an Elementary Closed Form Is Not Guaranteed}{74}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Finding 4: Kernel Structure Governs Whether a First-Kind Equation Needs Iteration at All}{74}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Finding 5: Verification by Substitution into the Original Equation Is Essential}{75}{subsection.5.3.5}%
+\contentsline {section}{\numberline {5.4}Contributions of the Study}{75}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Contribution 1: A Rigorous, Self-Contained Exposition of VIM for Volterra Equations}{75}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Contribution 2: A Bank of Sixteen Fully Verified Worked Examples}{75}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Contribution 3: An Explicit Algorithmic Formulation with Complexity Analysis}{76}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Contribution 4: An Explicit Limitation Result for First-Kind Equations}{76}{subsection.5.4.4}%
+\contentsline {subsection}{\numberline {5.4.5}Contribution 5: An Independently Verifiable Computational Cross-Check}{76}{subsection.5.4.5}%
+\contentsline {section}{\numberline {5.5}Limitations}{76}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Scope of the Equation Bank}{76}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Absence of a General A Priori Error Bound for Nonlinear Equations}{76}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Reliance on Recognisable Closed Forms}{77}{subsection.5.5.3}%
+\contentsline {subsection}{\numberline {5.5.4}Auxiliary Computational Tool Limitations}{77}{subsection.5.5.4}%
+\contentsline {section}{\numberline {5.6}Recommendations}{77}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Recommendation 1: Extend the Nonlinear Convergence Theory}{77}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Recommendation 2: Investigate Convergence Acceleration}{77}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Recommendation 3: Broaden the Benchmark Equation Bank}{78}{subsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.6.4}Recommendation 4: Systematic Comparison with Adomian Decomposition and Homotopy Perturbation}{78}{subsection.5.6.4}%
+\contentsline {subsection}{\numberline {5.6.5}Recommendation 5: Strengthen the Computational Cross-Check}{78}{subsection.5.6.5}%
+\contentsline {section}{\numberline {5.7}Future Work}{78}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Overall Conclusion}{79}{section.5.8}%
+\contentsline {chapter}{\numberline {A}Source Code}{81}{appendix.1.A}%
+\contentsline {section}{\numberline {A.1}Module-by-Module Overview}{81}{section.1.A.1}%
+\contentsline {section}{\numberline {A.2}Complete File Inventory}{83}{section.1.A.2}%
+\contentsline {chapter}{\numberline {B}Extended VIM Derivations and Benchmark Problems}{85}{appendix.1.B}%
+\contentsline {section}{\numberline {B.1}Second-Kind Linear Equation with Exponential Kernel}{85}{section.1.B.1}%
+\contentsline {section}{\numberline {B.2}First-Kind Equation with Abel-Type Kernel}{85}{section.1.B.2}%
+\contentsline {section}{\numberline {B.3}Nonlinear Equation with Non-Constant Forcing}{86}{section.1.B.3}%
+\contentsline {section}{\numberline {B.4}Compound Integrand with Derivative Term}{86}{section.1.B.4}%
+\contentsline {chapter}{\numberline {C}Literature Review Supplement}{87}{appendix.1.C}%
+\contentsline {section}{\numberline {C.1}Classical Numerical Methods for Volterra Equations}{87}{section.1.C.1}%
+\contentsline {section}{\numberline {C.2}Semi-Analytical Methods Compared}{87}{section.1.C.2}%
+\contentsline {chapter}{\numberline {D}Additional Worked Examples (Full Steps)}{89}{appendix.1.D}%
+\contentsline {section}{\numberline {D.1}Example A: Variable (Non-Difference) Kernel $K(x,t)=t$}{89}{section.1.D.1}%
+\contentsline {section}{\numberline {D.2}Example B: First-Kind Equation Solved by Single Differentiation}{90}{section.1.D.2}%
+\contentsline {section}{\numberline {D.3}Example C: Convolution-Type Equation with Trigonometric Forcing}{90}{section.1.D.3}%
+\contentsline {section}{\numberline {D.4}Example D: Linear Second-Kind Equation with Non-Resonant Forcing}{90}{section.1.D.4}%
+\contentsline {section}{\numberline {D.5}Example E: Nonlinear Second-Kind Equation with Half-Integer Initial Data}{91}{section.1.D.5}%
+\contentsline {chapter}{\numberline {E}Glossary of Symbols}{93}{appendix.1.E}%

@@ -1,0 +1,357 @@
+\chapter{CHAPTER ONE: GENERAL INTRODUCTION}
+
+\section{Background of the Study}
+Integral equations occupy a central position in applied mathematics because they provide natural formulations for systems with hereditary, memory, or cumulative effects. In many physical, biological, engineering, and economic processes, the current state of a system does not depend only on the instantaneous input, but also on the past trajectory of the process. Such problems are often represented more faithfully by integral equations than by ordinary differential equations. Among the broad classes of integral equations, Volterra integral equations are particularly important because their upper limit of integration is a variable, usually denoted by \(x\) or \(t\), which captures causality in time-evolution problems. In this framework, the value of an unknown function at a given point depends on earlier values over an interval \([a,x]\), making Volterra models suitable for population dynamics, viscoelasticity, heat transfer with memory, and control systems.
+
+Volterra integral equations occur in two principal forms, distinguished by whether the unknown function appears outside the integral sign as well as inside it. The classical linear Volterra integral equation of the \emph{first kind} is written as
+\begin{equation}
+\int_a^x K(x,t)\,u(t)\,\mathrm{d}t = f(x),
+\label{eq:linear_volterra_first_kind}
+\end{equation}
+in which the unknown \(u\) appears only under the integral sign, while the \emph{second kind} is commonly written as
+\begin{equation}
+u(x)=f(x)+\int_a^x K(x,t)\,u(t)\,\mathrm{d}t,
+\label{eq:linear_volterra_second_kind}
+\end{equation}
+where \(u(x)\) is the unknown function, \(f(x)\) is a known source term, and \(K(x,t)\) is the kernel. The two kinds behave very differently in practice: the second kind generally admits stable fixed-point iteration, whereas the first kind is frequently ill-posed and considerably more delicate to solve, a distinction examined closely throughout this project. The nonlinear forms extend both representations to
+\begin{equation}
+\int_a^x K\!\bigl(x,t,u(t)\bigr)\,\mathrm{d}t = f(x)
+\label{eq:nonlinear_volterra_first_kind}
+\end{equation}
+and
+\begin{equation}
+u(x)=f(x)+\int_a^x K\!\bigl(x,t,u(t)\bigr)\,\mathrm{d}t,
+\label{eq:nonlinear_volterra_second_kind}
+\end{equation}
+respectively, where the integrand depends nonlinearly on the unknown solution. Equations of either kind are often difficult to solve exactly, and practical applications usually require robust approximate methods.
+
+Over time, many analytical and numerical schemes have been developed for solving Volterra equations, including resolvent kernel methods, collocation, quadrature-based discretisation, decomposition techniques, and iterative methods \parencite{brunner2004collocation,wazwaz2011linear}. Each approach has strengths and limitations related to complexity, convergence speed, and sensitivity to nonlinearity. In recent decades, semi-analytical methods have gained prominence because they combine symbolic structure with computational efficiency. One notable technique is the Variational Iteration Method (VIM), developed and advanced by He (\citeyear{he1999variational}). VIM constructs correction functionals with optimally identified Lagrange multipliers and can often yield rapidly convergent approximations without heavy linearisation, perturbation assumptions, or restrictive discretisation.
+
+A central concern of this project is therefore the rigorous mathematical formulation of VIM for both linear and nonlinear Volterra integral equations of the first and second kind: the derivation of correction functionals, the variational determination of Lagrange multipliers, the classification of equations by kernel structure, and the analytical verification of resulting solutions by direct substitution. To support this analytical programme with an independent numerical check, a small companion computational tool implementing the same iterative procedure was also developed; its role is auxiliary and verificatory, and it is discussed only briefly, in Chapter Three, with full implementation detail confined to Appendix~A.
+
+This project is therefore primarily a study in applied mathematical analysis: it investigates the solution of linear and nonlinear Volterra integral equations using VIM, develops the supporting existence, uniqueness, and convergence theory, and applies the method to a substantial collection of worked examples. The study contributes to computational mathematics by clarifying when and why VIM converges exactly, when it converges geometrically to a truncated series, and when the underlying equation has no elementary closed form at all.
+
+\section{Historical Development of Integral Equations and VIM}
+The study of integral equations developed rapidly from the late nineteenth century through the twentieth century, driven by applications in potential theory, elasticity, and quantum mechanics \parencite{kress1989linear,jerri1999introduction}. Fredholm's work on determinant-based solvability for equations with fixed integration limits established a firm theoretical foundation, whilst Volterra's formulation of equations with variable upper limits provided the natural setting for causal evolution problems \parencite{linz1985analytical}. Classical numerical treatments subsequently expanded through projection methods, product-integration quadrature, and collocation on graded meshes \parencite{brunner2004collocation,hackbusch1995integral}.
+
+Semi-analytical methods emerged as a complementary paradigm when exact solutions were unavailable yet full discretisation was undesirable. Adomian decomposition, homotopy perturbation, and variational iteration belong to this family \parencite{he1999variational,he2007variational,wazwaz2011linear}. He introduced the Variational Iteration Method as a correction-functional technique in which Lagrange multipliers are identified through variational principles, yielding rapidly convergent iteration formulae for a wide class of nonlinear problems. Subsequent refinements and applications to integral equations demonstrated that VIM can produce transparent iteration sequences suitable for both research and teaching \parencite{golbabai2007analysis,wazwaz2015volterra}.
+
+The present project situates itself within this analytical tradition, developing VIM rigorously for Volterra equations and applying it to a substantial bank of worked examples that extend the historical progression from foundational theory to comprehensive, verified practice.
+
+\section{Basic Definitions and Terminology}
+Throughout this thesis, standard notation for Volterra integral equations is employed. The independent variable is denoted by \(x\) (or \(t\) when interpreted temporally), and the unknown function is written \(u(x)\) or \(y(x)\) depending on context. The integration variable inside the integral is typically \(t\), with limits \(a\) and \(x\) in the Volterra case. The kernel \(K(x,t)\) is a known bivariate function weighting past values of the unknown; the inhomogeneous term \(f(x)\) is prescribed data.
+
+An \emph{integral operator} maps a function space into itself via integration against a kernel. Iteration indices \(n=0,1,2,\ldots\) denote successive approximations \(u_n(x)\) generated by VIM or Picard schemes. The \emph{residual} \(R_n(x)\) measures the defect of \(u_n\) relative to the governing equation. \emph{Convergence} is understood in the sense that \(\|u_n-u\|\) or a residual norm tends to zero as \(n\) increases, where \(u\) is an exact or accepted approximate solution.
+
+\section{Nature and Classification of Integral Equations}
+Integral equations are classified along several axes that determine appropriate theory and algorithms. Equations are \emph{linear} when the unknown appears linearly in the integrand and \emph{nonlinear} otherwise; nonlinearity may enter through the kernel \(K(x,t,u(t))\) or through powers and compositions of \(u\). \emph{Fredholm} equations possess fixed integration limits, whereas \emph{Volterra} equations feature a variable upper limit \(x\), encoding causality.
+
+Volterra equations are further divided by \emph{kind}. In the \emph{first kind}, the unknown appears only under the integral sign, e.g.\ \(\int_a^x K(x,t)u(t)\,\mathrm{d}t=f(x)\). In the \emph{second kind}, the unknown also appears outside the integral, e.g.\ \(u(x)=f(x)+\int_a^x K(x,t)u(t)\,\mathrm{d}t\). \emph{Third kind} equations involve additional multiplicative structure on the unknown; they are less central here but noted for completeness \parencite{polyanin2008handbook}. This project focuses on first- and second-kind Volterra equations, both linear and nonlinear, solved primarily by VIM.
+
+\section{Importance of Variational Methods in Mathematics}
+Variational methods occupy a distinguished role because many differential and integral equations arise as Euler--Lagrange conditions for optimisation problems \parencite{gelfand1963calculus}. The Variational Iteration Method exploits this connection constructively: rather than discretising the equation ab initio, one builds a correction functional whose stationary variation yields an optimal multiplier and an efficient iteration formula \parencite{he2007variational}. For Volterra equations, VIM offers several advantages: iteration formulae mirror Picard structure yet often converge faster; intermediate iterates are explicit and inspectable; and the same template adapts to linear and nonlinear cases with minimal modification.
+
+From a pedagogical standpoint, variational methods bridge pure analysis and numerical practice. Students can trace each iterate symbolically before accepting numerical values, which is exactly the phase-by-phase presentation adopted for every worked example in Chapter Four.
+
+\section{Statement of the Problem}
+Despite the broad applicability of Volterra integral equations, obtaining reliable and interpretable solutions remains challenging, especially in nonlinear settings. Analytical closed-form solutions are often unavailable, and direct numerical approaches may become computationally expensive or unstable when kernels are complex, when nonlinear terms are strong, or when high precision is required over wide intervals. Many available techniques require intricate discretisation strategies, dense matrix operations, or strong assumptions that may limit their practical utility in real-world problems.
+
+From a methodological perspective, one recurrent problem is balancing mathematical rigour with computational simplicity. Some methods provide strong theoretical guarantees but are difficult to implement for varied classes of Volterra equations. Others are easy to code but may converge slowly or fail for certain nonlinear structures. There is therefore a continuing need for methods that are conceptually transparent, computationally manageable, and adaptable to both linear and nonlinear equations. The Variational Iteration Method has shown promise in this regard, yet its practical deployment in user-facing tools remains comparatively underdeveloped.
+
+Furthermore, many textbook treatments present only one or two worked examples per equation class, leaving students with formulae but little exposure to the range of kernels, nonlinearities, and convergence behaviours that occur in practice. There is a need for a single, self-contained treatment that develops the theory of VIM rigorously and then demonstrates it on a sufficiently large and varied collection of linear and nonlinear Volterra equations to reveal general patterns of convergence and applicability.
+
+The core problem addressed in this project is therefore mathematical: to formulate and apply VIM effectively for representative classes of linear and nonlinear Volterra integral equations, with careful attention to the determination of the Lagrange multiplier, to convergence behaviour, and to approximation quality, and to verify every claimed solution rigorously against the original integral equation rather than against an intermediate differential reduction alone.
+
+Addressing this problem requires a unified approach in which theoretical derivation, algorithmic formalisation, and a substantial bank of worked examples are treated as interdependent components, each reinforcing the others. Without such integration, the mathematics remains abstract and difficult to apply, or worked examples remain isolated and fail to reveal general convergence patterns. This study is designed to overcome that gap by producing a coherent analytical framework supported by a comprehensive set of solved problems.
+
+\section{Aim of the Study}
+The principal aim of this study is to develop and analyse a rigorous mathematical framework for solving linear and nonlinear Volterra integral equations using the Variational Iteration Method, and to apply that framework to a comprehensive bank of worked examples whose solutions are independently verified, with a supporting computational tool used solely for cross-checking.
+
+\section{Objectives of the Study}
+To realise this aim, the study pursues the following specific objectives:
+\begin{enumerate}[label=\arabic*.]
+  \item To present a clear mathematical formulation of linear and nonlinear Volterra integral equations of the first and second kind and to identify structural properties that influence solvability.
+  \item To derive VIM correction functionals and iteration formulae suitable for theoretical analysis, including rigorous identification of Lagrange multipliers via the calculus of variations, for both linear and nonlinear cases.
+  \item To formalise the resulting iterative procedure as an explicit algorithm and to analyse its convergence behaviour and symbolic complexity growth through residual norms, inter-iterate comparisons, and error norms.
+  \item To apply VIM to a substantial and varied bank of benchmark equations (at least sixteen), spanning linear equations of the first and second kind and nonlinear equations with quadratic and cubic nonlinearities, solving each with full analytical detail and verifying every solution by direct substitution into the original integral equation.
+  \item To compare VIM systematically against classical solution techniques (Picard successive approximation, the Laplace transform method, and resolvent kernel theory) on common benchmark problems.
+  \item To develop, as a secondary and strictly auxiliary contribution, a computational tool implementing the VIM algorithm for independent numerical cross-checking of the analytical results, and to document its limitations candidly.
+\end{enumerate}
+
+\section{Significance of the Study}
+The significance of this study can be understood from mathematical, computational, educational, and technological perspectives. Mathematically, the project contributes to ongoing efforts to provide reliable solution techniques for Volterra integral equations, particularly in nonlinear contexts where exact solutions are rare. By focusing on VIM, the work highlights a method that preserves analytical structure while avoiding excessive algebraic complexity. The study also clarifies practical conditions under which the method performs effectively, thereby supporting more informed method selection in future research.
+
+Computationally, the project demonstrates how a semi-analytical method can be transformed into an implementable algorithm without losing conceptual transparency. In many studies, methodological derivations are presented independently of software realisation, leaving practitioners to bridge the gap. This work reduces that gap by explicitly connecting derivation, recurrence design, stopping criteria, and output interpretation. Such integration is valuable for reproducibility because users can trace each approximation to a defined iteration rule.
+
+Educationally, the study provides a model for teaching advanced numerical methods through interactive software support. Students often find integral equation theory abstract when presented only in symbolic form. A solver that displays phased iterations and readable mathematical expressions can improve conceptual understanding by linking formulae to computational outcomes. This aligns with modern pedagogical approaches that emphasise exploratory learning and immediate feedback.
+
+For the wider mathematical community, the systematic comparison of VIM against Picard iteration, Laplace transform methods, and resolvent kernel theory on common benchmark problems clarifies the relative strengths of each technique and provides a reference bank of solved equations that can support further research and teaching in integral equations.
+
+\section{Scope of the Study}
+This study is scoped to Volterra integral equations of the first and second kind, in linear and nonlinear forms, over finite intervals — the generic forms already stated in Equations~\eqref{eq:linear_volterra_first_kind}, \eqref{eq:nonlinear_volterra_first_kind}, \eqref{eq:linear_volterra_second_kind}, and \eqref{eq:nonlinear_volterra_second_kind}. The kernel functions considered are assumed sufficiently smooth for the derivations and iterative updates used in the project. Both kinds are implemented identically in the companion application, which exposes an explicit kind selector (Chapter Three) so that either form can be entered and solved by the same direct iteration rule. Because this iteration rule is shown, as a structural property rather than an incidental difficulty, to be unable to converge to a closed form for a first-kind equation whenever the exact solution is nonzero at the left endpoint (Chapter Two; Chapter Five, Finding~1), the closed-form convergence results of this study are necessarily concentrated in the second-kind equations; the first-kind equations instead contribute the project's findings on the limitations of the iteration and on how kernel structure governs whether a first-kind equation needs iteration at all (Chapter Five, Finding~4). Both kinds are nonetheless represented substantively in the worked-example bank of Chapter Four, with six of the sixteen equations of the first kind and ten of the second.
+
+In methodological terms, the project is delimited to the Variational Iteration Method as the primary solution technique. Other methods such as Picard successive approximation, Laplace transform methods, resolvent kernel theory, collocation, and Adomian decomposition are used for comparison and validation, but are not developed as full alternative solution frameworks in their own right. This delimitation allows deeper treatment of VIM derivation, multiplier determination, and iterative behaviour across a broad bank of worked examples.
+
+In evaluation terms, the study focuses on a substantial collection of representative test equations spanning both equation kinds and several nonlinearity classes. Although these cases are chosen to reflect meaningful linear and nonlinear behaviour, the project does not claim exhaustive validation across every class of kernel singularity, stiff nonlinearity, or high-dimensional extension. A small computational tool implementing the VIM algorithm was developed strictly as an auxiliary verification aid for the worked examples; its design is documented briefly in Chapter Three and in full in Appendix~A, but it does not constitute a primary contribution of the study.
+
+These delimitations are intentional and consistent with the objectives of a final-year mathematics project: to provide rigorous foundational analysis, demonstrate an implementable and verifiable methodology, and apply it comprehensively within realistic project constraints.
+
+\section{Methodology Overview}
+The methodology of this study combines analytical derivation, algorithmic formalisation, and empirical validation through a substantial bank of test problems. The process begins with a theoretical review of Volterra integral equations and existing solution approaches. Foundational texts and studies are examined to establish notational consistency, identify methodological gaps, and position VIM within the broader analytical landscape \parencite{brunner2004collocation,wazwaz2011linear,he1999variational}.
+
+Following the conceptual review, the study formulates VIM correction functionals tailored to the selected equation classes. For a model equation represented abstractly as
+\begin{equation}
+\mathcal{L}[u](x)+\mathcal{N}[u](x)=g(x),
+\end{equation}
+where \(\mathcal{L}\) is a linear operator and \(\mathcal{N}\) is a nonlinear operator, VIM constructs an iterative sequence
+\begin{equation}
+u_{n+1}(x)=u_n(x)+\int_a^x \lambda(x,t)\Bigl(\mathcal{L}[u_n](t)+\mathcal{N}[\tilde{u}_n](t)-g(t)\Bigr)\,\mathrm{d}t.
+\label{eq:vim_general}
+\end{equation}
+Here, \(\lambda(x,t)\) is a Lagrange multiplier identified through variational principles, while \(\tilde{u}_n\) may denote a restricted variation in specific derivational settings. The derivation is then specialised for linear and nonlinear Volterra forms.
+
+An algorithmic layer is subsequently developed by mapping each symbolic step to computable routines: parsing the equation structure, initialising \(u_0(x)\), generating \(u_{n+1}(x)\), evaluating residuals, and applying stopping criteria. For a candidate approximate solution \(u_n\), the residual takes a kind-dependent form: for the second-kind case,
+\begin{equation}
+R_n(x)=u_n(x)-f(x)-\int_a^x K\!\bigl(x,t,u_n(t)\bigr)\,\mathrm{d}t,
+\label{eq:residual_definition}
+\end{equation}
+and for the first-kind case,
+\begin{equation}
+R_n(x)=\int_a^x K\!\bigl(x,t,u_n(t)\bigr)\,\mathrm{d}t-f(x).
+\label{eq:residual_definition_first_kind}
+\end{equation}
+Both forms are used by the companion application according to the equation's selected kind (\textit{1st Kind}/\textit{2nd Kind}), as described in Chapter Three. Convergence diagnostics are based on norms such as
+\begin{equation}
+\|R_n\|_{\infty}=\max_{x\in[a,b]}|R_n(x)|.
+\end{equation}
+
+This algorithmic formulation, together with its symbolic complexity analysis, is presented in full in Chapter Three.
+
+The final methodological stage is the systematic application of the algorithm to a substantial bank of linear and nonlinear Volterra equations (Chapter Four), with every result verified by direct substitution into the original integral equation and, where applicable, cross-checked against Picard, Laplace-transform, or resolvent-kernel results. This combination of rigorous derivation, algorithmic formalisation, and extensive worked verification is adopted to ensure that the project contributes both theoretical insight and a reliable, reproducible body of solved problems.
+
+\section{Overview of Volterra Integral Equations}
+Volterra integral equations are distinguished from Fredholm equations by the variable upper integration limit. This structural feature naturally encodes causality and progressive accumulation, making the class suitable for initial-value-type phenomena. In a general sense, Volterra equations can be categorised into first-kind and second-kind forms, given respectively by Equations~\eqref{eq:linear_volterra_first_kind} and \eqref{eq:linear_volterra_second_kind}. The second kind is generally more stable for numerical treatment because the unknown appears both outside and inside the integral, often enabling iterative regularisation; the first kind, by contrast, isolates the unknown entirely inside the integral and is frequently ill-posed, so that direct iteration may fail to converge to a closed form even when one exists. This project treats both kinds with the same iterative discipline rather than restricting attention to the better-behaved second kind, precisely so that this structural difference can be demonstrated rather than assumed; the consequences for convergence are derived rigorously in Chapter Two and confirmed across the first-kind worked examples of Chapter Four.
+
+The kernel \(K(x,t)\) governs interaction between present and past states. When \(K\) is smooth and bounded over the triangular domain
+\[
+\Delta=\{(x,t)\in\mathbb{R}^2: a\le t\le x\le b\},
+\]
+existence and uniqueness results for second-kind equations can often be established under standard continuity assumptions. For nonlinear equations, sufficient conditions commonly involve continuity in \((x,t)\) and Lipschitz behaviour in \(u\). If there exists \(L>0\) such that
+\begin{equation}
+\bigl|K(x,t,u_1)-K(x,t,u_2)\bigr|\le L|u_1-u_2|,
+\end{equation}
+then contraction-type arguments can be invoked on appropriate function spaces to ensure well-posedness over suitable intervals. First-kind equations require different tools: existence and uniqueness typically depend on differentiating the equation to recover a second-kind form, or on regularising the problem directly, and the resulting solution may fail to exist classically at all; this separate treatment is carried out in Chapter Two.
+
+Volterra equations appear in numerous model classes. In viscoelasticity, hereditary stress-strain relations involve convolution-like Volterra terms. In epidemiological and population dynamics models, past states influence current growth rates via delayed integral effects. In heat conduction with memory, present temperature may depend on integrated past gradients. These examples motivate computational methods that can accommodate both linear memory kernels and nonlinear response structures.
+
+Historically, several numerical techniques have been used, including product integration, collocation, and quadrature discretisations \parencite{brunner2004collocation}. Although powerful, such methods may require fine partitioning and can lead to large algebraic systems. Semi-analytical iteration methods provide an alternative route by constructing approximations functionally rather than purely grid-wise. This is the context in which VIM becomes especially relevant: it is designed to iteratively refine an initial approximation while preserving the equation’s analytical form as much as possible.
+
+This overview establishes the theoretical ground on which the remainder of the chapter builds. Understanding Volterra structure is essential for interpreting why VIM can be formulated naturally for these equations and why iterative correction may converge efficiently under realistic assumptions.
+
+\section{Variational Iteration Method: Conceptual and Mathematical Framework}
+The Variational Iteration Method is an iterative analytical technique introduced to solve linear and nonlinear functional equations by embedding correction terms based on variational principles \parencite{he1999variational}. Its central idea is to construct a sequence \(\{u_n\}_{n\ge 0}\) that progressively approaches the exact solution through a correction functional whose multiplier is optimally determined.
+
+For a broad operator equation
+\[
+\mathcal{L}[u](x)+\mathcal{N}[u](x)=g(x),
+\]
+VIM uses the update form shown in Equation~\eqref{eq:vim_general}. The multiplier \(\lambda\) is not chosen heuristically; it is obtained by requiring stationary variation of the correction functional with respect to permissible variations of the iterate. This step differentiates VIM from naive fixed-point iteration and contributes to its often favourable convergence behaviour.
+
+In practical terms, the method proceeds as follows. First, an initial approximation \(u_0(x)\) is selected, often from boundary/initial data or a physically reasonable guess. Next, the correction functional is derived and \(\lambda\) is identified. Then iterates are computed recursively:
+\[
+u_0 \rightarrow u_1 \rightarrow u_2 \rightarrow \cdots \rightarrow u_n.
+\]
+Under suitable assumptions, \(u_n\) converges to the target solution \(u\).
+
+VIM has several appealing characteristics. It generally avoids discretising the whole domain at the outset, and it can treat nonlinear terms directly without mandatory linearisation. In many benchmark problems, a small number of iterations yields accurate approximations. The method also preserves symbolic interpretability of intermediate terms, making it useful for both analysis and pedagogy.
+
+Nevertheless, VIM performance depends on the quality of the initial guess, kernel regularity, and nonlinearity strength. In difficult regimes, convergence may slow or require auxiliary acceleration strategies. Therefore, proper formulation and implementation discipline are critical. This study emphasises such discipline by explicitly defining recurrence rules, residual checks, and iteration termination conditions.
+
+Within the present project, VIM is treated as a rigorous analytical technique in its own right, with the calculus-of-variations derivation of Chapter Two establishing the multiplier-determination procedure used consistently throughout Chapters Two and Four. The mathematical framework established here therefore serves both as the analytic foundation for the worked examples and as the precise specification later formalised algorithmically in Chapter Three.
+
+\section{Application of VIM to Linear Volterra Integral Equations}
+
+\subsection{First-Kind Linear Equations}
+For the linear first-kind Volterra equation \eqref{eq:linear_volterra_first_kind}, the unknown does not appear outside the integral, so there is no analogue of the direct substitution form \eqref{eq:linear_vim_update} used below for the second kind. Throughout this project, such an equation is iterated directly as stated, taking the equation's own defect as the correction term:
+\begin{equation}
+u_{n+1}(x) = u_n(x) - \left(\int_a^x K(x,t)\,u_n(t)\,\mathrm{d}t - f(x)\right), \qquad u_0(x)=0,
+\label{eq:linear_first_kind_vim_iter}
+\end{equation}
+with no auxiliary differentiation to a second-kind equation and no Lagrange-multiplier construction. Evaluating \eqref{eq:linear_first_kind_vim_iter} at \(x=a\) shows that \(u_{n+1}(a)=u_n(a)+f(a)\); since any first-kind equation of this form forces \(f(a)=0\) (the defining integral vanishes identically when \(x=a\)), it follows by induction that \(u_n(a)=0\) for every iterate \(n\), regardless of how many corrections are taken. Consequently, the rule cannot converge to a solution with \(u(a)\neq0\), even though nothing in the original equation itself constrains \(u(a)\) to be zero.
+
+To illustrate, consider
+\[
+\int_0^x u(t)\,\mathrm{d}t = x+\frac{x^2}{2},
+\]
+whose exact classical solution, obtained by differentiation, is \(u(x)=1+x\), so that \(u(0)=1\neq0\). Starting from \(u_0(x)=0\), Equation~\eqref{eq:linear_first_kind_vim_iter} gives
+\[
+u_1(x) = x+\frac{x^2}{2}, \qquad
+u_2(x) = 2x+\frac{x^2}{2}-\frac{x^3}{6},
+\]
+and every subsequent iterate likewise satisfies \(u_n(0)=0\), so the sequence never approaches the exact value \(u(0)=1\) no matter how many corrections are computed. This structural limitation is established rigorously in Chapter Two and confirmed across the six first-kind worked examples of Chapter Four, where it is identified as one of the project's principal findings (Chapter Five, Finding~1) rather than a defect specific to any one equation.
+
+\subsection{Second-Kind Linear Equations}
+For the linear second-kind Volterra equation
+\[
+u(x)=f(x)+\int_a^x K(x,t)\,u(t)\,\mathrm{d}t,
+\]
+the residual functional at iteration \(n\) is
+\[
+\mathcal{R}_n(x)=u_n(x)-f(x)-\int_a^x K(x,t)\,u_n(t)\,\mathrm{d}t.
+\]
+A standard VIM correction form is
+\begin{equation}
+u_{n+1}(x)=u_n(x)+\int_a^x \lambda(x,s)\,\mathcal{R}_n(s)\,\mathrm{d}s.
+\label{eq:linear_vim_update}
+\end{equation}
+Depending on formulation assumptions, the multiplier may reduce to simple forms; in many practical derivations for Volterra-type equations, \(\lambda=-1\) yields
+\begin{equation}
+u_{n+1}(x)=f(x)+\int_a^x K(x,t)\,u_n(t)\,\mathrm{d}t,
+\label{eq:picard_like_vim}
+\end{equation}
+which resembles Picard iteration but is interpreted through the variational correction framework.
+
+To illustrate mechanism, consider a prototype equation
+\[
+u(x)=1+\int_0^x (x-t)\,u(t)\,\mathrm{d}t.
+\]
+With \(u_0(x)=1\), Equation~\eqref{eq:picard_like_vim} gives
+\[
+u_1(x)=1+\int_0^x (x-t)\,\mathrm{d}t=1+\frac{x^2}{2},
+\]
+\[
+u_2(x)=1+\int_0^x (x-t)\left(1+\frac{t^2}{2}\right)\mathrm{d}t
+=1+\frac{x^2}{2}+\frac{x^4}{24},
+\]
+revealing an emerging series structure. Such progressive enrichment is typical of VIM and often converges rapidly for smooth kernels.
+
+For linear equations, convergence analysis can be connected to boundedness of the associated Volterra operator \(\mathcal{K}\), defined by
+\[
+(\mathcal{K}u)(x)=\int_a^x K(x,t)u(t)\,\mathrm{d}t.
+\]
+If \(\mathcal{K}\) is contractive in a chosen norm on \(C[a,b]\), the iteration converges uniquely. Even when strict contraction is not immediate, the triangular nature of the Volterra domain frequently assists stability over finite intervals.
+
+In this project, linear-case treatment serves two purposes. It verifies correctness of the implementation pipeline on structurally simpler equations, and it establishes confidence before extending to nonlinear equations where recurrence terms become more intricate. The linear framework also supports pedagogical transparency, as users can observe how each iteration incorporates additional kernel-weighted history.
+
+\section{Application of VIM to Nonlinear Volterra Integral Equations}
+
+\subsection{First-Kind Nonlinear Equations}
+For the nonlinear first-kind Volterra equation \eqref{eq:nonlinear_volterra_first_kind}, the same residual-correction rule is applied directly to the nonlinear integrand:
+\begin{equation}
+u_{n+1}(x) = u_n(x) - \left(\int_a^x K\!\bigl(x,t,u_n(t)\bigr)\,\mathrm{d}t - f(x)\right), \qquad u_0(x)=0.
+\label{eq:nonlinear_first_kind_vim_iter}
+\end{equation}
+The boundary argument given for the linear case above does not depend on \(K\) being linear in \(u\): evaluating \eqref{eq:nonlinear_first_kind_vim_iter} at \(x=a\) again gives \(u_n(a)=0\) for every iterate, so the same convergence limitation applies equally to nonlinear first-kind equations whenever the exact solution satisfies \(u(a)\neq0\). The nonlinear setting additionally introduces rapid algebraic growth of the iterates, since each correction substitutes the previous, already more complex, iterate back into the nonlinear kernel; this growth, and its practical consequence for how many corrections are worth computing, is analysed quantitatively in Chapter Three and demonstrated on three fully worked nonlinear first-kind examples in Chapter Four.
+
+\subsection{Second-Kind Nonlinear Equations}
+For nonlinear second-kind equations,
+\[
+u(x)=f(x)+\int_a^x K\!\bigl(x,t,u(t)\bigr)\,\mathrm{d}t,
+\]
+VIM retains its correction philosophy while handling nonlinearity directly in the iteration step:
+\begin{equation}
+u_{n+1}(x)=u_n(x)+\int_a^x \lambda(x,s)\left[u_n(s)-f(s)-\int_a^s K\!\bigl(s,t,u_n(t)\bigr)\,\mathrm{d}t\right]\mathrm{d}s.
+\label{eq:nonlinear_vim_correction}
+\end{equation}
+Under commonly used multiplier choices, this becomes
+\begin{equation}
+u_{n+1}(x)=f(x)+\int_a^x K\!\bigl(x,t,u_n(t)\bigr)\,\mathrm{d}t.
+\label{eq:nonlinear_vim_iter}
+\end{equation}
+
+The nonlinear setting introduces new challenges. First, sensitivity to initial approximation is often greater than in linear cases. Second, local Lipschitz constants may enlarge the effective contraction factor, potentially slowing convergence or restricting interval length. Third, nonlinear integral evaluation can increase computational cost per iteration. These factors make careful solver design essential.
+
+Consider a representative example
+\[
+u(x)=x+\int_0^x \bigl(u(t)\bigr)^2\,\mathrm{d}t.
+\]
+Taking \(u_0(x)=x\), one obtains
+\[
+u_1(x)=x+\int_0^x t^2\,\mathrm{d}t=x+\frac{x^3}{3},
+\]
+and
+\[
+u_2(x)=x+\int_0^x \left(t+\frac{t^3}{3}\right)^2\mathrm{d}t
+=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{x^7}{63},
+\]
+demonstrating rapid growth of nonlinear interaction terms. Yet this expansion also shows why phased iteration display is valuable: users can see precisely how nonlinearity modifies each successive approximation.
+
+From an analytical standpoint, if \(K\) satisfies a Lipschitz condition in \(u\) with constant \(L\), and if
+\[
+\sup_{x\in[a,b]}\int_a^x L\,\mathrm{d}t=L(b-a)<1,
+\]
+then the induced operator is contractive on \(C[a,b]\), supporting convergence of iteration \eqref{eq:nonlinear_vim_iter}. In practical applications where this inequality is not globally strict, convergence can still be observed on shorter subintervals or with improved initial guesses.
+
+This study uses nonlinear examples to evaluate both mathematical behaviour and application usability. Since nonlinear equations are typically where users face the greatest difficulty, robust handling of such cases is central to the relevance of the developed solver.
+
+\section{Algorithmic Considerations, Convergence, and Error Analysis}
+To convert VIM into a reliable computational routine, algorithmic details must be explicitly formalised. The implemented workflow begins by representing the equation components \(f\), \(K\), interval \([a,b]\), and an initial guess \(u_0\). At each iteration \(n\), the solver computes \(u_{n+1}\) from the selected VIM recurrence, simplifies or evaluates intermediate terms as needed, and estimates residual magnitude via Equation~\eqref{eq:residual_definition}.
+
+Stopping criteria are essential for balancing computational cost with approximation quality. The study adopts criteria of the form
+\begin{equation}
+\|u_{n+1}-u_n\|_{\infty}<\varepsilon
+\quad\text{or}\quad
+\|R_n\|_{\infty}<\varepsilon,
+\label{eq:stopping}
+\end{equation}
+for user-defined tolerance \(\varepsilon>0\), alongside a maximum iteration cap \(N_{\max}\). The first condition tracks incremental stability, while the second directly measures equation satisfaction. Using both provides stronger practical assurance than either alone.
+
+Convergence interpretation is performed carefully. A small increment norm does not always guarantee a globally accurate solution, especially in nonlinear settings with multiple local behaviours. Conversely, residual reduction without monotonic increment decay may still indicate useful approximation progress. Therefore, the project presents iteration history rather than only final values, allowing users to judge trend consistency.
+
+Error analysis follows two pathways. When exact solutions are available for benchmark equations, absolute and relative errors are computed:
+\begin{equation}
+E_n(x)=|u_{\mathrm{exact}}(x)-u_n(x)|,\qquad
+E_n^{\mathrm{rel}}(x)=\frac{|u_{\mathrm{exact}}(x)-u_n(x)|}{|u_{\mathrm{exact}}(x)|+\delta},
+\end{equation}
+where \(\delta\) is a small positive constant to avoid division singularity. When exact solutions are unavailable, residual norms and inter-iterate differences provide surrogate diagnostics.
+
+Numerical integration choices also influence behaviour. Since Volterra integrals are evaluated repeatedly, stable and sufficiently accurate quadrature rules are required. The project employs consistent quadrature configuration across iterations to avoid introducing artificial oscillations from changing integration fidelity. In symbolic-friendly cases, closed-form integral evaluation is retained when possible; otherwise numeric approximation is used.
+
+These algorithmic and analytical considerations ensure that the developed solver is not merely operational but methodologically sound. They also support reproducibility, as each computational output can be tied to explicit criteria and traceable iteration logic.
+
+\section{Definition of Terms}
+For clarity and consistency, key terms used in this project are defined operationally within the context of this study.
+
+\begin{definition}[Volterra Integral Equation]
+A Volterra integral equation is an equation in which the unknown function appears under an integral sign with a variable upper integration limit, taking either the \emph{first-kind} form \(\int_a^x \Phi(x,t,u(t))\,\mathrm{d}t=f(x)\), in which the unknown appears only inside the integral, or the \emph{second-kind} form \(u(x)=f(x)+\int_a^x \Phi(x,t,u(t))\,\mathrm{d}t\), in which the unknown also appears outside the integral. Both forms are treated throughout this study; Chapter Two and Chapter Five show that they behave very differently under the iterative correction scheme used here.
+\end{definition}
+
+\begin{definition}[Kernel]
+The kernel is the function \(K(x,t)\) or \(K(x,t,u)\) inside the integral operator that weights past values of the unknown function. Its smoothness and growth properties influence existence, uniqueness, and convergence of iterative methods.
+\end{definition}
+
+\begin{definition}[Variational Iteration Method (VIM)]
+VIM is an iterative semi-analytical method that generates successive approximations through a correction functional involving a Lagrange multiplier identified via variational principles. In this project, VIM is the primary method for solving both linear and nonlinear Volterra equations.
+\end{definition}
+
+\begin{definition}[Lagrange Multiplier in VIM]
+Within the VIM correction functional, the Lagrange multiplier \(\lambda\) is a function selected to enforce stationary variation of the correction expression. Operationally, it determines how residual information is injected into each new iterate.
+\end{definition}
+
+\begin{definition}[Residual]
+The residual at iteration \(n\), denoted \(R_n(x)\), is the mismatch between the current approximation and the governing Volterra equation. It is used as a practical indicator of approximation quality and convergence progress.
+\end{definition}
+
+\begin{definition}[Convergence]
+Convergence refers to the tendency of the iterate sequence \(\{u_n\}\) to approach a limit function \(u\) that satisfies the target equation. In this study, convergence is assessed using inter-iterate norms and residual norms under stated tolerances.
+\end{definition}
+
+\begin{definition}[Iterate Sequence]
+The iterate sequence $\{y_n\}_{n\ge0}$ generated by VIM (or, for comparison, by Picard successive approximation) is said to be presented \emph{in phases} when each $y_n$ is recorded and inspected individually rather than only the final approximation. This term is used in Chapters Three and Four to describe the step-by-step presentation of every worked example.
+\end{definition}
+
+These definitions establish the interpretive framework for subsequent chapters, ensuring that analytical discussion is read with consistent technical meaning.
+
+\section{Organisation of the Project}
+This project is organised into five chapters to ensure logical progression from foundational concepts to comprehensive worked application and evaluation. Chapter One provides the general introduction, including background, historical development, classification of integral equations, problem statement, objectives, significance, scope, methodology, and definitions.
+
+Chapter Two presents the theoretical framework and a detailed exposition of the Variational Iteration Method, including kernel theory, existence and uniqueness theory, classical solution methods (Picard iteration, Laplace transforms, resolvent kernels), the calculus-of-variations foundation of VIM, construction of correction functionals, convergence considerations, and three fully worked linear and nonlinear examples.
+
+Chapter Three formalises the Variational Iteration Method as an explicit algorithm, analyses the growth of symbolic complexity for linear and nonlinear reductions, presents a numerical convergence case study based on residual and error norms, and gives a brief, appropriately scoped account of the companion computational tool used to verify the worked examples of Chapter Four.
+
+Chapter Four applies the method comprehensively, presenting sixteen fully worked Volterra integral equations, ordered first kind before second kind and linear before nonlinear within each — linear and nonlinear equations of the first kind, then linear and nonlinear equations of the second kind with quadratic and cubic nonlinearities — each solved in full analytical detail, verified by direct substitution, and accompanied by a labelled space for the corresponding computational cross-check.
+
+Chapter Five summarises the project, states key mathematical findings and contributions, discusses limitations, and offers recommendations and directions for future work.
+
+This chaptered structure is intended to provide coherence, traceability, and academic completeness, ensuring that the work can be followed from conceptual motivation to a comprehensively verified body of solved problems.
+

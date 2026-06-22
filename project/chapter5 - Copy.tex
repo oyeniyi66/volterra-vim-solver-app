@@ -1,0 +1,80 @@
+\chapter{SUMMARY, CONCLUSION AND RECOMMENDATIONS}
+
+\section{Introduction}
+This chapter presents the closing synthesis of the thesis. It consolidates the theoretical foundations established in Chapters One and Two, the algorithmic formalisation and numerical validation of Chapter Three, and the comprehensive bank of worked solutions developed in Chapter Four. The project was motivated by the need for a single, self-contained mathematical treatment of the Variational Iteration Method (VIM) for Volterra integral equations that combines rigorous derivation with a sufficiently large and varied set of fully verified worked examples to reveal general patterns of convergence and applicability. The chapter is organised into a summary of the project, key mathematical findings, contributions, limitations, recommendations, and directions for future work.
+
+\section{Summary of the Entire Project}
+The theoretical component of the thesis (Chapters One and Two) reviewed the mathematical structure of Volterra integral equations, including the distinction between first-kind and second-kind formulations, the classification of kernels as symmetric, degenerate, or singular, and the existence and uniqueness theory available through the Banach fixed-point framework and Gr\"onwall's inequality. Classical solution techniques --- Picard successive approximation, Laplace transform methods, and resolvent kernel theory --- were developed as both independent tools and as a basis for comparison with VIM. The calculus-of-variations foundation of VIM was then established via the Euler--Lagrange equation and the method of Lagrange multipliers, leading to the general correction functional and a worked procedure for determining the multiplier $\lambda$ in both unrestricted and restricted variation settings.
+
+Chapter Three converted this analytical procedure into Algorithm~3.1, an explicit, finite symbolic algorithm comprising reduction to an equivalent differential form, multiplier determination, iteration, and residual-based termination. A complexity analysis showed that linear constant-coefficient reductions converge to the exact solution in a single correction under the full-operator (Green's function) multiplier, while polynomial nonlinearities of degree $p$ cause the symbolic degree of successive iterates to grow according to $d_{n+1}\le p\,d_n+1$ --- the precise mathematical reason iteration counts must be bounded in practice. A numerical case study quantified this behaviour, showing geometric error decay for a representative nonlinear example.
+
+Chapter Four applied this algorithm comprehensively to thirteen Volterra integral equations: six linear equations of the second kind (with constant, polynomial, exponential, and trigonometric kernels), one linear equation of the first kind, and six nonlinear equations with quadratic and cubic nonlinearities. Every solution was verified by direct substitution into the original integral equation, and one nonlinear example was shown to possess no elementary closed form, for which VIM instead produced a verified truncated series approximation with an explicit residual bound. A small computational tool implementing Algorithm~3.1 was used throughout as an independent numerical cross-check on these analytical results; its design is summarised in Chapter Three and its source code reproduced in Appendix~A.
+
+\section{Key Mathematical Findings}
+\subsection{Finding 1: The Full-Operator Multiplier Yields One-Step Exact Convergence for Linear Equations}
+The most significant finding of Chapter Four is that, when the Lagrange multiplier is derived from the \emph{full}, unrestricted variation of a linear constant-coefficient differential reduction, it coincides with the Green's function of the underlying operator, and the resulting VIM correction reproduces the exact solution after exactly one iteration --- a result that held without exception across six linear examples with constant, exponential, and trigonometric kernels, and a non-resonant inhomogeneous forcing term. This is a stronger and more precise statement than the general convergence theorems of Chapter Two, and it clarifies exactly why VIM can outperform Picard iteration in practice for this equation class.
+
+\subsection{Finding 2: Nonlinearity Forces Restricted Variation and Geometric, Not Immediate, Convergence}
+When the governing equation is nonlinear, the nonlinear term cannot be varied without restriction, and the resulting multiplier ($\lambda=-1$ for first-order reductions, $\lambda=t-x$ for second-order reductions) no longer reproduces the exact solution in one step. Instead, each iteration was found to reproduce the Taylor coefficients of the exact solution correctly up to a growing but finite order, with higher-order coefficients refined only by subsequent iterations — a pattern observed identically across five distinct Riccati-type and cubic nonlinear examples (Examples 4.8–4.11 and 4.13). The numerical case study of Chapter Three quantified this as roughly geometric error decay, with the error reduced by approximately an order of magnitude per additional iteration in the case examined.
+
+\subsection{Finding 3: Existence of an Elementary Closed Form Is Not Guaranteed}
+Example~4.12 ($y''=y^2$) demonstrated that a nonlinear Volterra equation need not reduce to an equation with an elementary solution at all. In such cases VIM remains constructive: it produced a verified, residual-bounded truncated power series in place of a closed form, which is arguably the situation in which the method is of greatest practical value.
+
+\subsection{Finding 4: Kernel Structure, Not the First-Kind/Second-Kind Label Alone, Governs Solvability}
+Comparing the well-posed first-kind example of Chapter Four (Example~4.7, solved directly by double differentiation) with the ill-posed, distributional first-kind example of Chapter Two (Example~2.2, requiring Tikhonov-type regularisation) showed that the nominal classification of an equation as "first kind" is, by itself, a poor predictor of the difficulty of solution. The decisive factor is the structure of the kernel: a kernel such as $K(x,t)=x-t$, whose second $x$-derivative vanishes off the diagonal, reduces the problem to direct differentiation, whereas a weakly singular kernel forces a distributional solution that only a regularised, iterative procedure can approximate.
+
+\subsection{Finding 5: Verification by Substitution into the Original Equation Is Essential}
+Example~4.4 documented a genuine error found and corrected during this project: an early, unverified Picard iterate for the equation $y(x)=e^x+\int_0^xe^{x-t}y(t)\,\mathrm{d}t$ was mistakenly taken in preliminary work to be the exact solution, when in fact the exact solution is $y(x)=e^{2x}$. This finding underscores a methodological point of general importance: a candidate solution must always be verified by direct substitution into the original integral equation, not merely judged plausible from an early iterate or from consistency with an intermediate differential reduction.
+
+\section{Contributions of the Study}
+\subsection{Contribution 1: A Rigorous, Self-Contained Exposition of VIM for Volterra Equations}
+The thesis contributes a structured exposition of the Variational Iteration Method, beginning from the calculus of variations and proceeding through explicit multiplier-determination procedures for both linear and nonlinear Volterra equations of the first and second kind, with comparison throughout to Picard iteration, Laplace transform methods, and resolvent kernel theory.
+
+\subsection{Contribution 2: A Bank of Thirteen Fully Verified Worked Examples}
+Chapter Four contributes thirteen Volterra integral equations solved with complete analytical detail and verified by direct substitution, spanning constant, polynomial, exponential, and trigonometric kernels, and quadratic and cubic nonlinearities. This bank is substantially larger and more systematically organised than the worked-example sets typically found in introductory treatments, and it includes an explicit demonstration of a nonlinear equation without an elementary closed form.
+
+\subsection{Contribution 3: An Explicit Algorithmic Formulation with Complexity Analysis}
+Chapter Three contributes Algorithm~3.1 as a precise, finite formalisation of the VIM procedure, together with an analysis of symbolic degree growth ($d_{n+1}\le p\,d_n+1$ for degree-$p$ nonlinearities) that explains, from first principles, why practical iteration counts must be bounded.
+
+\subsection{Contribution 4: A Corrected Benchmark Result}
+The identification and correction of the erroneous exact-solution claim for the exponential-kernel equation of Example~4.4 (Finding~5 above) is a concrete, if modest, contribution to the accuracy of the worked-example literature on VIM for Volterra equations.
+
+\subsection{Contribution 5: An Independently Verifiable Computational Cross-Check}
+A small computational tool implementing Algorithm~3.1 was developed and used to regenerate every worked example independently, providing a practical, reproducible cross-check on the hand derivations. Its scope is deliberately auxiliary; the source code is provided in full in Appendix~A for inspection and reuse.
+
+\section{Limitations}
+\subsection{Scope of the Equation Bank}
+Although thirteen equations were solved, spanning several kernel types and nonlinearity degrees, this remains a finite sample. Equations with singular kernels (beyond the Abel-type example of Chapter Two), delay terms, or systems of coupled Volterra equations were not treated, and the convergence behaviour documented here should not be assumed to generalise automatically to those classes without further analysis.
+
+\subsection{Absence of a General A Priori Error Bound for Nonlinear Equations}
+The convergence behaviour of VIM for nonlinear equations was demonstrated empirically, through Taylor-coefficient matching and a numerical case study, rather than established by a general a priori error bound analogous to the Banach fixed-point contraction estimates available for the linear case (Chapter Two, existence and uniqueness theory and convergence considerations). A fully rigorous nonlinear convergence theory, while sketched in Chapter Two, was not completed to the same level of generality as the linear theory.
+
+\subsection{Reliance on Recognisable Closed Forms}
+Several examples relied on recognising a closed form from a small number of Taylor coefficients (for example, $\tan x$ from its first few terms). This recognition step is not algorithmic; for equations whose closed form is more exotic, or where no closed form exists, the truncated series itself, as in Example~4.12, is the only result that can be claimed without further special-function theory.
+
+\subsection{Auxiliary Computational Tool Limitations}
+The companion computational tool, being a verification aid only, is not a substitute for a computer algebra system; it does not perform general symbolic simplification, and its phased solving procedure depends on the same multiplier and reduction choices made by hand in Chapter Four. Any limitation of the analytical procedure is therefore inherited by the tool.
+
+\section{Recommendations}
+\subsection{Recommendation 1: Extend the Nonlinear Convergence Theory}
+Future work should aim to establish general a priori error bounds for VIM applied to polynomial nonlinearities of degree $p$, extending the complexity analysis of Chapter Three (\S3.3) into a quantitative convergence rate theorem analogous to the linear contraction estimates of Chapter Two.
+
+\subsection{Recommendation 2: Investigate Convergence Acceleration}
+Padé approximants or Laplace--Padé post-processing of the truncated VIM series, particularly for equations such as Example~4.12 that lack an elementary closed form, could substantially extend the effective domain of validity of the truncated approximation beyond what is achieved by raw Taylor truncation.
+
+\subsection{Recommendation 3: Broaden the Benchmark Equation Bank}
+The bank of thirteen equations in Chapter Four should be extended to include systems of Volterra equations, Volterra integro-differential equations, and equations with weakly singular or oscillatory kernels beyond the single Abel-type example already treated, to test the generality of the findings of \S5.3.
+
+\subsection{Recommendation 4: Systematic Comparison with Adomian Decomposition and Homotopy Perturbation}
+Although Appendix~C compares VIM, the Adomian decomposition method, and the homotopy perturbation method qualitatively, a future study should apply all three methods to the same bank of thirteen equations and compare convergence rates and symbolic complexity quantitatively.
+
+\subsection{Recommendation 5: Strengthen the Computational Cross-Check}
+The companion computational tool could be extended with a genuine symbolic-integration backend, rather than relying on a constrained generation-and-validation pipeline, so that its cross-checks become independent symbolic derivations rather than parallel applications of the same hand-derived procedure.
+
+\section{Future Work}
+Beyond the recommendations above, three broader directions are identified. First, the analytical and algorithmic framework developed here could be extended to fractional-order Volterra integral equations, where the kernel singularity is inherent rather than exceptional, requiring a more general multiplier theory. Second, the symbolic complexity analysis of Chapter Three could be formalised into a general theorem bounding the number of monomial terms in the $n$th VIM iterate for an arbitrary polynomial nonlinearity, rather than the degree bound given here. Third, a comparative numerical study against finite-difference and collocation discretisations of the same equation bank would situate VIM's accuracy and efficiency more precisely within the broader landscape of numerical methods for integral equations.
+
+\section{Overall Conclusion}
+This thesis set out to develop the Variational Iteration Method rigorously for linear and nonlinear Volterra integral equations and to demonstrate it comprehensively on a substantial bank of worked problems, verifying every claimed solution against the original integral equation rather than against an intermediate reduction alone. That objective has been achieved: the theoretical framework of Chapters One and Two, the algorithmic formalisation and complexity analysis of Chapter Three, and the thirteen fully verified worked examples of Chapter Four together constitute a coherent and internally consistent treatment of the method.
+
+The work does not represent an endpoint. The limitations identified above --- a finite equation bank, an empirical rather than fully general nonlinear convergence theory, and reliance on closed-form recognition where one exists --- define a clear trajectory for further mathematical research, summarised in the recommendations of \S5.5. The enduring contribution of the thesis lies in showing precisely when VIM converges exactly, when it converges geometrically to a verifiable truncated series, and when the underlying equation admits no elementary solution at all --- distinctions that are often asserted in the literature but that this thesis has demonstrated explicitly, case by case, with full analytical verification.

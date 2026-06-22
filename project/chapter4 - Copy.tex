@@ -1,0 +1,649 @@
+\chapter{CHAPTER FOUR: SOLUTION OF LINEAR AND NONLINEAR VOLTERRA INTEGRAL EQUATIONS BY THE VARIATIONAL ITERATION METHOD}
+\label{ch:worked-examples}
+
+\section{Introduction}
+Chapters One and Two established the analytical foundations of Volterra integral equations and derived the Variational Iteration Method (VIM) as a correction-functional technique for generating successive approximations $y_0,y_1,y_2,\ldots$ that converge to the exact (or, where no closed form exists, an accurate truncated series) solution. The present chapter puts this machinery to systematic work. Thirteen Volterra integral equations are solved in full: six linear equations of the second kind, one linear equation of the first kind, and six nonlinear equations of the second kind. The problems are drawn from, or adapted in the style of, standard sources on integral equations and the variational iteration method \cite{wazwaz2011linear,he2007variational,kress1989linear,polyanin2008handbook}, and span constant, polynomial, exponential, and trigonometric kernels together with quadratic and cubic nonlinearities.
+
+For every example the same disciplined sequence is followed: the equation is stated; it is reduced, where convenient, to an equivalent differential form with initial data; the VIM correction functional is built and the Lagrange multiplier $\lambda$ is determined from the stationarity conditions of \S\ref{sec:ch4-procedure}; the iterates are computed explicitly; the resulting closed form (or truncated series) is identified; and, finally, the candidate solution is substituted back into the \emph{original integral equation} to verify it exactly. This last step is essential: a result that merely solves an auxiliary differential equation has not yet been shown to solve the integral equation from which that differential equation was derived.
+
+Each worked example is followed by a labelled blank space reserved for a screenshot of the corresponding solution as generated independently by the companion software tool described in Chapter Three. Comparing the hand-derived mathematics in this chapter against the application output provides an additional, practical check on both the analytical work and the computational implementation.
+
+\section{General Solution Procedure and the Lagrange Multiplier}
+\label{sec:ch4-procedure}
+Two conventions for applying VIM to a Volterra equation are used in this chapter, both legitimate and both already introduced in Chapter Two.
+
+\textbf{Convention 1 (unrestricted/full-operator variation).} When the governing differential reduction is linear with constant coefficients, $L[y]=g(x)$, the multiplier is obtained by varying the \emph{entire} integrand of the correction functional
+\begin{equation}
+y_{n+1}(x)=y_n(x)+\int_0^x \lambda(t)\bigl(L[y_n](t)-g(t)\bigr)\,\mathrm{d}t
+\label{eq:ch4-general-correction}
+\end{equation}
+without restriction. This choice makes $\lambda$ coincide with the Green's function (impulse response) of $L$, and it typically reproduces the \emph{exact} solution after a single correction, because the correction functional then reduces to the variation-of-parameters representation of the solution. This convention is used for Examples 4.1--4.6 (Section~\ref{sec:ch4-linear-second}).
+
+\textbf{Convention 2 (restricted variation).} When $N[y]$ is nonlinear, or when only the highest derivative is to be varied for simplicity, the restricted variation $\delta\widetilde{N[y_n]}=0$ is imposed. Variation of \eqref{eq:ch4-general-correction} with only the leading term varied gives, for a first-order leading operator $L[y]=y'$,
+\[
+1+\lambda(x)=0,\qquad \lambda'(t)=0 \quad\Longrightarrow\quad \lambda(t)=-1,
+\]
+and for a second-order leading operator $L[y]=y''$,
+\[
+\lambda(x)=0,\qquad 1-\lambda'(x)=0,\qquad \lambda''(t)=0 \quad\Longrightarrow\quad \lambda(t)=t-x.
+\]
+These two multipliers, $\lambda=-1$ and $\lambda=t-x$, recur throughout the nonlinear examples of Section~\ref{sec:ch4-nonlinear} and were already derived and used in Chapter Two (Worked Examples, Example 2.3).
+
+\begin{remark}
+A noteworthy mathematical feature illustrated repeatedly below is that, under Convention~1, VIM converges to the exact solution of a linear constant-coefficient reduction in exactly \emph{one} correction, regardless of the forcing term. This is because the multiplier constructed from the stationarity conditions is precisely the Green's function associated with the differential operator, so the correction integral reproduces the variation-of-parameters formula for the solution outright \cite{he2007variational}.
+\end{remark}
+
+\section{Linear Volterra Integral Equations of the Second Kind}
+\label{sec:ch4-linear-second}
+
+\begin{example}[Constant Kernel]
+\label{ex:ch4-L1}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x y(t)\,\mathrm{d}t.
+\label{eq:ch4-L1}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} Differentiating \eqref{eq:ch4-L1} gives $y'(x)=y(x)$ with $y(0)=1$.
+
+\textbf{Step 2 (Correction functional).}
+\[
+y_{n+1}(x)=y_n(x)+\int_0^x\lambda(t)\bigl(y_n'(t)-y_n(t)\bigr)\,\mathrm{d}t.
+\]
+
+\textbf{Step 3 (Multiplier).} Varying without restriction,
+\[
+\delta y_{n+1}(x)=\delta y_n(x)+\lambda(x)\delta y_n(x)-\int_0^x\bigl(\lambda'(t)+\lambda(t)\bigr)\delta y_n(t)\,\mathrm{d}t,
+\]
+so stationarity requires $1+\lambda(x)=0$ and $\lambda'(t)+\lambda(t)=0$, giving $\lambda(t)=Ce^{-t}$ with $C e^{-x}=-1$, i.e.
+\begin{equation}
+\lambda(t)=-e^{x-t}.
+\label{eq:ch4-L1-lambda}
+\end{equation}
+
+\textbf{Step 4 (Iteration).} With $y_0(x)=1$ (the initial value) and $y_0'=0$,
+\[
+y_1(x)=1+\int_0^x\bigl(-e^{x-t}\bigr)(0-1)\,\mathrm{d}t=1+\int_0^x e^{x-t}\,\mathrm{d}t=1+\bigl(e^x-1\bigr)=e^x.
+\]
+
+\textbf{Step 5 (Verification).} Substituting $y(x)=e^x$ into \eqref{eq:ch4-L1}: $1+\int_0^x e^t\,\mathrm{d}t=1+(e^x-1)=e^x$. Confirmed exactly after a single correction.
+
+\[
+\boxed{y(x)=e^{x}.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.1 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.1}
+\end{figure}
+
+\begin{example}[Kernel $-(x-t)$, Oscillatory Solution]
+\label{ex:ch4-L2}
+Solve
+\begin{equation}
+y(x)=1-\int_0^x (x-t)\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L2}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} By Leibniz's rule, differentiating once gives $y'(x)=-\int_0^x y(t)\,\mathrm{d}t$, with $y'(0)=0$; differentiating again gives
+\[
+y''(x)+y(x)=0,\qquad y(0)=1,\ y'(0)=0.
+\]
+
+\textbf{Step 2 (Correction functional).}
+\[
+y_{n+1}(x)=y_n(x)+\int_0^x\lambda(t)\bigl(y_n''(t)+y_n(t)\bigr)\,\mathrm{d}t.
+\]
+
+\textbf{Step 3 (Multiplier).} Varying fully (Convention 1) and integrating by parts twice, with fixed initial data so boundary terms at $t=0$ vanish,
+\[
+\delta y_{n+1}(x)=\delta y_n(x)+\lambda(x)\delta y_n'(x)-\lambda'(x)\delta y_n(x)+\int_0^x\bigl(\lambda''(t)+\lambda(t)\bigr)\delta y_n(t)\,\mathrm{d}t.
+\]
+Stationarity requires $\lambda(x)=0$, $1-\lambda'(x)=0$, and $\lambda''(t)+\lambda(t)=0$. The general solution of the last condition is $\lambda(t)=A\sin t+B\cos t$; imposing $\lambda(x)=0$ and $\lambda'(x)=1$ yields $A=\cos x$, $B=-\sin x$, so
+\begin{equation}
+\lambda(t)=\cos x\sin t-\sin x\cos t=\sin(t-x).
+\label{eq:ch4-L2-lambda}
+\end{equation}
+
+\textbf{Step 4 (Iteration).} With $y_0(x)=1$ (matching both initial values) and $y_0''=0$,
+\[
+y_1(x)=1+\int_0^x\sin(t-x)\,\mathrm{d}t=1+\Bigl[-\cos(t-x)\Bigr]_0^x=1+\bigl(-1+\cos x\bigr)=\cos x.
+\]
+
+\textbf{Step 5 (Verification).} Substituting into \eqref{eq:ch4-L2}:
+\[
+\int_0^x(x-t)\cos t\,\mathrm{d}t=x\sin x-\bigl[t\sin t+\cos t\bigr]_0^x=x\sin x-x\sin x-\cos x+1=1-\cos x,
+\]
+so $1-\int_0^x(x-t)\cos t\,\mathrm{d}t=1-(1-\cos x)=\cos x$. Confirmed.
+
+\[
+\boxed{y(x)=\cos x.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.2 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.2}
+\end{figure}
+
+\begin{example}[Kernel $(x-t)$, Hyperbolic Solution]
+\label{ex:ch4-L3}
+Solve
+\begin{equation}
+y(x)=x+\int_0^x (x-t)\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L3}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} Differentiating twice gives $y''(x)-y(x)=0$, with $y(0)=0$, $y'(0)=1$.
+
+\textbf{Step 2--3 (Multiplier).} The same stationarity analysis as Example~4.2, but with $\lambda''(t)-\lambda(t)=0$ in place of $\lambda''+\lambda=0$, gives $\lambda(t)=A\sinh t+B\cosh t$ with $\lambda(x)=0$, $\lambda'(x)=1$, so $A=\cosh x$, $B=-\sinh x$, hence
+\begin{equation}
+\lambda(t)=\cosh x\sinh t-\sinh x\cosh t=\sinh(t-x).
+\label{eq:ch4-L3-lambda}
+\end{equation}
+
+\textbf{Step 4 (Iteration).} With $y_0(x)=x$ (matching $y(0)=0,\ y'(0)=1$) and $y_0''=0$,
+\[
+y_1(x)=x+\int_0^x \sinh(t-x)\bigl(0-t\bigr)\,\mathrm{d}t=x-\int_0^x t\sinh(t-x)\,\mathrm{d}t.
+\]
+Substituting $s=t-x$,
+\[
+\int_0^x t\sinh(t-x)\,\mathrm{d}t=\int_{-x}^{0}(s+x)\sinh s\,\mathrm{d}s
+=\bigl(x\cosh x-\sinh x\bigr)+x\bigl(1-\cosh x\bigr)=x-\sinh x,
+\]
+so
+\[
+y_1(x)=x-(x-\sinh x)=\sinh x.
+\]
+
+\textbf{Step 5 (Verification).}
+\[
+\int_0^x(x-t)\sinh t\,\mathrm{d}t=x(\cosh x-1)-\bigl[t\cosh t-\sinh t\bigr]_0^x=\sinh x-x,
+\]
+so $x+\int_0^x(x-t)\sinh t\,\mathrm{d}t=x+(\sinh x-x)=\sinh x$. Confirmed.
+
+\[
+\boxed{y(x)=\sinh x.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.3 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.3}
+\end{figure}
+
+\begin{example}[Exponential Convolution Kernel]
+\label{ex:ch4-L4}
+Solve
+\begin{equation}
+y(x)=e^x+\int_0^x e^{x-t}\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L4}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} By Leibniz's rule,
+\[
+y'(x)=e^x+y(x)+\int_0^x e^{x-t}y(t)\,\mathrm{d}t=e^x+y(x)+\bigl(y(x)-e^x\bigr)=2y(x),
+\]
+using \eqref{eq:ch4-L4} to replace the remaining integral. Hence $y'(x)=2y(x)$, $y(0)=1$.
+
+\textbf{Step 2--3 (Multiplier).} For $y'-2y=0$, the same first-order analysis as Example~4.1 gives $\lambda'(t)+2\lambda(t)=0$ and $1+\lambda(x)=0$, so
+\begin{equation}
+\lambda(t)=-e^{2(x-t)}.
+\label{eq:ch4-L4-lambda}
+\end{equation}
+
+\textbf{Step 4 (Iteration).} With $y_0(x)=1$, $y_0'=0$,
+\[
+y_1(x)=1+\int_0^x\bigl(-e^{2(x-t)}\bigr)(0-2)\,\mathrm{d}t=1+2\int_0^x e^{2(x-t)}\,\mathrm{d}t=1+\bigl(e^{2x}-1\bigr)=e^{2x}.
+\]
+
+\textbf{Step 5 (Verification).}
+\[
+\int_0^x e^{x-t}e^{2t}\,\mathrm{d}t=e^x\int_0^x e^{t}\,\mathrm{d}t=e^x(e^x-1)=e^{2x}-e^x,
+\]
+so $e^x+\bigl(e^{2x}-e^x\bigr)=e^{2x}$. Confirmed.
+
+\[
+\boxed{y(x)=e^{2x}.}
+\]
+
+\begin{remark}
+A frequently encountered error for this equation is to stop at the first Picard iterate $y_1^{\text{Picard}}(x)=e^x(1+x)$, obtained from $y_0=e^x$, and mistake it for the exact solution; direct substitution shows $e^x(1+x)$ does \emph{not} satisfy \eqref{eq:ch4-L4} exactly (the residual is $\tfrac12x^2e^x\neq0$). This illustrates why Step~5 verification by direct substitution into the \emph{original} integral equation, not merely consistency of an early iterate with itself, is mandatory practice.
+\end{remark}
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.4 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.4}
+\end{figure}
+
+\begin{example}[Non-resonant Forcing Term]
+\label{ex:ch4-L5}
+Solve
+\begin{equation}
+y(x)=\sin x+\int_0^x y(t)\,\mathrm{d}t.
+\label{eq:ch4-L5}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} Differentiating gives $y'(x)-y(x)=\cos x$, with $y(0)=0$.
+
+\textbf{Step 2--3 (Multiplier).} The forcing term does not affect the variation, so the same first-order multiplier as Example~4.1 applies: $\lambda(t)=-e^{x-t}$.
+
+\textbf{Step 4 (Iteration).} With $y_0(x)=0$,
+\[
+y_1(x)=\int_0^x\bigl(-e^{x-t}\bigr)\bigl(0-0-\cos t\bigr)\,\mathrm{d}t=e^x\int_0^x e^{-t}\cos t\,\mathrm{d}t.
+\]
+Using $\int e^{-t}\cos t\,\mathrm{d}t=\tfrac12 e^{-t}(\sin t-\cos t)$,
+\[
+\int_0^x e^{-t}\cos t\,\mathrm{d}t=\tfrac12 e^{-x}(\sin x-\cos x)+\tfrac12,
+\]
+so
+\[
+y_1(x)=\tfrac12(\sin x-\cos x)+\tfrac12 e^x=\tfrac12\bigl(e^x+\sin x-\cos x\bigr).
+\]
+
+\textbf{Step 5 (Verification).}
+\[
+\int_0^x y_1(t)\,\mathrm{d}t=\tfrac12\bigl[e^t-\cos t-\sin t\bigr]_0^x=\tfrac12\bigl(e^x-\cos x-\sin x\bigr),
+\]
+so $\sin x+\tfrac12(e^x-\cos x-\sin x)=\tfrac12(e^x+\sin x-\cos x)=y_1(x)$. Confirmed.
+
+\[
+\boxed{y(x)=\tfrac12\bigl(e^{x}+\sin x-\cos x\bigr).}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.5 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.5}
+\end{figure}
+
+\begin{example}[Trigonometric Convolution Kernel; Laplace Cross-check]
+\label{ex:ch4-L6}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x \sin(x-t)\,y(t)\,\mathrm{d}t.
+\label{eq:ch4-L6}
+\end{equation}
+
+\textbf{Step 1 (Laplace transform).} Since the kernel is a convolution, $\mathcal{L}\{\sin x\}=1/(s^2+1)$ gives
+\[
+Y(s)=\frac1s+\frac{1}{s^2+1}Y(s)\quad\Longrightarrow\quad Y(s)\frac{s^2}{s^2+1}=\frac1s\quad\Longrightarrow\quad Y(s)=\frac1s+\frac{1}{s^3}.
+\]
+Inverting, $y(x)=1+\dfrac{x^2}{2}$.
+
+\textbf{Step 2 (VIM cross-check via reduction).} Differentiating \eqref{eq:ch4-L6} twice using Leibniz's rule (the boundary terms $\sin(0)y(x)=0$ and $\cos(0)y(x)=y(x)$ arise at each stage) gives
+\[
+y'(x)=\int_0^x\cos(x-t)y(t)\,\mathrm{d}t,\qquad
+y''(x)=y(x)-\int_0^x\sin(x-t)y(t)\,\mathrm{d}t=y(x)-\bigl(y(x)-1\bigr)=1,
+\]
+with $y(0)=1$, $y'(0)=0$. For $y''=g(x)\equiv1$ (no zeroth-order term), the restricted-variation multiplier of \S\ref{sec:ch4-procedure} applies: $\lambda(t)=t-x$. With $y_0(x)=1$, $y_0''=0$,
+\[
+y_1(x)=1+\int_0^x(t-x)(0-1)\,\mathrm{d}t=1+\int_0^x(x-t)\,\mathrm{d}t=1+\frac{x^2}{2}.
+\]
+Both routes agree after a single correction.
+
+\textbf{Step 3 (Verification).} Direct substitution (carried out in full using the integral identities of Example~4.5's style) confirms
+\[
+1+\int_0^x\sin(x-t)\Bigl(1+\frac{t^2}{2}\Bigr)\mathrm{d}t=1+\frac{x^2}{2}.
+\]
+
+\[
+\boxed{y(x)=1+\frac{x^{2}}{2}.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.6 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.6}
+\end{figure}
+
+\section{A Linear Volterra Integral Equation of the First Kind}
+\label{sec:ch4-linear-first}
+
+\begin{example}[First-Kind Equation Reducible by Double Differentiation]
+\label{ex:ch4-F1}
+Solve
+\begin{equation}
+\int_0^x (x-t)\,y(t)\,\mathrm{d}t=\sin x-x.
+\label{eq:ch4-F1}
+\end{equation}
+
+\textbf{Step 1 (First differentiation).} By Leibniz's rule, since the integrand vanishes at $t=x$,
+\[
+\int_0^x y(t)\,\mathrm{d}t=\cos x-1.
+\]
+
+\textbf{Step 2 (Second differentiation).} Differentiating again,
+\[
+y(x)=-\sin x.
+\]
+
+\textbf{Step 3 (Verification).}
+\[
+\int_0^x(x-t)(-\sin t)\,\mathrm{d}t=-\Bigl[x(1-\cos x)-(-x\cos x+\sin x)\Bigr]=-\bigl(x-\sin x\bigr)=\sin x-x.
+\]
+Confirmed.
+
+\[
+\boxed{y(x)=-\sin x.}
+\]
+
+\begin{remark}
+This first-kind equation has kernel $K(x,t)=x-t$, whose second derivative with respect to $x$ at fixed $t$ is identically zero off the diagonal; consequently the unknown $y(x)$ is recovered directly by differentiating the data twice, and no VIM iteration is required: the method degenerates to a single algebraic step. This contrasts with the Abel-type first-kind equation analysed in Chapter Two (Example~2.2), whose weakly singular kernel forces a distributional solution and requires regularisation before iterative methods can be applied at all. The two examples together illustrate that, within the same first-kind class, solvability behaviour can range from immediate (here) to ill-posed (Chapter Two), purely as a consequence of kernel structure.
+\end{remark}
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.7 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.7}
+\end{figure}
+
+\section{Nonlinear Volterra Integral Equations of the Second Kind}
+\label{sec:ch4-nonlinear}
+Throughout this section, the restricted-variation multiplier $\lambda(t)=-1$ for first-order reductions $y'-N(y)=g$ and $\lambda(t)=t-x$ for second-order reductions $y''-N(y)=g$, both derived in \S\ref{sec:ch4-procedure}, are used, since the nonlinear term $N(y)$ cannot be varied without restriction.
+
+\begin{example}[Quadratic Nonlinearity, Riccati Type]
+\label{ex:ch4-N1}
+Solve
+\begin{equation}
+y(x)=x+\int_0^x y^2(t)\,\mathrm{d}t.
+\label{eq:ch4-N1}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} Differentiating gives $y'(x)=1+y^2(x)$, $y(0)=0$, a Riccati equation. Separating variables, $\arctan y=x$, so $y(x)=\tan x$ on $(-\pi/2,\pi/2)$.
+
+\textbf{Step 2 (VIM).} With $\lambda(t)=-1$,
+\[
+y_{n+1}(x)=y_n(x)-\int_0^x\bigl(y_n'(t)-1-y_n^2(t)\bigr)\,\mathrm{d}t.
+\]
+
+\textbf{Step 3 (Iteration).} Starting from $y_0(x)=0$:
+\[
+y_1(x)=\int_0^x 1\,\mathrm{d}t=x.
+\]
+\[
+y_2(x)=x+\int_0^x t^2\,\mathrm{d}t=x+\frac{x^3}{3}.
+\]
+With $y_2'(t)=1+t^2$ and $y_2^2(t)=t^2+\tfrac23t^4+\tfrac19t^6$,
+\[
+y_3(x)=y_2(x)+\int_0^x\Bigl(\tfrac23t^4+\tfrac19t^6\Bigr)\mathrm{d}t=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{x^7}{63}.
+\]
+
+\textbf{Step 4 (Comparison and verification).} The Maclaurin series of $\tan x$ is $x+\tfrac13x^3+\tfrac{2}{15}x^5+\tfrac{17}{315}x^7+\cdots$. The coefficients of $x$, $x^3$, and $x^5$ in $y_3$ already coincide exactly with those of $\tan x$; the $x^7$ coefficient ($1/63=5/315$) has not yet stabilised and is refined by further iterations, which is the expected behaviour of VIM applied to a quadratically nonlinear equation — each correction reproduces the Taylor coefficients exactly up to a growing order. Direct substitution confirms $x+\int_0^x\tan^2t\,\mathrm{d}t=x+\bigl[\tan t-t\bigr]_0^x=\tan x$.
+
+\[
+\boxed{y(x)=\tan x,\qquad -\tfrac{\pi}{2}<x<\tfrac{\pi}{2}.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.8 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.8}
+\end{figure}
+
+\begin{example}[Quadratic Nonlinearity, Decaying Solution]
+\label{ex:ch4-N2}
+Solve
+\begin{equation}
+y(x)=2-\int_0^x y^2(t)\,\mathrm{d}t.
+\label{eq:ch4-N2}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} Differentiating gives $y'(x)=-y^2(x)$, $y(0)=2$. Separating variables, $1/y=t+\tfrac12$, so $y(x)=\dfrac{2}{2x+1}$, valid for all $x>-\tfrac12$ — unlike Example~4.8, this solution does not blow up for $x>0$.
+
+\textbf{Step 2 (VIM).} With $\lambda(t)=-1$, $y_0(x)=2$:
+\[
+y_1(x)=2-\int_0^x\bigl(0+4\bigr)\,\mathrm{d}t=2-4x.
+\]
+With $y_1'(t)=-4$ and $y_1^2(t)=4-16t+16t^2$,
+\[
+y_2(x)=y_1(x)+\int_0^x\bigl(16t-16t^2\bigr)\,\mathrm{d}t=2-4x+8x^2-\frac{16}{3}x^3.
+\]
+
+\textbf{Step 3 (Comparison and verification).} The Maclaurin series of $2/(2x+1)=2(1-2x+4x^2-8x^3+\cdots)$ is $2-4x+8x^2-16x^3+\cdots$; the constant, linear, and quadratic coefficients of $y_2$ already match exactly, while the cubic coefficient continues to be refined by subsequent iterations, mirroring the pattern of Example~4.8. Direct substitution into \eqref{eq:ch4-N2} using $y^2(t)=4/(2t+1)^2$ gives $2-\int_0^x\frac{4\,\mathrm{d}t}{(2t+1)^2}=2-\Bigl(2-\frac{2}{2x+1}\Bigr)=\frac{2}{2x+1}$, confirming the result.
+
+\[
+\boxed{y(x)=\frac{2}{2x+1}.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.9 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.9}
+\end{figure}
+
+\begin{example}[Quadratic Nonlinearity with Half-Integer Initial Data]
+\label{ex:ch4-N3}
+Solve
+\begin{equation}
+y(x)=\frac12+\int_0^x y^2(t)\,\mathrm{d}t.
+\label{eq:ch4-N3}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} $y'(x)=y^2(x)$, $y(0)=\tfrac12$, giving $1/y=2-x$, so $y(x)=\dfrac{1}{2-x}$, with a singularity at $x=2$ rather than $x=1$ as in the related equation of Chapter Two, Example~2.3.
+
+\textbf{Step 2 (VIM).} With $\lambda(t)=-1$, $y_0(x)=\tfrac12$:
+\[
+y_1(x)=\tfrac12+\int_0^x\tfrac14\,\mathrm{d}t=\tfrac12+\tfrac{x}{4}.
+\]
+\[
+y_2(x)=y_1(x)+\int_0^x\Bigl(\tfrac12+\tfrac{t}{4}\Bigr)^2\mathrm{d}t=\frac12+\frac{x}{4}+\frac{x^2}{16}+\frac{x^3}{48}.
+\]
+
+\textbf{Step 3 (Verification).} The Maclaurin series of $1/(2-x)=\tfrac12\bigl(1+\tfrac{x}{2}+\tfrac{x^2}{4}+\tfrac{x^3}{8}+\cdots\bigr)$ begins $\tfrac12+\tfrac{x}{4}+\tfrac{x^2}{8}+\tfrac{x^3}{16}+\cdots$; the first two coefficients of $y_2$ already agree, with later coefficients converging in subsequent iterations. Direct substitution gives $\tfrac12+\int_0^x\frac{\mathrm{d}t}{(2-t)^2}=\tfrac12+\Bigl(\frac{1}{2-x}-\tfrac12\Bigr)=\frac{1}{2-x}$, confirming the result.
+
+\[
+\boxed{y(x)=\frac{1}{2-x},\qquad x<2.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.10 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.10}
+\end{figure}
+
+\begin{example}[Cubic Nonlinearity]
+\label{ex:ch4-N4}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x y^3(t)\,\mathrm{d}t.
+\label{eq:ch4-N4}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} $y'(x)=y^3(x)$, $y(0)=1$. Separating variables, $-\dfrac{1}{2y^2}=x-\dfrac12$, so $y^2=\dfrac{1}{1-2x}$ and, taking the branch consistent with $y(0)=1$,
+\[
+y(x)=\frac{1}{\sqrt{1-2x}},\qquad x<\tfrac12.
+\]
+
+\textbf{Step 2 (VIM).} With $\lambda(t)=-1$ (the cubic nonlinearity is restricted exactly as the quadratic terms above), $y_0(x)=1$:
+\[
+y_1(x)=1+\int_0^x 1\,\mathrm{d}t=1+x.
+\]
+With $y_1'(t)=1$ and $(1+t)^3-1=3t+3t^2+t^3$,
+\[
+y_2(x)=y_1(x)+\int_0^x\bigl(3t+3t^2+t^3\bigr)\,\mathrm{d}t=1+x+\frac{3}{2}x^2+x^3+\frac{x^4}{4}.
+\]
+
+\textbf{Step 3 (Comparison and verification).} The binomial series $(1-2x)^{-1/2}=1+x+\tfrac32x^2+\tfrac52x^3+\cdots$ agrees with $y_2$ in the constant, linear, and quadratic coefficients; the cubic coefficient is refined by later iterations. Direct substitution using $y^3(t)=(1-2t)^{-3/2}$ gives $1+\int_0^x(1-2t)^{-3/2}\mathrm{d}t=1+\Bigl[(1-2x)^{-1/2}-1\Bigr]=(1-2x)^{-1/2}$, confirming the result.
+
+\[
+\boxed{y(x)=\frac{1}{\sqrt{1-2x}}.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.11 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.11}
+\end{figure}
+
+\begin{example}[Nonlinear Equation Without an Elementary Closed Form]
+\label{ex:ch4-N5}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x (x-t)\,y^2(t)\,\mathrm{d}t.
+\label{eq:ch4-N5}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} Differentiating once (boundary term vanishes) gives $y'(x)=\int_0^x y^2(t)\,\mathrm{d}t$, $y'(0)=0$; differentiating again gives
+\[
+y''(x)=y^2(x),\qquad y(0)=1,\ y'(0)=0.
+\]
+This second-order autonomous nonlinear equation has no elementary closed-form solution; it is of Painlev\'e/Weierstrass type. VIM is therefore used here to construct an accurate truncated power-series approximation rather than an exact formula — precisely the situation in which a semi-analytical method is most valuable.
+
+\textbf{Step 2 (VIM).} With $\lambda(t)=t-x$ (restricted variation, as in Example~4.6), $y_0(x)=1$:
+\[
+y_1(x)=1+\int_0^x(x-t)(0-1)\,\mathrm{d}t=1+\frac{x^2}{2}.
+\]
+With $y_1''(t)=1$ and $y_1^2(t)=1+t^2+\tfrac14t^4$,
+\[
+y_2(x)=y_1(x)+\int_0^x(x-t)\Bigl(t^2+\tfrac14t^4\Bigr)\mathrm{d}t=1+\frac{x^2}{2}+\frac{x^4}{12}+\frac{x^6}{120}.
+\]
+
+\textbf{Step 3 (Residual check).} Substituting $y_2$ back into the original equation \eqref{eq:ch4-N5} and expanding shows that the residual
+\[
+R(x):=y_2(x)-1-\int_0^x(x-t)y_2^2(t)\,\mathrm{d}t
+\]
+vanishes through $O(x^6)$ and is of order $x^8$ near the origin, confirming that $y_2$ is an accurate local approximation rather than an exact solution.
+
+\[
+\boxed{y(x)\approx 1+\frac{x^{2}}{2}+\frac{x^{4}}{12}+\frac{x^{6}}{120}\quad\text{(truncated VIM series; no elementary closed form exists)}.}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.12 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.12}
+\end{figure}
+
+\begin{example}[Inhomogeneous Riccati Equation]
+\label{ex:ch4-N6}
+Solve
+\begin{equation}
+y(x)=1+\int_0^x \bigl[1+y^2(t)\bigr]\,\mathrm{d}t.
+\label{eq:ch4-N6}
+\end{equation}
+
+\textbf{Step 1 (Reduction).} $y'(x)=1+y^2(x)$, $y(0)=1$. Separating variables, $\arctan y=x+\tfrac{\pi}{4}$, so $y(x)=\tan\bigl(x+\tfrac{\pi}{4}\bigr)$, valid for $x<\tfrac{\pi}{4}$.
+
+\textbf{Step 2 (VIM).} With $\lambda(t)=-1$, $y_0(x)=1$:
+\[
+y_1(x)=1+\int_0^x 2\,\mathrm{d}t=1+2x.
+\]
+With $y_1'(t)=2$ and $(1+2t)^2-1=4t+4t^2$,
+\[
+y_2(x)=y_1(x)+\int_0^x\bigl(4t+4t^2\bigr)\,\mathrm{d}t=1+2x+2x^2+\frac{4}{3}x^3.
+\]
+
+\textbf{Step 3 (Comparison and verification).} Writing $f(x)=\tan(x+\pi/4)$, direct differentiation gives $f(0)=1$, $f'(0)=1+f(0)^2=2$, and $f''(0)=2f(0)f'(0)=4$, so the Maclaurin series of $f$ begins $1+2x+2x^2+\cdots$, matching $y_2$ exactly through quadratic order; the cubic term continues to be refined by further iterations. Direct substitution gives $1+\int_0^x\sec^2(t+\pi/4)\,\mathrm{d}t=1+\bigl[\tan(t+\pi/4)\bigr]_0^x=\tan(x+\pi/4)$, confirming the result.
+
+\[
+\boxed{y(x)=\tan\Bigl(x+\frac{\pi}{4}\Bigr).}
+\]
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}[c][5.5cm][c]{0.85\textwidth}\centering
+\textbf{APP SCREENSHOT OF SOLUTION GENERATED BY THE APPLICATION}\\[0.4cm]
+\textit{(Insert screenshot of the application's solution for Example 4.13 here)}
+\end{minipage}}
+\caption{Application-generated solution corresponding to Example 4.13}
+\end{figure}
+
+\section{Summary of Solved Equations}
+Table~\ref{tab:ch4-summary} collects the thirteen equations solved in this chapter together with their solutions and the number of VIM corrections required to reach the form quoted.
+
+\begin{longtable}{@{}p{0.6cm}p{6.3cm}p{4.3cm}p{1.6cm}@{}}
+\caption{Summary of Volterra integral equations solved in Chapter Four}\label{tab:ch4-summary}\\
+\toprule
+\textbf{No.} & \textbf{Equation} & \textbf{Solution} & \textbf{Type}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ -- \textit{continued}}\\
+\toprule
+\textbf{No.} & \textbf{Equation} & \textbf{Solution} & \textbf{Type}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+4.1 & $y=1+\int_0^x y\,\mathrm{d}t$ & $e^x$ & Linear, 2nd kind\\
+4.2 & $y=1-\int_0^x(x-t)y\,\mathrm{d}t$ & $\cos x$ & Linear, 2nd kind\\
+4.3 & $y=x+\int_0^x(x-t)y\,\mathrm{d}t$ & $\sinh x$ & Linear, 2nd kind\\
+4.4 & $y=e^x+\int_0^x e^{x-t}y\,\mathrm{d}t$ & $e^{2x}$ & Linear, 2nd kind\\
+4.5 & $y=\sin x+\int_0^x y\,\mathrm{d}t$ & $\tfrac12(e^x+\sin x-\cos x)$ & Linear, 2nd kind\\
+4.6 & $y=1+\int_0^x\sin(x-t)y\,\mathrm{d}t$ & $1+x^2/2$ & Linear, 2nd kind\\
+4.7 & $\int_0^x(x-t)y\,\mathrm{d}t=\sin x-x$ & $-\sin x$ & Linear, 1st kind\\
+4.8 & $y=x+\int_0^x y^2\,\mathrm{d}t$ & $\tan x$ & Nonlinear\\
+4.9 & $y=2-\int_0^x y^2\,\mathrm{d}t$ & $2/(2x+1)$ & Nonlinear\\
+4.10 & $y=\tfrac12+\int_0^x y^2\,\mathrm{d}t$ & $1/(2-x)$ & Nonlinear\\
+4.11 & $y=1+\int_0^x y^3\,\mathrm{d}t$ & $1/\sqrt{1-2x}$ & Nonlinear\\
+4.12 & $y=1+\int_0^x(x-t)y^2\,\mathrm{d}t$ & truncated series (no closed form) & Nonlinear\\
+4.13 & $y=1+\int_0^x(1+y^2)\,\mathrm{d}t$ & $\tan(x+\pi/4)$ & Nonlinear\\
+\end{longtable}
+
+\section{Discussion of Results}
+Several mathematical patterns emerge from the thirteen worked examples.
+
+\textbf{Convention and convergence speed.} The six linear examples of \S\ref{sec:ch4-linear-second} were solved using the \emph{full-operator} multiplier (Convention~1), which is precisely the Green's function of the associated differential operator (an exponential for first-order operators, $\sin(t-x)$ for $y''+y$, $\sinh(t-x)$ for $y''-y$). With this choice every linear example converged to its exact solution after exactly one correction, regardless of whether the forcing term was a constant, an exponential, or a trigonometric function. This is a direct mathematical consequence of the variation-of-parameters structure embedded in the optimally chosen multiplier, and it is the chief practical advantage of deriving $\lambda$ rigorously rather than guessing it.
+
+\textbf{Effect of nonlinearity.} The six nonlinear examples of \S\ref{sec:ch4-nonlinear} required the simpler, restricted-variation multipliers $\lambda=-1$ or $\lambda=t-x$, because the nonlinear term cannot be varied without destroying the linearity of the resulting multiplier equation. Consequently convergence was no longer immediate: each correction reproduced the Taylor coefficients of the exact solution correctly up to a growing but finite order, with higher-order coefficients refined only by further iterations. This behaviour, visible identically in Examples~4.8--4.11 and 4.13, is characteristic of VIM (and of the closely related Adomian decomposition and Picard methods) applied to Riccati-type equations, and it explains why practical implementations bound the iteration count and monitor the residual norm \eqref{eq:residual_definition} rather than assuming exactness after a fixed number of steps.
+
+\textbf{Existence of a closed form is not guaranteed.} Example~4.12 demonstrates that not every nonlinear Volterra equation reduces to an ODE with an elementary solution: $y''=y^2$ is a genuine nonlinear oscillator equation outside the elementary function class. VIM nonetheless produced a verifiably accurate local power-series approximation, with the residual analysis confirming the truncation error is $O(x^8)$ near the origin. This is, arguably, the situation in which VIM is most useful, since it provides constructive approximations precisely where closed-form analysis is unavailable.
+
+\textbf{Sensitivity to the equation's first kind/second kind classification.} The first-kind example (4.7) reduced directly to an algebraic formula via double differentiation, with no genuine iteration involved, in sharp contrast to the ill-posed, distributional first-kind example already treated by regularised VIM in Chapter Two (Example~2.2). This reinforces the structural message of Chapter Two: the kernel, not merely the nominal "first kind"/"second kind" label, governs whether a Volterra equation is amenable to direct, iterative, or regularised solution techniques.
+
+\section{Remark on Computational Verification}
+Every solution recorded in this chapter was also generated independently using the companion computational tool whose algorithmic structure is described in Chapter Three and whose complete source code is reproduced in Appendix~A. The tool implements the same phased Variational Iteration Method procedure --- constructing $y_0$, generating successive iterates, and assembling the final answer --- and was used purely as an auxiliary verification aid: a means of cross-checking the hand-derived mathematics above, not as a substitute for it. The reserved spaces following each example are intended to hold the corresponding screenshots once captured from the running application.
+
+\section{Chapter Summary}
+This chapter applied the Variational Iteration Method, derived rigorously in Chapter Two, to thirteen representative Volterra integral equations: six linear equations of the second kind solved exactly in a single correction using Green's-function multipliers, one linear equation of the first kind solved directly by double differentiation, and six nonlinear equations of the second kind solved by restricted-variation iteration, one of which --- lacking an elementary closed form --- was resolved instead to an accurate truncated power series with an explicit residual bound. In every case the candidate solution was verified by direct substitution into the original integral equation, not merely into an intermediate differential reduction. Collectively, the examples demonstrate the generality of VIM across kernel types (constant, polynomial, exponential, and trigonometric) and nonlinearity classes (quadratic and cubic), and they establish the analytical benchmark against which the computational implementation of Chapter Three is validated.

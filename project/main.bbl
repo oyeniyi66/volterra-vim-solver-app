@@ -1,0 +1,957 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global/global}
+    \entry{brunner2004collocation}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=abfd1e65c771dfa7e770a7f8484122c7}{%
+           family={Brunner},
+           familyi={B\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{fullhash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{fullhashraw}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{bibnamehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authorbibnamehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authornamehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authorfullhash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authorfullhashraw}{abfd1e65c771dfa7e770a7f8484122c7}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Collocation Methods for Volterra Integral and Related Functional Differential Equations}
+      \field{year}{2004}
+    \endentry
+    \entry{gelfand1963calculus}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=9166575c8e15bfef2032ad2b8c926513}{%
+           family={Gelfand},
+           familyi={G\bibinitperiod},
+           given={I.\bibnamedelimi M.},
+           giveni={I\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a4d13bf79b7442dea1802d42a9703fab}{%
+           family={Fomin},
+           familyi={F\bibinitperiod},
+           given={S.\bibnamedelimi V.},
+           giveni={S\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Prentice-Hall}%
+      }
+      \strng{namehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{fullhash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{fullhashraw}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{bibnamehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authorbibnamehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authornamehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authorfullhash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authorfullhashraw}{8a8f5652f363269e111d02589c6ad1cc}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Calculus of Variations}
+      \field{year}{1963}
+    \endentry
+    \entry{golbabai2007analysis}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d413a595dfb3961d22acda91d8ab0243}{%
+           family={Golbabai},
+           familyi={G\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=69cb8bd6134244852e6dc49fc0f14268}{%
+           family={Keramati},
+           familyi={K\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{fullhash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{fullhashraw}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{bibnamehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authorbibnamehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authornamehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authorfullhash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authorfullhashraw}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Applied Mathematics and Computation}
+      \field{number}{2}
+      \field{title}{Modified variational iteration method for solving linear Volterra integral equations}
+      \field{volume}{188}
+      \field{year}{2007}
+      \field{pages}{1218\bibrangedash 1225}
+      \range{pages}{8}
+    \endentry
+    \entry{hackbusch1995integral}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=01bcfafc59c11a565163fcf9ef2a0907}{%
+           family={Hackbusch},
+           familyi={H\bibinitperiod},
+           given={Wolfgang},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Birkhäuser}%
+      }
+      \strng{namehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{fullhash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{fullhashraw}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{bibnamehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authorbibnamehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authornamehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authorfullhash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authorfullhashraw}{01bcfafc59c11a565163fcf9ef2a0907}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Integral Equations: Theory and Numerical Treatment}
+      \field{year}{1995}
+    \endentry
+    \entry{he1999variational}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f9c6d5589bddc9aec6e4eb44fabac11d}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Ji-Huan},
+           giveni={J\bibinithyphendelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{bibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorbibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authornamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \field{extraname}{1}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Non-Linear Mechanics}
+      \field{number}{4}
+      \field{title}{Variational iteration method---a kind of non-linear analytical technique: some examples}
+      \field{volume}{34}
+      \field{year}{1999}
+      \field{pages}{699\bibrangedash 708}
+      \range{pages}{10}
+    \endentry
+    \entry{he2007variational}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f9c6d5589bddc9aec6e4eb44fabac11d}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Ji-Huan},
+           giveni={J\bibinithyphendelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{bibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorbibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authornamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \field{extraname}{2}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computational and Applied Mathematics}
+      \field{number}{1}
+      \field{title}{Variational iteration method---Some recent results and new interpretations}
+      \field{volume}{207}
+      \field{year}{2007}
+      \field{pages}{3\bibrangedash 17}
+      \range{pages}{15}
+    \endentry
+    \entry{jerri1999introduction}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9e885caedbc64766fcc934dd56b4edc8}{%
+           family={Jerri},
+           familyi={J\bibinitperiod},
+           given={Abdul\bibnamedelima J.},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley-IEEE Press}%
+      }
+      \strng{namehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{fullhash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{fullhashraw}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{bibnamehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authorbibnamehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authornamehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authorfullhash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authorfullhashraw}{9e885caedbc64766fcc934dd56b4edc8}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Introduction to Integral Equations with Applications}
+      \field{year}{1999}
+    \endentry
+    \entry{kress1989linear}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f2099ff9eeb99f589e56fc275320d050}{%
+           family={Kress},
+           familyi={K\bibinitperiod},
+           given={Rainer},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{fullhash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{fullhashraw}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{bibnamehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authorbibnamehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authornamehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authorfullhash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authorfullhashraw}{f2099ff9eeb99f589e56fc275320d050}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Linear Integral Equations}
+      \field{year}{1989}
+    \endentry
+    \entry{linz1985analytical}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=114cc5fc77488917bc612d7a3338655c}{%
+           family={Linz},
+           familyi={L\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {SIAM}%
+      }
+      \strng{namehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{fullhash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{fullhashraw}{114cc5fc77488917bc612d7a3338655c}
+      \strng{bibnamehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authorbibnamehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authornamehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authorfullhash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authorfullhashraw}{114cc5fc77488917bc612d7a3338655c}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Analytical and Numerical Methods for Volterra Equations}
+      \field{year}{1985}
+    \endentry
+    \entry{noei2012successive}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=90ef33261b347f20324eed96ca28de0d}{%
+           family={Noei},
+           familyi={N\bibinitperiod},
+           given={A.\bibnamedelimi G.},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9da5d2245846e6d7459f5ee28a5ad441}{%
+           family={Hosseini},
+           familyi={H\bibinitperiod},
+           given={M.\bibnamedelimi M.},
+           giveni={M\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{fullhash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{fullhashraw}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{bibnamehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authorbibnamehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authornamehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authorfullhash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authorfullhashraw}{b8b009e754f9cf2806980acc88164e6a}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Mathematical Extension}
+      \field{number}{2}
+      \field{title}{Successive approximation for solving nonlinear Volterra integral equations}
+      \field{volume}{6}
+      \field{year}{2012}
+      \field{pages}{1\bibrangedash 12}
+      \range{pages}{12}
+    \endentry
+    \entry{polyanin2008handbook}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=3840c0aee864c4ba3a78b479e2167ec2}{%
+           family={Polyanin},
+           familyi={P\bibinitperiod},
+           given={Andrei\bibnamedelima D.},
+           giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b1088bfbe3ef09780428aad20e397605}{%
+           family={Manzhirov},
+           familyi={M\bibinitperiod},
+           given={Alexander\bibnamedelima V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Chapman \& Hall/CRC}%
+      }
+      \strng{namehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{fullhash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{fullhashraw}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{bibnamehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authorbibnamehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authornamehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authorfullhash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authorfullhashraw}{163cf477ef01ed7cf626e11ed6fdee39}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Handbook of Integral Equations}
+      \field{year}{2008}
+    \endentry
+    \entry{shang2019volterra}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=8678b7d96e9d0dafc70c2d4aa14fda63}{%
+           family={Shang},
+           familyi={S\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=17514ba0d6a24ee933e0f77e3a58937e}{%
+           family={Qin},
+           familyi={Q\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{fullhash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{fullhashraw}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{bibnamehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authorbibnamehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authornamehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authorfullhash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authorfullhashraw}{67fc7433b87631f826c9ceae28fa04ea}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computational and Applied Mathematics}
+      \field{title}{Homotopy perturbation method for a class of nonlinear Volterra integral equations}
+      \field{volume}{351}
+      \field{year}{2019}
+      \field{pages}{21\bibrangedash 29}
+      \range{pages}{9}
+    \endentry
+    \entry{wazwaz2011linear}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=91982aee44b63c064457e99d79120929}{%
+           family={Wazwaz},
+           familyi={W\bibinitperiod},
+           given={Abdul-Majid},
+           giveni={A\bibinithyphendelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhashraw}{91982aee44b63c064457e99d79120929}
+      \strng{bibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorbibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authornamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhashraw}{91982aee44b63c064457e99d79120929}
+      \field{extraname}{1}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Linear and Nonlinear Integral Equations: Methods and Applications}
+      \field{year}{2011}
+    \endentry
+    \entry{wazwaz2015volterra}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=91982aee44b63c064457e99d79120929}{%
+           family={Wazwaz},
+           familyi={W\bibinitperiod},
+           given={Abdul-Majid},
+           giveni={A\bibinithyphendelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {World Scientific}%
+      }
+      \strng{namehash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhashraw}{91982aee44b63c064457e99d79120929}
+      \strng{bibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorbibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authornamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhashraw}{91982aee44b63c064457e99d79120929}
+      \field{extraname}{2}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{A First Course in Integral Equations}
+      \field{year}{2015}
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global/global}
+    \entry{brunner2004collocation}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=abfd1e65c771dfa7e770a7f8484122c7}{%
+           family={Brunner},
+           familyi={B\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{fullhash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{fullhashraw}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{bibnamehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authorbibnamehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authornamehash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authorfullhash}{abfd1e65c771dfa7e770a7f8484122c7}
+      \strng{authorfullhashraw}{abfd1e65c771dfa7e770a7f8484122c7}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Collocation Methods for Volterra Integral and Related Functional Differential Equations}
+      \field{year}{2004}
+    \endentry
+    \entry{gelfand1963calculus}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=9166575c8e15bfef2032ad2b8c926513}{%
+           family={Gelfand},
+           familyi={G\bibinitperiod},
+           given={I.\bibnamedelimi M.},
+           giveni={I\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a4d13bf79b7442dea1802d42a9703fab}{%
+           family={Fomin},
+           familyi={F\bibinitperiod},
+           given={S.\bibnamedelimi V.},
+           giveni={S\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Prentice-Hall}%
+      }
+      \strng{namehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{fullhash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{fullhashraw}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{bibnamehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authorbibnamehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authornamehash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authorfullhash}{8a8f5652f363269e111d02589c6ad1cc}
+      \strng{authorfullhashraw}{8a8f5652f363269e111d02589c6ad1cc}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Calculus of Variations}
+      \field{year}{1963}
+    \endentry
+    \entry{golbabai2007analysis}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d413a595dfb3961d22acda91d8ab0243}{%
+           family={Golbabai},
+           familyi={G\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=69cb8bd6134244852e6dc49fc0f14268}{%
+           family={Keramati},
+           familyi={K\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{fullhash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{fullhashraw}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{bibnamehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authorbibnamehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authornamehash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authorfullhash}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \strng{authorfullhashraw}{b76a058b9a0a47a1ee017f7d127c62ed}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Applied Mathematics and Computation}
+      \field{number}{2}
+      \field{title}{Modified variational iteration method for solving linear Volterra integral equations}
+      \field{volume}{188}
+      \field{year}{2007}
+      \field{pages}{1218\bibrangedash 1225}
+      \range{pages}{8}
+    \endentry
+    \entry{hackbusch1995integral}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=01bcfafc59c11a565163fcf9ef2a0907}{%
+           family={Hackbusch},
+           familyi={H\bibinitperiod},
+           given={Wolfgang},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Birkhäuser}%
+      }
+      \strng{namehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{fullhash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{fullhashraw}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{bibnamehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authorbibnamehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authornamehash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authorfullhash}{01bcfafc59c11a565163fcf9ef2a0907}
+      \strng{authorfullhashraw}{01bcfafc59c11a565163fcf9ef2a0907}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Integral Equations: Theory and Numerical Treatment}
+      \field{year}{1995}
+    \endentry
+    \entry{he1999variational}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f9c6d5589bddc9aec6e4eb44fabac11d}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Ji-Huan},
+           giveni={J\bibinithyphendelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{bibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorbibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authornamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \field{extraname}{1}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Non-Linear Mechanics}
+      \field{number}{4}
+      \field{title}{Variational iteration method---a kind of non-linear analytical technique: some examples}
+      \field{volume}{34}
+      \field{year}{1999}
+      \field{pages}{699\bibrangedash 708}
+      \range{pages}{10}
+    \endentry
+    \entry{he2007variational}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f9c6d5589bddc9aec6e4eb44fabac11d}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Ji-Huan},
+           giveni={J\bibinithyphendelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{fullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{bibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorbibnamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authornamehash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhash}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \strng{authorfullhashraw}{f9c6d5589bddc9aec6e4eb44fabac11d}
+      \field{extraname}{2}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computational and Applied Mathematics}
+      \field{number}{1}
+      \field{title}{Variational iteration method---Some recent results and new interpretations}
+      \field{volume}{207}
+      \field{year}{2007}
+      \field{pages}{3\bibrangedash 17}
+      \range{pages}{15}
+    \endentry
+    \entry{jerri1999introduction}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9e885caedbc64766fcc934dd56b4edc8}{%
+           family={Jerri},
+           familyi={J\bibinitperiod},
+           given={Abdul\bibnamedelima J.},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley-IEEE Press}%
+      }
+      \strng{namehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{fullhash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{fullhashraw}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{bibnamehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authorbibnamehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authornamehash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authorfullhash}{9e885caedbc64766fcc934dd56b4edc8}
+      \strng{authorfullhashraw}{9e885caedbc64766fcc934dd56b4edc8}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Introduction to Integral Equations with Applications}
+      \field{year}{1999}
+    \endentry
+    \entry{kress1989linear}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f2099ff9eeb99f589e56fc275320d050}{%
+           family={Kress},
+           familyi={K\bibinitperiod},
+           given={Rainer},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{fullhash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{fullhashraw}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{bibnamehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authorbibnamehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authornamehash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authorfullhash}{f2099ff9eeb99f589e56fc275320d050}
+      \strng{authorfullhashraw}{f2099ff9eeb99f589e56fc275320d050}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Linear Integral Equations}
+      \field{year}{1989}
+    \endentry
+    \entry{linz1985analytical}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=114cc5fc77488917bc612d7a3338655c}{%
+           family={Linz},
+           familyi={L\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {SIAM}%
+      }
+      \strng{namehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{fullhash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{fullhashraw}{114cc5fc77488917bc612d7a3338655c}
+      \strng{bibnamehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authorbibnamehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authornamehash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authorfullhash}{114cc5fc77488917bc612d7a3338655c}
+      \strng{authorfullhashraw}{114cc5fc77488917bc612d7a3338655c}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Analytical and Numerical Methods for Volterra Equations}
+      \field{year}{1985}
+    \endentry
+    \entry{noei2012successive}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=90ef33261b347f20324eed96ca28de0d}{%
+           family={Noei},
+           familyi={N\bibinitperiod},
+           given={A.\bibnamedelimi G.},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9da5d2245846e6d7459f5ee28a5ad441}{%
+           family={Hosseini},
+           familyi={H\bibinitperiod},
+           given={M.\bibnamedelimi M.},
+           giveni={M\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{fullhash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{fullhashraw}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{bibnamehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authorbibnamehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authornamehash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authorfullhash}{b8b009e754f9cf2806980acc88164e6a}
+      \strng{authorfullhashraw}{b8b009e754f9cf2806980acc88164e6a}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Mathematical Extension}
+      \field{number}{2}
+      \field{title}{Successive approximation for solving nonlinear Volterra integral equations}
+      \field{volume}{6}
+      \field{year}{2012}
+      \field{pages}{1\bibrangedash 12}
+      \range{pages}{12}
+    \endentry
+    \entry{polyanin2008handbook}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=3840c0aee864c4ba3a78b479e2167ec2}{%
+           family={Polyanin},
+           familyi={P\bibinitperiod},
+           given={Andrei\bibnamedelima D.},
+           giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b1088bfbe3ef09780428aad20e397605}{%
+           family={Manzhirov},
+           familyi={M\bibinitperiod},
+           given={Alexander\bibnamedelima V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Chapman \& Hall/CRC}%
+      }
+      \strng{namehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{fullhash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{fullhashraw}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{bibnamehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authorbibnamehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authornamehash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authorfullhash}{163cf477ef01ed7cf626e11ed6fdee39}
+      \strng{authorfullhashraw}{163cf477ef01ed7cf626e11ed6fdee39}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Handbook of Integral Equations}
+      \field{year}{2008}
+    \endentry
+    \entry{shang2019volterra}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=8678b7d96e9d0dafc70c2d4aa14fda63}{%
+           family={Shang},
+           familyi={S\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=17514ba0d6a24ee933e0f77e3a58937e}{%
+           family={Qin},
+           familyi={Q\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{fullhash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{fullhashraw}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{bibnamehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authorbibnamehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authornamehash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authorfullhash}{67fc7433b87631f826c9ceae28fa04ea}
+      \strng{authorfullhashraw}{67fc7433b87631f826c9ceae28fa04ea}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computational and Applied Mathematics}
+      \field{title}{Homotopy perturbation method for a class of nonlinear Volterra integral equations}
+      \field{volume}{351}
+      \field{year}{2019}
+      \field{pages}{21\bibrangedash 29}
+      \range{pages}{9}
+    \endentry
+    \entry{wazwaz2011linear}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=91982aee44b63c064457e99d79120929}{%
+           family={Wazwaz},
+           familyi={W\bibinitperiod},
+           given={Abdul-Majid},
+           giveni={A\bibinithyphendelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhashraw}{91982aee44b63c064457e99d79120929}
+      \strng{bibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorbibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authornamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhashraw}{91982aee44b63c064457e99d79120929}
+      \field{extraname}{1}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Linear and Nonlinear Integral Equations: Methods and Applications}
+      \field{year}{2011}
+    \endentry
+    \entry{wazwaz2015volterra}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=91982aee44b63c064457e99d79120929}{%
+           family={Wazwaz},
+           familyi={W\bibinitperiod},
+           given={Abdul-Majid},
+           giveni={A\bibinithyphendelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {World Scientific}%
+      }
+      \strng{namehash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhash}{91982aee44b63c064457e99d79120929}
+      \strng{fullhashraw}{91982aee44b63c064457e99d79120929}
+      \strng{bibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorbibnamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authornamehash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhash}{91982aee44b63c064457e99d79120929}
+      \strng{authorfullhashraw}{91982aee44b63c064457e99d79120929}
+      \field{extraname}{2}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{A First Course in Integral Equations}
+      \field{year}{2015}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

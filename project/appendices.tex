@@ -1,0 +1,279 @@
+\chapter{Source Code}
+\label{app:source-code}
+
+This appendix presents an overview of the companion computational tool used to generate and cross-check the worked examples of Chapter Four. Rather than reproducing all Dart source files in full in this printed document, the complete, current source code is published in a public Git repository:
+
+\begin{center}
+\large\url{<INSERT-GITHUB-URL>}
+\end{center}
+
+\noindent The repository contains the full Flutter project (all source files under \texttt{lib/}, the automated test suite referenced in Chapter Three, and this thesis source itself under \texttt{project/}), and can be cloned or browsed directly to inspect, run, or extend the implementation. Publishing the code externally, rather than typesetting roughly thirty files of Dart source in the printed thesis, keeps this document a manageable length while giving examiners and future students access to the exact, runnable, and up-to-date implementation rather than a snapshot frozen at the time of printing.
+
+The remainder of this appendix summarises, file by file, the purpose of each module and its role in the VIM solving workflow described algorithmically in Chapter Three, organised in the same order a developer encounters when tracing execution: entry point and configuration, navigation, user-interface screens, API and solver pipeline, equation parsing and prompts, solution processing, theming, and reusable widgets.
+
+\section{Module-by-Module Overview}
+
+\textbf{main.dart} --- Application entry point. Initialises Provider dependencies (ThemeProvider, OpenAIService, VolterraSolver) and launches WelcomeScreen.
+
+\textbf{app\_config.dart} --- Central configuration for OpenAI model identifiers. The API key is supplied at runtime through a locally configured value and is never committed to the repository.
+
+\textbf{app\_router.dart} --- Custom page-route transitions (fade, slide, scale) used across navigation.
+
+\textbf{welcome\_screen.dart} --- Home/welcome screen with animated mathematical background and navigation to Input and History (see Chapter Three, \S\ref{sec:ch3-app-welcome}).
+
+\textbf{input\_screen.dart} --- Primary equation entry: manual fields, free-form equation, image OCR capture, iteration count, and kind selection (see Chapter Three, \S\ref{sec:ch3-app-input}).
+
+\textbf{preview\_screen.dart} --- Displays the parsed equation in readable typeset form before solving; confirms kind and iteration settings (see Chapter Three, \S\ref{sec:ch3-app-preview}).
+
+\textbf{countdown\_screen.dart} --- Progress UI during phased VIM solving; shows the current phase (y0, y1, \ldots, ans) (see Chapter Three, \S\ref{sec:ch3-app-countdown}).
+
+\textbf{result\_screen.dart} --- Renders parsed VIM solution sections with ReadableMathText and step explanations (see Chapter Three, \S\ref{sec:ch3-app-result}).
+
+\textbf{history\_screen.dart} --- Lists previously solved equations stored in SharedPreferences.
+
+\textbf{openai\_service.dart} --- HTTP client for OpenAI Chat Completions (VIM phases) and Vision OCR endpoints.
+
+\textbf{volterra\_solver.dart} --- Top-level solver orchestration: quality refinement loop and final answer verification.
+
+\textbf{iteration\_solver.dart} --- Phased API calls for y0, y1\ldots yN, ans with per-section quality retries.
+
+\textbf{vim\_prompts.dart} --- Shape-specific VIM prompt templates and correction blocks for each \texttt{\#\#SECTION} phase.
+
+\textbf{equation\_utils.dart} --- Equation parsing, EquationInput model, first/second kind classification, OCR repair, LaTeX/readable builders.
+
+\textbf{solution\_parser.dart} --- Parses \texttt{\#\#SECTION} blocks into SolutionSection objects; iterate handoff between phases.
+
+\textbf{solution\_quality.dart} --- Detects VIM defects (wrong formula, decimals, unevaluated integrals) and triggers retries.
+
+\textbf{solution\_worker.dart} --- Normalises raw API output into display-ready solution steps.
+
+\textbf{solution\_math.dart} --- LaTeX repair, notation alignment, and math fragment sanitisation for rendering.
+
+\textbf{volterra\_notation.dart} --- User iterate symbol mapping (e.g.\ $u_n$ vs $y_n$) for consistent display.
+
+\textbf{step\_explanation.dart} --- Generates contextual pedagogical notes for each solution step line.
+
+\textbf{settings\_helper.dart} --- Persists user preferences and history entries via SharedPreferences.
+
+\textbf{theme\_provider.dart} --- Light/dark theme state and persistence.
+
+\textbf{theme/app\_theme.dart} --- Material colour schemes and typography for the application.
+
+\textbf{theme/volterra\_ui.dart} --- Shared UI dimensions, gradients, and component styling constants.
+
+\textbf{theme/solution\_typography.dart} --- Typography scale for solution step rendering.
+
+\textbf{widgets/app\_widgets.dart} --- Reusable UI components: buttons, cards, equation chips, app bars.
+
+\textbf{widgets/readable\_math\_text.dart} --- Typeset mathematics via flutter\_math\_fork; converts Unicode/LaTeX internally.
+
+\textbf{widgets/input\_responsive.dart} --- Responsive layout helpers for the input form on different screen sizes.
+
+\textbf{widgets/solution\_notes\_scope.dart} --- InheritedWidget scope for toggling step explanation notes.
+
+\textbf{widgets/solution\_scroll\_scope.dart} --- Scroll coordination for long solution sections on the result screen.
+
+\section{Complete File Inventory}
+Table~\ref{tab:file-inventory} lists the Dart modules comprising the implementation and their responsibilities, for quick reference alongside the module overview above and the full source in the repository linked at the start of this appendix.
+
+\begin{longtable}{@{}p{4.5cm}p{9cm}@{}}
+\caption{Flutter application module inventory}\label{tab:file-inventory}\\
+\toprule
+\textbf{Module} & \textbf{Responsibility} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- \textit{continued}}\\
+\toprule
+\textbf{Module} & \textbf{Responsibility} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{main.dart} & Application entry; Provider wiring for theme, OpenAI, solver \\
+\texttt{welcome\_screen.dart} & Landing screen and navigation hub \\
+\texttt{input\_screen.dart} & Manual equation entry and image capture for OCR \\
+\texttt{preview\_screen.dart} & Parsed equation preview and solve configuration \\
+\texttt{countdown\_screen.dart} & Progress UI during phased API solving \\
+\texttt{result\_screen.dart} & Parsed VIM sections and typeset mathematics \\
+\texttt{history\_screen.dart} & Persisted solution history via SharedPreferences \\
+\texttt{volterra\_solver.dart} & Orchestrates solve, refinement, verification \\
+\texttt{iteration\_solver.dart} & Phased y0--yN--ans API calls \\
+\texttt{vim\_prompts.dart} & Shape-specific VIM prompt templates \\
+\texttt{equation\_utils.dart} & Parsing, classification, EquationInput model \\
+\texttt{openai\_service.dart} & HTTP client for vision and solve endpoints \\
+\texttt{solution\_parser.dart} & \#\#SECTION parsing and iterate handoff \\
+\texttt{solution\_quality.dart} & Defect detection and retry triggers \\
+\texttt{solution\_worker.dart} & Normalisation pipeline for display \\
+\texttt{solution\_math.dart} & LaTeX repair and notation alignment \\
+\texttt{readable\_math\_text.dart} & flutter\_math\_fork rendering widget \\
+\texttt{app\_router.dart} & Custom page transitions \\
+\texttt{theme\_provider.dart} & Light/dark theme persistence \\
+\end{longtable}
+
+The solver executes the following ordered phases for $n$ user-selected iterations, matching Algorithm~3.1 of Chapter Three: (1)~\texttt{y0} initial guess; (2)~\texttt{y1} through \texttt{yn} integral iterations; (3)~\texttt{ans} final answer; (4)~optional verification pass; (5)~quality-driven section retries up to three refinement cycles.
+
+\chapter{Extended VIM Derivations and Benchmark Problems}
+\label{app:extended-vim}
+
+\section{Second-Kind Linear Equation with Exponential Kernel}
+Consider
+\begin{equation}
+u(x)=e^x+\int_0^x e^{x-t}u(t)\,\mathrm{d}t,\qquad x\in[0,1].
+\end{equation}
+Picard iteration gives $u_0(x)=e^x$ and
+\begin{equation}
+u_1(x)=e^x+\int_0^x e^{x-t}e^t\,\mathrm{d}t=e^x+xe^x,
+\end{equation}
+which is only the \emph{first} Picard iterate, not the exact solution. Differentiating the equation using Leibniz's rule and eliminating the remaining integral with the original equation gives $u'(x)=2u(x)$, $u(0)=1$, so the exact solution is $u(x)=e^{2x}$; direct substitution confirms $e^x+\int_0^xe^{x-t}e^{2t}\,\mathrm{d}t=e^x+e^x(e^x-1)=e^{2x}$. The full VIM derivation, including the Lagrange multiplier $\lambda(t)=-e^{2(x-t)}$, is given in Chapter Four, Example~\ref{ex:ch4-L4}.
+
+\section{First-Kind Equation with Abel-Type Kernel}
+For
+\begin{equation}
+\int_0^x (x-t)^{-1/2}u(t)\,\mathrm{d}t = x,\qquad x>0,
+\end{equation}
+the weakly singular kernel requires graded quadrature in numerical treatment \parencite{brunner2004collocation}. VIM applied formally produces iterates whose behaviour illustrates the sensitivity of first-kind equations to differentiation-based regularisation, in the same spirit as the Abel-type example of Chapter Two (Example~2.2). This benchmark is included to emphasise that well-posed second-kind and regularised first-kind equations remain the primary focus of the analytical and computational treatment in this thesis.
+
+\section{Nonlinear Equation with Non-Constant Forcing}
+Consider
+\begin{equation}
+y(x)=\int_0^x\bigl[2t+y^2(t)\bigr]\,\mathrm{d}t,
+\end{equation}
+so that $y'(x)=2x+y^2(x)$, $y(0)=0$ --- a Riccati equation whose forcing term is not constant. The standard Riccati substitution $y=-w'/w$ transforms this into the linear second-order equation $w''+2xw=0$, a scaled form of Airy's equation, whose solutions are expressed in terms of the Airy functions $\mathrm{Ai}$ and $\mathrm{Bi}$ rather than elementary functions. VIM with $\lambda(t)=-1$ and $y_0(x)=0$ gives
+\begin{equation}
+y_1(x)=\int_0^x 2t\,\mathrm{d}t=x^2,\qquad
+y_2(x)=x^2+\int_0^x t^4\,\mathrm{d}t=x^2+\frac{x^5}{5},
+\end{equation}
+a convergent truncated series consistent with the behaviour of the underlying Airy-type solution near the origin. This example, together with Example~\ref{ex:ch4-N5} of Chapter Four, illustrates that nonlinear Volterra equations frequently lead to special-function or non-elementary solutions, for which VIM still produces constructive local approximations \parencite{wazwaz2011linear,noei2012successive}.
+
+\section{Compound Integrand with Derivative Term}
+Second-kind equations of the form
+\begin{equation}
+y(x)=x^3+2x+\int_0^x (x-t)^2\bigl[y(t)+t y'(t)+t^2\bigr]\,\mathrm{d}t
+\end{equation}
+arise in viscoelastic models. VIM requires substitution of $y_j(t)$ and $y_j'(t)$ inside the bracket only, preserving the kernel $(x-t)^2$. This example illustrates that the VIM correction functional extends naturally to compound integrands combining the unknown function and its derivative.
+
+\chapter{Literature Review Supplement}
+\label{app:literature}
+
+\section{Classical Numerical Methods for Volterra Equations}
+Collocation methods approximate the solution in piecewise polynomial spaces and enforce the integral equation at collocation nodes \parencite{brunner2004collocation}. Product-integration rules account for kernel singularities by factoring known singular behaviour into the quadrature weights \parencite{linz1985analytical}. While highly accurate, these methods require substantial implementation effort and do not always expose the symbolic iteration structure valued in teaching.
+
+\section{Semi-Analytical Methods Compared}
+The Adomian decomposition method expresses solutions as infinite series generated by recursive integrals of polynomial nonlinearities. Homotopy perturbation embeds a homotopy parameter and expands in a perturbation series \parencite{shang2019volterra}. VIM differs by constructing a correction functional with a Lagrange multiplier chosen to minimise residual growth \parencite{he2007variational}. Table~\ref{tab:method-comparison} summarises qualitative features relevant to this project.
+
+\begin{table}[htbp]
+\centering
+\caption{Qualitative comparison of semi-analytical methods}
+\label{tab:method-comparison}
+\begin{tabular}{@{}p{3.2cm}p{3.5cm}p{3.5cm}p{3.5cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{ADM} & \textbf{HPM} & \textbf{VIM} \\
+\midrule
+Initial iterate freedom & High & Moderate & Moderate \\
+Nonlinearity handling & Series of Adomian polynomials & Perturbation expansion & Correction functional \\
+Implementation complexity & Medium & Medium & Low to medium \\
+Iteration transparency & Moderate & Moderate & High \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Additional Worked Examples (Full Steps)}
+\label{app:worked-examples}
+
+\section{Example A: Variable (Non-Difference) Kernel $K(x,t)=t$}
+Solve
+\[
+y(x)=1+\int_0^x ty(t)\,\mathrm{d}t.
+\]
+Unlike the difference kernels $K(x,t)=x-t$ or $K(x,t)=e^{x-t}$ used in Chapter Four, this kernel depends on the inner variable only, illustrating that the direct iteration of \S\ref{sec:ch4-procedure} applies without modification to non-convolution kernels.\\
+\noindent\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=1$.\\
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=1$,
+\[
+y_1(x)=1+\int_0^xt\cdot1\,\mathrm{d}t=1+\frac{x^2}{2}.
+\]
+Substituting $y_1(t)=1+\tfrac12t^2$,
+\[
+y_2(x)=1+\int_0^xt\Bigl(1+\tfrac12t^2\Bigr)\,\mathrm{d}t=1+\frac{x^2}{2}+\frac{x^4}{8}.
+\]
+Substituting $y_2(t)=1+\tfrac12t^2+\tfrac18t^4$,
+\[
+y_3(x)=1+\int_0^xt\,y_2(t)\,\mathrm{d}t=1+\frac{x^2}{2}+\frac{x^4}{8}+\frac{x^6}{48}.
+\]
+\textbf{Step 3 (Result).} These are exactly the first four terms of the Maclaurin series of $e^{x^2/2}=1+\tfrac12x^2+\tfrac18x^4+\tfrac1{48}x^6+\cdots$, one further correct term per correction.
+\[
+\boxed{y(x)\approx1+\frac{x^{2}}{2}+\frac{x^{4}}{8}+\frac{x^{6}}{48}\quad\bigl(y_3\text{; }y_n\to e^{x^2/2}\bigr).}
+\]
+
+\section{Example B: First-Kind Equation Solved by Single Differentiation}
+Solve $\int_0^x y(t)\,\mathrm{d}t = x^2$. Here $K(x,t)=1$ depends on neither $x$ nor $t$, so $K(x,x)=1\neq0$ but $K_x(x,t)=0$: a single differentiation isolates $y(x)$ completely, leaving no integral term and hence no VIM correction functional to construct. Differentiating once gives $y(x)=2x$ directly; substitution confirms $\int_0^x 2t\,\mathrm{d}t=x^2$. As with the degenerate kernel $K(x,t)=x-t$ of Chapter Four, Remark~\ref{ex:ch4-F1}, this illustrates that whether a first-kind equation requires genuine VIM iteration at all is a property of the kernel, not a shortcoming of the method: VIM is not invoked here because the equation does not need it, not because it fails to apply.
+
+\section{Example C: Convolution-Type Equation with Trigonometric Forcing}
+Solve $u(x)=\cos x+\int_0^x u(t)\sin(x-t)\,\mathrm{d}t$. Differentiating once (boundary term $\sin(0)u(x)=0$) gives $u'(x)=-\sin x+\int_0^x u(t)\cos(x-t)\,\mathrm{d}t$, with $u'(0)=0$. Differentiating again (boundary term $\cos(0)u(x)=u(x)$) gives
+\[
+u''(x)=-\cos x+u(x)-\int_0^x u(t)\sin(x-t)\,\mathrm{d}t=-\cos x+u(x)-\bigl(u(x)-\cos x\bigr)=0,
+\]
+so $u''(x)=0$ with $u(0)=1$, $u'(0)=0$, giving the constant solution $u(x)=1$. Direct substitution confirms $\cos x+\int_0^x\sin(x-t)\,\mathrm{d}t=\cos x+(1-\cos x)=1$. This example illustrates that a non-trivial-looking convolution kernel can still produce a trivial constant solution once the forcing term is matched correctly to the kernel.
+
+\section{Example D: Linear Second-Kind Equation with Non-Resonant Forcing}
+\label{ex:app-D}
+Solve
+\[
+y(x)=\sin x+\int_0^x y(t)\,\mathrm{d}t.
+\]
+\noindent\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=\sin x$.\\
+\textbf{Step 2 (Iteration).} Substituting $y_0(t)=\sin t$,
+\[
+y_1(x)=\sin x+\int_0^x\sin t\,\mathrm{d}t=\sin x-\cos x+1.
+\]
+Substituting $y_1(t)=\sin t-\cos t+1$,
+\[
+y_2(x)=\sin x+\int_0^x(\sin t-\cos t+1)\,\mathrm{d}t=x-\cos x+1.
+\]
+Substituting $y_2(t)=t-\cos t+1$,
+\[
+y_3(x)=\sin x+\int_0^x(t-\cos t+1)\,\mathrm{d}t=x+\frac{x^2}{2}.
+\]
+\textbf{Step 3 (Result).} The exact answer recognisable from this sequence is $\tfrac12(e^x+\sin x-\cos x)$, whose Maclaurin series is $x+\tfrac12x^2+\tfrac1{120}x^5+\cdots$; $y_3=x+\tfrac12x^2$ already matches it exactly through the quartic term (both vanish there), differing only from the quintic term onward.
+\[
+\boxed{y(x)\approx x+\frac{x^{2}}{2}\quad\Bigl(y_3\text{; }y_n\to\tfrac12(e^{x}+\sin x-\cos x)\Bigr).}
+\]
+
+\section{Example E: Nonlinear Second-Kind Equation with Half-Integer Initial Data}
+\label{ex:app-E}
+Solve
+\[
+y(x)=\frac12+\int_0^x y^2(t)\,\mathrm{d}t.
+\]
+\noindent\textbf{Step 1 (Initial approximation).} $y_0(x)=f(x)=\tfrac12$.\\
+\textbf{Step 2 (Iteration).} Each correction substitutes the previous iterate directly into the right-hand side: $y_{n+1}(x)=\tfrac12+\int_0^xy_n^2(t)\,\mathrm{d}t$. With $y_0(t)=\tfrac12$:
+\[
+y_1(x)=\tfrac12+\int_0^x\tfrac14\,\mathrm{d}t=\tfrac12+\tfrac{x}{4}.
+\]
+With $y_1'(t)=\tfrac14$ and $y_1^2(t)=\tfrac14+\tfrac{t}{4}+\tfrac{t^2}{16}$,
+\[
+y_2(x)=y_1(x)+\int_0^x\Bigl(\frac{t}{4}+\frac{t^2}{16}\Bigr)\mathrm{d}t=\frac12+\frac{x}{4}+\frac{x^2}{8}+\frac{x^3}{48}.
+\]
+With $y_2'(t)=\tfrac14+\tfrac{t}{4}+\tfrac{t^2}{16}$ and $y_2^2(t)=\tfrac14+\tfrac{t}{4}+\tfrac{3}{16}t^2+\tfrac{1}{12}t^3+\tfrac{5}{192}t^4+\tfrac{1}{192}t^5+\tfrac{1}{2304}t^6$,
+\[
+y_3(x)=y_2(x)+\int_0^x\Bigl(\frac{t^2}{8}+\frac{t^3}{12}+\frac{5t^4}{192}+\frac{t^5}{192}+\frac{t^6}{2304}\Bigr)\mathrm{d}t
+=\frac12+\frac{x}{4}+\frac{x^2}{8}+\frac{x^3}{16}+\frac{x^4}{48}+\frac{x^5}{192}+\frac{x^6}{1152}+\frac{x^7}{16128}.
+\]
+\textbf{Step 3 (Result).} These coefficients are recognisably those of $1/(2-x)=\tfrac12\bigl(1+\tfrac{x}{2}+\tfrac{x^2}{4}+\tfrac{x^3}{8}+\tfrac{x^4}{16}+\cdots\bigr)$, whose Maclaurin series begins $\tfrac12+\tfrac{x}{4}+\tfrac{x^2}{8}+\tfrac{x^3}{16}+\tfrac{x^4}{32}+\cdots$: $y_3$ matches it exactly through the cubic term, with the quartic coefficient ($1/48$ against $1/32$) refined by further iterations.
+\[
+\boxed{y(x)\approx\frac12+\frac{x}{4}+\frac{x^{2}}{8}+\frac{x^{3}}{16}+\frac{x^{4}}{48}+\frac{x^{5}}{192}+\frac{x^{6}}{1152}+\frac{x^{7}}{16128}\quad\Bigl(y_3\text{; }y_n\to\frac{1}{2-x}\Bigr).}
+\]
+
+\chapter{Glossary of Symbols}
+\label{app:glossary}
+\begin{longtable}{@{}p{2.5cm}p{11cm}@{}}
+$u(x), y(x)$ & Unknown function \\
+$K(x,t)$ & Kernel \\
+$f(x)$ & Inhomogeneous term \\
+$a, b$ & Integration limits \\
+$y_n(x)$ & $n$th VIM iterate \\
+$R_n(x)$ & Residual at iteration $n$ \\
+$\lambda$ & Lagrange multiplier in VIM \\
+$L[y]$ & Linear part of the governing operator \\
+$N[y]$ & Nonlinear part of the governing operator \\
+$E_n(x)$ & Absolute error of the $n$th iterate against the exact solution \\
+\end{longtable}

@@ -1,0 +1,667 @@
+\chapter{CHAPTER SIX: COMPLETE APPLICATION SOURCE CODE}
+\label{ch:source-code}
+
+This chapter presents the \textbf{complete source code} of the Volterra VIM Solver Flutter application exactly as implemented in the project repository. Each Dart module is shown in full, preceded by a brief explanation of its purpose and its role in the VIM solving workflow. The listings use line numbers to support cross-referencing during project defence. For security, the OpenAI API key in \texttt{app\_config.dart} is replaced by a placeholder in this document; the running application uses a locally configured key.
+
+The code is organised in the same order a developer encounters when tracing execution: entry point and configuration, navigation, user-interface screens, API and solver pipeline, equation parsing and prompts, solution processing, theming, and reusable widgets.
+
+\section{File 1: main.dart}
+\label{sec:code-main-dart}
+
+Application entry point. Initialises Provider dependencies (ThemeProvider, OpenAIService, VolterraSolver) and launches WelcomeScreen.
+
+\lstinputlisting[
+  caption={Complete source: main.dart},
+  label={lst:main-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/main.dart}
+
+\clearpage
+
+\section{File 2: app\_config.dart}
+\label{sec:code-app-config-dart}
+
+Central configuration for OpenAI model identifiers. API key placeholder shown for security in this document.
+
+\lstinputlisting[
+  caption={Complete source: app\_config.dart},
+  label={lst:app-config-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{listings/app_config.dart}
+
+\clearpage
+
+\section{File 3: app\_router.dart}
+\label{sec:code-app-router-dart}
+
+Custom page-route transitions (fade, slide, scale) used across navigation.
+
+\lstinputlisting[
+  caption={Complete source: app\_router.dart},
+  label={lst:app-router-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/app_router.dart}
+
+\clearpage
+
+\section{File 4: welcome\_screen.dart}
+\label{sec:code-welcome-screen-dart}
+
+Home/welcome screen with animated mathematical background and navigation to Input and History.
+
+\lstinputlisting[
+  caption={Complete source: welcome\_screen.dart},
+  label={lst:welcome-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/welcome_screen.dart}
+
+\clearpage
+
+\section{File 5: input\_screen.dart}
+\label{sec:code-input-screen-dart}
+
+Primary equation entry: manual fields, free-form equation, image OCR capture, iteration count, and kind selection.
+
+\lstinputlisting[
+  caption={Complete source: input\_screen.dart},
+  label={lst:input-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/input_screen.dart}
+
+\clearpage
+
+\section{File 6: preview\_screen.dart}
+\label{sec:code-preview-screen-dart}
+
+Displays parsed equation in readable typeset form before solving; confirms kind and iteration settings.
+
+\lstinputlisting[
+  caption={Complete source: preview\_screen.dart},
+  label={lst:preview-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/preview_screen.dart}
+
+\clearpage
+
+\section{File 7: countdown\_screen.dart}
+\label{sec:code-countdown-screen-dart}
+
+Progress UI during phased VIM solving; shows current phase (y0, y1, ..., ans).
+
+\lstinputlisting[
+  caption={Complete source: countdown\_screen.dart},
+  label={lst:countdown-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/countdown_screen.dart}
+
+\clearpage
+
+\section{File 8: result\_screen.dart}
+\label{sec:code-result-screen-dart}
+
+Renders parsed VIM solution sections with ReadableMathText and step explanations.
+
+\lstinputlisting[
+  caption={Complete source: result\_screen.dart},
+  label={lst:result-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/result_screen.dart}
+
+\clearpage
+
+\section{File 9: history\_screen.dart}
+\label{sec:code-history-screen-dart}
+
+Lists previously solved equations stored in SharedPreferences.
+
+\lstinputlisting[
+  caption={Complete source: history\_screen.dart},
+  label={lst:history-screen-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/history_screen.dart}
+
+\clearpage
+
+\section{File 10: openai\_service.dart}
+\label{sec:code-openai-service-dart}
+
+HTTP client for OpenAI Chat Completions (VIM phases) and Vision OCR endpoints.
+
+\lstinputlisting[
+  caption={Complete source: openai\_service.dart},
+  label={lst:openai-service-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/openai_service.dart}
+
+\clearpage
+
+\section{File 11: volterra\_solver.dart}
+\label{sec:code-volterra-solver-dart}
+
+Top-level solver orchestration: quality refinement loop and final answer verification.
+
+\lstinputlisting[
+  caption={Complete source: volterra\_solver.dart},
+  label={lst:volterra-solver-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/volterra_solver.dart}
+
+\clearpage
+
+\section{File 12: iteration\_solver.dart}
+\label{sec:code-iteration-solver-dart}
+
+Phased API calls for y0, y1...yN, ans with per-section quality retries.
+
+\lstinputlisting[
+  caption={Complete source: iteration\_solver.dart},
+  label={lst:iteration-solver-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/iteration_solver.dart}
+
+\clearpage
+
+\section{File 13: vim\_prompts.dart}
+\label{sec:code-vim-prompts-dart}
+
+Shape-specific VIM prompt templates and correction blocks for each \texttt{\#\#SECTION} phase.
+
+\lstinputlisting[
+  caption={Complete source: vim\_prompts.dart},
+  label={lst:vim-prompts-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/vim_prompts.dart}
+
+\clearpage
+
+\section{File 14: equation\_utils.dart}
+\label{sec:code-equation-utils-dart}
+
+Equation parsing, EquationInput model, first/second kind classification, OCR repair, LaTeX/readable builders.
+
+\lstinputlisting[
+  caption={Complete source: equation\_utils.dart},
+  label={lst:equation-utils-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/equation_utils.dart}
+
+\clearpage
+
+\section{File 15: solution\_parser.dart}
+\label{sec:code-solution-parser-dart}
+
+Parses \texttt{\#\#SECTION} blocks into SolutionSection objects; iterate handoff between phases.
+
+\lstinputlisting[
+  caption={Complete source: solution\_parser.dart},
+  label={lst:solution-parser-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_parser.dart}
+
+\clearpage
+
+\section{File 16: solution\_quality.dart}
+\label{sec:code-solution-quality-dart}
+
+Detects VIM defects (wrong formula, decimals, unevaluated integrals) and triggers retries.
+
+\lstinputlisting[
+  caption={Complete source: solution\_quality.dart},
+  label={lst:solution-quality-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_quality.dart}
+
+\clearpage
+
+\section{File 17: solution\_worker.dart}
+\label{sec:code-solution-worker-dart}
+
+Normalises raw API output into display-ready solution steps.
+
+\lstinputlisting[
+  caption={Complete source: solution\_worker.dart},
+  label={lst:solution-worker-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_worker.dart}
+
+\clearpage
+
+\section{File 18: solution\_math.dart}
+\label{sec:code-solution-math-dart}
+
+LaTeX repair, notation alignment, and math fragment sanitisation for rendering.
+
+\lstinputlisting[
+  caption={Complete source: solution\_math.dart},
+  label={lst:solution-math-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/solution_math.dart}
+
+\clearpage
+
+\section{File 19: volterra\_notation.dart}
+\label{sec:code-volterra-notation-dart}
+
+User iterate symbol mapping (e.g.\ $u_n$ vs $y_n$) for consistent display.
+
+\lstinputlisting[
+  caption={Complete source: volterra\_notation.dart},
+  label={lst:volterra-notation-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/volterra_notation.dart}
+
+\clearpage
+
+\section{File 20: step\_explanation.dart}
+\label{sec:code-step-explanation-dart}
+
+Generates contextual pedagogical notes for each solution step line.
+
+\lstinputlisting[
+  caption={Complete source: step\_explanation.dart},
+  label={lst:step-explanation-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/step_explanation.dart}
+
+\clearpage
+
+\section{File 21: settings\_helper.dart}
+\label{sec:code-settings-helper-dart}
+
+Persists user preferences and history entries via SharedPreferences.
+
+\lstinputlisting[
+  caption={Complete source: settings\_helper.dart},
+  label={lst:settings-helper-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/settings_helper.dart}
+
+\clearpage
+
+\section{File 22: theme\_provider.dart}
+\label{sec:code-theme-provider-dart}
+
+Light/dark theme state and persistence.
+
+\lstinputlisting[
+  caption={Complete source: theme\_provider.dart},
+  label={lst:theme-provider-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme_provider.dart}
+
+\clearpage
+
+\section{File 23: theme/app\_theme.dart}
+\label{sec:code-theme-app-theme-dart}
+
+Material colour schemes and typography for the application.
+
+\lstinputlisting[
+  caption={Complete source: theme/app\_theme.dart},
+  label={lst:theme-app-theme-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme/app_theme.dart}
+
+\clearpage
+
+\section{File 24: theme/volterra\_ui.dart}
+\label{sec:code-theme-volterra-ui-dart}
+
+Shared UI dimensions, gradients, and component styling constants.
+
+\lstinputlisting[
+  caption={Complete source: theme/volterra\_ui.dart},
+  label={lst:theme-volterra-ui-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme/volterra_ui.dart}
+
+\clearpage
+
+\section{File 25: theme/solution\_typography.dart}
+\label{sec:code-theme-solution-typography-dart}
+
+Typography scale for solution step rendering.
+
+\lstinputlisting[
+  caption={Complete source: theme/solution\_typography.dart},
+  label={lst:theme-solution-typography-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/theme/solution_typography.dart}
+
+\clearpage
+
+\section{File 26: widgets/app\_widgets.dart}
+\label{sec:code-widgets-app-widgets-dart}
+
+Reusable UI components: buttons, cards, equation chips, app bars.
+
+\lstinputlisting[
+  caption={Complete source: widgets/app\_widgets.dart},
+  label={lst:widgets-app-widgets-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/app_widgets.dart}
+
+\clearpage
+
+\section{File 27: widgets/readable\_math\_text.dart}
+\label{sec:code-widgets-readable-math-text-dart}
+
+Typeset mathematics via flutter\_math\_fork; converts Unicode/LaTeX internally.
+
+\lstinputlisting[
+  caption={Complete source: widgets/readable\_math\_text.dart},
+  label={lst:widgets-readable-math-text-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/readable_math_text.dart}
+
+\clearpage
+
+\section{File 28: widgets/input\_responsive.dart}
+\label{sec:code-widgets-input-responsive-dart}
+
+Responsive layout helpers for the input form on different screen sizes.
+
+\lstinputlisting[
+  caption={Complete source: widgets/input\_responsive.dart},
+  label={lst:widgets-input-responsive-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/input_responsive.dart}
+
+\clearpage
+
+\section{File 29: widgets/solution\_notes\_scope.dart}
+\label{sec:code-widgets-solution-notes-scope-dart}
+
+InheritedWidget scope for toggling step explanation notes.
+
+\lstinputlisting[
+  caption={Complete source: widgets/solution\_notes\_scope.dart},
+  label={lst:widgets-solution-notes-scope-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/solution_notes_scope.dart}
+
+\clearpage
+
+\section{File 30: widgets/solution\_scroll\_scope.dart}
+\label{sec:code-widgets-solution-scroll-scope-dart}
+
+Scroll coordination for long solution sections on the result screen.
+
+\lstinputlisting[
+  caption={Complete source: widgets/solution\_scroll\_scope.dart},
+  label={lst:widgets-solution-scroll-scope-dart},
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=5,
+  tabsize=2,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+]{../lib/widgets/solution_scroll_scope.dart}
+
+\clearpage
+
