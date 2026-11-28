@@ -1,6 +1,6 @@
 {
-    "name": "volterra_vim_solver",
-    "short_name": "volterra_vim_solver",
+    "name": "Volterra Vim Solver",
+    "short_name": "Volterra Vim Solver",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

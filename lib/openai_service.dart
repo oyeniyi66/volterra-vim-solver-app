@@ -177,11 +177,12 @@ Return ONLY valid JSON:
         '${firstKind ? "FIRST KIND: y_0=0; y_{n+1}=y_n−(∫G·y_n−f); never y=f+∫." : "SECOND KIND: y_{n+1}=f±∫G·y_n; never y_{n+1}=y_n−R."}';
   }
 
-  /// o-series reasoning models (o1, o3, o4-mini, ...) — not gpt-4o/4.1, which
-  /// start with 'g'. These reject `temperature` and `max_tokens` outright
-  /// (HTTP 400) and require `max_completion_tokens` instead.
+  /// Reasoning models: the o-series (o1, o3, o4-mini, ...) and GPT-5 and
+  /// later (gpt-5.6-terra, ...) — not gpt-4o/4.1. These reject `temperature`
+  /// and `max_tokens` outright (HTTP 400) and require `max_completion_tokens`
+  /// instead.
   static bool isReasoningModel(String model) =>
-      RegExp(r'^o\d').hasMatch(model);
+      RegExp(r'^(o\d|gpt-([5-9]|\d{2,}))').hasMatch(model);
 
   Map<String, dynamic> _chatRequestBody({
     required String model,
